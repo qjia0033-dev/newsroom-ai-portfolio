@@ -1,6 +1,8 @@
 # Newsroom AI · BMI 编辑部工作台
 
-**江倩　/　FDE 作品集**　　[浏览互动案例](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[查看演示稿](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)
+**江倩　/　FDE 作品集**　　[免登录体验中文工作台](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/)　·　[浏览互动案例](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[查看演示稿](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)
+
+演示使用虚构来稿和预设初稿。点「修改草稿」，核对开店时间，保存后可以审核、退回或导出。所有操作只在当前页面生效。
 
 **“槟城家具商明年再开 12 家店。”这个标题能发吗？**
 
