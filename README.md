@@ -2,7 +2,9 @@
 
 **江倩　/　FDE 作品集**　　[免登录体验中文工作台](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/)　·　[浏览互动案例](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[查看演示稿](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)
 
-演示使用虚构来稿和预设初稿。点「修改草稿」，核对开店时间，保存后可以审核、退回或导出。所有操作只在当前页面生效。
+打开审稿台，先看「原文」里的开店时间，再切回「核对建议」。你可以采用建议，也可以点击标题自己改。通过后可下载 CSV 或 JSON 文件。
+
+演示使用虚构来稿、预设建议和 AI 示意图，所有修改仅在当前页面生效，不会调用模型或对外发稿。
 
 **“槟城家具商明年再开 12 家店。”这个标题能发吗？**
 
@@ -10,7 +12,7 @@
 
 [跟着财经编辑林悦审一次稿](https://qjia0033-dev.github.io/newsroom-ai-portfolio/#exercise)　·　[看她最后用了什么标题](https://qjia0033-dev.github.io/newsroom-ai-portfolio/#headline)
 
-[![进入 Newsroom AI 作品集](preview.png)](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)
+[![在线试用中文审稿台](desk.jpg)](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/)
 
 ## 我做了什么
 
