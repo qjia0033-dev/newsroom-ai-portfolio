@@ -19,4 +19,4 @@
 
 ---
 
-[江倩](https://github.com/qjia0033-dev)　·　[作品集](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[5 页 PDF](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)　·　[完整源码](https://github.com/qjia0033-dev/editer)
+[江倩](https://github.com/qjia0033-dev)　·　[作品集](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[两件作品](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)　·　[5 页 PDF](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)　·　[完整源码](https://github.com/qjia0033-dev/editer)
