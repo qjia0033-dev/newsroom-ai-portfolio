@@ -1,8 +1,8 @@
-# Newsroom AI · 从 RSS 来稿到初稿
+# Newsroom AI
 
-**[打开改写台 ↗](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#write)**　·　[为来源绑定风格](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#sources)　·　[用自己的文字找范文](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#voice)
+这家老书店周五恢复夜读。写成快讯，这一句就够了。可我要是想去，还得知道**几点能去，座位怎么约**。
 
-把老书店的夜读消息从「新闻快讯」切到「读者问答」。去掉「试行期限」，看看标题和正文怎么变。
+**[试着改成问答](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#write)** · [绑定风格](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#sources) · [用自己的文字找范文](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#voice)
 
 <a href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#write/faq">
   <picture>
@@ -13,9 +13,7 @@
   </picture>
 </a>
 
-### 下一篇也这样写
-
-点击「绑定到此来源」，再选同一来源的旧木椅维修稿。换一篇稿，沿用同一种写法。
+选「读者问答」，点「绑定到此来源」，再换到家具行那篇。标题就成了「旧木椅什么时候能送修？」
 
 [先筛选来稿](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#filter)　·　[试改一个错标题](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#desk)　·　[看双窗口实测](ENGINEERING.md)
 
