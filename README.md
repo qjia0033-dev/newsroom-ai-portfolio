@@ -2,7 +2,7 @@
 
 这家老书店周五恢复夜读。写成快讯，这一句就够了。可我要是想去，还得知道**几点能去，座位怎么约**。
 
-[看两分钟操作](https://qjia0033-dev.github.io/newsroom-ai-portfolio/walkthrough.mp4) · [点数字查原文](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#figures) · [看两件作品](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)
+[看两分钟操作](https://qjia0033-dev.github.io/newsroom-ai-portfolio/walkthrough.mp4) · [点数字查原文](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#figures) · [看全部产品](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)
 
 **[对比三版](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#write/compare)** · [粘贴自己的稿子](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#write/paste) · [绑定风格](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#sources) · [添加范文](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#voice)
 
@@ -21,4 +21,4 @@
 
 ---
 
-[江倩](https://github.com/qjia0033-dev)　·　[作品集](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[两件作品](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)　·　[5 页 PDF](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)　·　[完整源码](https://github.com/qjia0033-dev/editer)
+[江倩](https://github.com/qjia0033-dev)　·　[作品集](https://qjia0033-dev.github.io/newsroom-ai-portfolio/)　·　[全部产品](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)　·　[5 页 PDF](https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf)　·　[完整源码](https://github.com/qjia0033-dev/editer)

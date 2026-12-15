@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Radar Pantai 净滩平台。江倩负责移动端 UI/UX 设计和英文产品视频。查看海滩地图、拍照上报和人工确认的交互设计。">
+<title>Radar Pantai · 江倩的移动端产品设计</title>
+<link rel="stylesheet" href="./radar.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="../projects/" id="portfolioBack">←　江倩　/　全部产品</a><nav aria-label="项目导航"><a href="#decision">上报设计</a><a href="#film">产品视频</a><a href="https://github.com/huangguan-giegie/radar_pantai">团队源码 ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<p class="kicker">马来西亚 · 海滩清洁与海洋保护</p>
+<h1>Radar Pantai</h1>
+<p class="intro">周末想参加净滩，去哪个海滩？</p>
+<p>打开地图看看海滩附近有哪些生物，选一场清理活动。到了现场，拍下垃圾，核对照片里的种类和数量。活动结束后，还能回来看看清理记录。</p>
+<div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/">打开产品 ↗</a><a href="#film">看产品视频　02:12 ↓</a></div>
+<p class="role"><b>团队项目</b>　我负责移动端 UI/UX 设计和英文产品视频。</p>
+</div>
+<figure>
+<div class="phones"><img width="804" height="1748" src="morib.png" alt="Pantai Morib 附近的生物与栖息地"><img width="804" height="1748" src="fish.png" alt="小丑鱼详情页，提供常见问题和自定义提问框"></div>
+<figcaption>Pantai Morib 海滩　/　选择小丑鱼，查看栖息地并提问</figcaption>
+</figure>
+</section>
+<section class="decision" id="decision">
+<div>
+<p class="kicker">拍照上报</p>
+<h2>拍完照，还能改什么？</h2>
+<p>一张照片里可能同时有塑料和玻璃。两种垃圾的数量不一样，志愿者得能分开改。</p>
+<dl>
+<dt>识别成功</dt><dd>照片留在上方，下面逐项显示类别和数量。志愿者改完再确认。</dd>
+<dt>识别服务暂时不可用</dt><dd>保留照片、海滩和草稿。可以重试，也可以直接手填。</dd>
+<dt>照片无法读取</dt><dd>海滩和草稿还在，只需重新选照片。</dd>
+</dl>
+<a class="under" href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/docs/FIGMA_FRAME_INDEX.json#L1917-L2128">查看团队的设计交付记录 ↗</a>
+</div>
+<figure><a href="#confirm" class="shot"><img width="1920" height="1080" src="./ai.jpg" loading="lazy" alt="识别出玻璃和塑料后，志愿者可以分别更改数量等级。跳至视频确认步骤"></a><figcaption>01:15　/　我在视频里放大了可以修改的选项。<a href="#confirm">看这一步 →</a></figcaption></figure>
+</section>
+<section id="film">
+<div class="film-heading"><div><p class="kicker">英文产品视频　/　02:12　·　无声版</p><h2>跟着志愿者过一个周末</h2></div><p>周五晚选海滩，周六报名和上报，周日回看清理记录。</p></div>
+<div class="viewer">
+<video id="radarFilm" controls playsinline muted preload="none" width="1920" height="1080" poster="./poster.jpg" aria-label="Radar Pantai 英文产品视频，无声版，画面内含英文字幕" aria-describedby="outline">
+<source src="film.mp4" type="video/mp4"></video>
+<div class="chapters" id="outline">
+<button data-start="0"><span>00:00</span>为什么要净滩</button>
+<button data-start="31"><span>00:31</span>地图与海洋生物</button>
+<button data-start="53"><span>00:53</span>参加净滩活动</button>
+<button data-start="75"><span>01:15</span>核对 AI 的判断</button>
+<button data-start="85"><span>01:25</span>查看清理记录</button>
+<button data-start="105"><span>01:45</span>组织者和赞助商</button>
+<a class="direct" href="film.mp4">单独打开视频 ↗</a>
+</div></div>
+</section>
+</main>
+<footer><a id="home" href="../projects/">← 全部产品</a><a href="https://www.openstreetmap.org/copyright">地图数据 © OpenStreetMap contributors</a><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/docs/TEAM_INFORMATION.md#L18">团队分工 ↗</a></footer></div>
+<script src="radar.js"></script>
+</body></html>

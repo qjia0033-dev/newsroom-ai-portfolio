@@ -20,9 +20,9 @@
       }
       :root {
         color-scheme: light;
-        --ink: #141412;
-        --muted: #61615c;
-        --hair: #deded9;
+        --ink: #111111;
+        --muted: #616161;
+        --hair: #dedede;
       }
       body {
         margin: 0;
@@ -124,7 +124,7 @@
         margin: 9px 0 16px;
       }
       .summary {
-        color: #4e4e4b;
+        color: #4e4e4e;
         font-size: 17px;
         max-width: 19em;
         text-wrap: balance;
@@ -147,7 +147,7 @@
         outline-color: var(--ink);
       }
       .start:hover {
-        background: #383835;
+        background: #383838;
       }
       .start span {
         font-size: 19px;
@@ -189,7 +189,7 @@
       .picture {
         width: 100%;
         aspect-ratio: 1440/1020;
-        background: #f6f6f4;
+        background: #f6f6f6;
         border: 1px solid var(--hair);
         display: grid;
         place-items: center;
@@ -212,7 +212,7 @@
         min-height: 3.5em;
         padding-top: 13px;
         line-height: 1.65;
-        color: #494944;
+        color: #494949;
         font-size: 14px;
         text-wrap: pretty;
       }
@@ -262,7 +262,7 @@
         overflow: auto;
         display: grid;
         grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-        background: #f5f5f3;
+        background: #f5f5f5;
       }
       #viewer img {
         display: block;
@@ -446,7 +446,7 @@
       }
       .engineering p {
         font-size: 16px;
-        color: #474743;
+        color: #474747;
       }
       #demo:not([hidden]) {
         position: fixed;
@@ -462,7 +462,7 @@
         place-content: center;
         text-align: center;
         gap: 9px;
-        color: #5d6b81;
+        color: #565656;
         font-size: 14px;
         background: #fff;
         pointer-events: none;
@@ -470,7 +470,7 @@
       #loading b {
         font-size: 23px;
         letter-spacing: -0.04em;
-        color: #1c3056;
+        color: #111111;
       }
       body:has(#demo:not([hidden])) {
         overflow: hidden;
@@ -1038,7 +1038,7 @@
       #homeLink svg {
         width: 26px;
         height: 26px;
-        color: #1c3056;
+        color: #111111;
       }
       .start:hover {
         text-decoration: none;
@@ -1326,7 +1326,7 @@
         </div>
       </footer>
     </div>
-    <dialog id="tour" aria-labelledby="tourTitle"><div><strong id="tourTitle">JobAtlas　/　操作视频</strong><form method="dialog"><button aria-label="关闭视频">关闭　×</button></form></div><video data-file="./docs/walkthrough.mp4" preload="none" controls playsinline aria-label="JobAtlas 中文操作视频"></video></dialog>
+    <dialog id="tour" aria-labelledby="tourTitle"><div><strong id="tourTitle">JobAtlas　/　操作视频</strong><form method="dialog"><button aria-label="关闭视频">关闭　×</button></form></div><video data-file="https://qjia0033-dev.github.io/JobAtlas/docs/walkthrough.mp4" preload="none" controls playsinline aria-label="JobAtlas 中文操作视频"></video></dialog>
     <div class="shell" hidden>
       <header>
         <div class="identity">
@@ -1336,7 +1336,7 @@
                 d="M2 25 12 5 18 8 9 27Z M13 26 21.7 8.5 30 26H23L21.6 22.4H16.7L15 26Z"
                 fill="currentColor"
               />
-              <circle cx="22" cy="4" r="2.8" fill="#eba650" /></svg
+              <circle cx="22" cy="4" r="2.8" fill="currentColor" /></svg
             >JobAtlas</a
           ><span>江倩 · FDE 作品集</span>
         </div>
@@ -1419,7 +1419,7 @@
               />
             </button>
             <figcaption>
-              点「线上解决率」，能找到两道相关题。题目颜色表示上次自评，点开后可以对照自己的作答。
+              点「线上解决率」，能找到两道相关题。点开题目，可以对照上次的回答和自评。
             </figcaption>
           </figure>
           <figure role="tabpanel" id="check-panel" aria-labelledby="check" hidden>
