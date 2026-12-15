@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="根据岗位要求和简历准备面试题，沿着题图练习回答与追问。无需登录，刷新后重置。"
+    />
+    <title>JobAtlas · 面试官会怎么追问你的简历？</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20width%3D%2232%22%20height%3D%2232%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2025%2012%205%2018%208%209%2027Z%20M13%2026%2021.7%208.5%2030%2026H23L21.6%2022.4H16.7L15%2026Z%22%20fill%3D%22%23111111%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%224%22%20r%3D%222.8%22%20fill%3D%22%23111111%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+        --ink: #141412;
+        --muted: #61615c;
+        --hair: #deded9;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: white;
+        font:
+          15px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft Yahei',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        text-underline-offset: 5px;
+        cursor: pointer;
+      }
+      button {
+        padding: 0;
+        border: none;
+        background: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .shell {
+        width: min(90%, 1370px);
+        margin: auto;
+      }
+      header,
+      nav,
+      footer,
+      .controls,
+      .bar,
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      header,
+      footer,
+      .bar {
+        justify-content: space-between;
+      }
+      header {
+        min-height: 86px;
+        border-bottom: 1px solid var(--hair);
+        font-size: 14px;
+      }
+      .identity {
+        gap: 16px;
+      }
+      .identity strong {
+        font-size: 20px;
+        letter-spacing: 0.06em;
+      }
+      .identity span {
+        color: var(--muted);
+        border-left: 1px solid var(--hair);
+        padding-left: 16px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(270px, 0.81fr) 2fr;
+        gap: 5%;
+        align-items: center;
+        padding: clamp(38px, 7vh, 80px) 0;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font:
+          700 clamp(50px, 5.05vw, 82px) / 1.05 Arial,
+          sans-serif;
+        letter-spacing: -0.066em;
+        margin-left: -0.044em;
+      }
+      h2 {
+        font-size: clamp(22px, 1.8vw, 29px);
+        letter-spacing: 0.02em;
+        margin: 9px 0 16px;
+      }
+      .summary {
+        color: #4e4e4b;
+        font-size: 17px;
+        max-width: 19em;
+        text-wrap: balance;
+        line-height: 1.8;
+      }
+      .start {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        background: var(--ink);
+        color: white;
+        border-radius: 5px;
+        padding: 12px 20px;
+        font-weight: 550;
+        font-size: 15px;
+        margin-top: 26px;
+      }
+      .start:focus-visible {
+        outline-color: var(--ink);
+      }
+      .start:hover {
+        background: #383835;
+      }
+      .start span {
+        font-size: 19px;
+        line-height: 1;
+        font-family: Arial;
+      }
+      .meta {
+        margin-top: 54px;
+        display: grid;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .meta p {
+        display: flex;
+        gap: 20px;
+      }
+      .meta span {
+        color: var(--muted);
+        flex: none;
+      }
+      .controls {
+        gap: clamp(15px, 2.3vw, 34px);
+        margin-bottom: 18px;
+      }
+      .controls button {
+        color: var(--muted);
+        padding: 8px 0;
+        border-bottom: 2px solid transparent;
+        font-size: 15px;
+      }
+      .controls button[aria-selected='true'] {
+        font-weight: 600;
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .controls button:hover {
+        color: #000;
+      }
+      .picture {
+        width: 100%;
+        aspect-ratio: 1440/1020;
+        background: #f6f6f4;
+        border: 1px solid var(--hair);
+        display: grid;
+        place-items: center;
+        cursor: zoom-in;
+        overflow: hidden;
+      }
+      .picture img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        min-height: 0;
+        min-width: 0;
+      }
+      .fit img {
+        width: 95%;
+        height: 90%;
+        object-fit: contain;
+      }
+      figcaption {
+        min-height: 3.5em;
+        padding-top: 13px;
+        line-height: 1.65;
+        color: #494944;
+        font-size: 14px;
+        text-wrap: pretty;
+      }
+      footer {
+        border-top: 1px solid var(--hair);
+        padding: 21px 0 32px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      dialog {
+        margin: auto;
+        padding: 0;
+        border: 0;
+        color: var(--ink);
+        background: white;
+      }
+      dialog::backdrop {
+        background: #181818ad;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      #viewer[open] {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+      }
+      .bar {
+        padding: 8px 20px;
+        gap: 8px;
+        border-bottom: 1px solid var(--hair);
+        font-size: 14px;
+      }
+      .bar button {
+        min-height: 44px;
+        padding: 4px 8px;
+        font-weight: 600;
+      }
+      .bar button:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #viewer .sheet {
+        overflow: auto;
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        background: #f5f5f3;
+      }
+      #viewer img {
+        display: block;
+        max-height: 100%;
+        max-width: 100%;
+        margin: auto;
+        cursor: zoom-in;
+      }
+      #viewer .zoomed {
+        display: block;
+      }
+      #viewer .zoomed img {
+        max-width: none;
+        max-height: none;
+        width: auto;
+        min-width: 100%;
+        cursor: zoom-out;
+      }
+      iframe {
+        border: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      @media (min-width: 901px) and (max-height: 810px) {
+        main {
+          padding: 22px 0;
+        }
+        header {
+          min-height: 65px;
+        }
+        .shell {
+          max-width: 1170px;
+        }
+        .meta {
+          margin-top: 36px;
+        }
+      }
+      @media (min-width: 901px) and (max-width: 1150px) {
+        .meta p {
+          gap: 12px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 900px) {
+        .shell {
+          width: min(91%, 720px);
+        }
+        header {
+          min-height: 68px;
+        }
+        main {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 32px 0;
+        }
+        .intro {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+        }
+        h1 {
+          font-size: clamp(40px, 7.3vw, 58px);
+        }
+        h2 {
+          margin: 5px 0 0;
+          font-size: 21px;
+        }
+        .summary,
+        .meta {
+          grid-column: 1/-1;
+        }
+        .summary {
+          margin-top: 12px;
+          font-size: 16px;
+          max-width: none;
+        }
+        .start {
+          grid-area: 1/2/3/3;
+          margin: 0;
+          gap: 10px;
+          padding: 11px 14px;
+          font-size: 14px;
+        }
+        .meta {
+          margin-top: 14px;
+          display: flex;
+          gap: 12px 24px;
+          flex-wrap: wrap;
+          color: var(--muted);
+          font-size: 13px;
+        }
+        .meta p {
+          gap: 10px;
+        }
+        .meta p:last-child {
+          display: none;
+        }
+        .controls {
+          margin-bottom: 12px;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .controls button {
+          font-size: 14px;
+        }
+        footer {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        nav {
+          gap: 17px;
+          font-size: 13px;
+        }
+        .identity {
+          gap: 10px;
+        }
+        .identity span {
+          padding-left: 10px;
+          font-size: 12px;
+        }
+        .identity strong {
+          font-size: 17px;
+        }
+      }
+      @media (max-width: 510px) {
+        .identity span {
+          display: none;
+        }
+        header {
+          min-height: 58px;
+        }
+        nav {
+          gap: 14px;
+        }
+        .start {
+          padding: 10px 13px;
+        }
+        .summary {
+          font-size: 15px;
+        }
+        .controls {
+          gap: 4px;
+        }
+        .bar {
+          padding: 8px;
+        }
+        .bar span {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 360px) {
+        .start span {
+          display: none;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        nav {
+          gap: 10px;
+          font-size: 12px;
+        }
+        .controls button {
+          font-size: 13px;
+        }
+      }
+      .engineering {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 4%;
+        border-top: 1px solid var(--hair);
+        padding: 30px 0 52px;
+      }
+      .engineering h2 {
+        grid-column: 1/-1;
+        font-size: 23px;
+      }
+      .engineering h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .engineering p {
+        font-size: 16px;
+        color: #474743;
+      }
+      #demo:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #fff;
+        height: 100dvh;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 9px;
+        color: #5d6b81;
+        font-size: 14px;
+        background: #fff;
+        pointer-events: none;
+      }
+      #loading b {
+        font-size: 23px;
+        letter-spacing: -0.04em;
+        color: #1c3056;
+      }
+      body:has(#demo:not([hidden])) {
+        overflow: hidden;
+      }
+      @media (max-width: 800px) {
+        .engineering {
+          display: block;
+          padding: 14px 0 25px;
+        }
+        .engineering div {
+          margin: 20px 0;
+        }
+        .controls button {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 370px) {
+        .controls {
+          gap: 2px;
+        }
+        .controls button {
+          font-size: 12px;
+        }
+      }
+
+      #landing {
+        display: flex;
+        flex-direction: column;
+        width: min(85%, 1224px);
+        min-height: 100svh;
+        margin: auto;
+        color: #121212;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      #landing svg {
+        display: block;
+        flex: none;
+      }
+      #landing button,
+      #landing a {
+        touch-action: manipulation;
+      }
+      .mast {
+        height: 102px;
+        border: none;
+      }
+      .wordmark,
+      .mast a,
+      .actions,
+      .enter,
+      .row,
+      .arrows,
+      .kicker,
+      .readLine,
+      #basis,
+      #preview {
+        display: flex;
+        align-items: center;
+      }
+      .wordmark:hover,
+      .enter:hover {
+        text-decoration: none;
+      }
+      .mast a {
+        min-height: 44px;
+        gap: 8px;
+      }
+      .wordmark {
+        font:
+          700 26px/1 Arial,
+          sans-serif;
+        letter-spacing: -1.4px;
+      }
+      .wordmark svg {
+        width: 33px;
+        height: 33px;
+      }
+      .mast nav {
+        gap: 36px;
+        font-size: 15px;
+        font-weight: 490;
+      }
+      .codeLink {
+        font-family: Arial, sans-serif;
+        font-weight: 500;
+      }
+      .enter {
+        background: #111;
+        color: white;
+        border-radius: 9px;
+        min-height: 52px;
+        padding: 0 23px;
+        font-size: 16px;
+        font-weight: 520;
+        gap: 19px;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      .enter:focus-visible {
+        outline-color: #111;
+      }
+      .enter:hover {
+        background: #383838;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .enter svg {
+          transition: transform 0.16s;
+        }
+        .enter:hover svg {
+          transform: translateX(3px);
+        }
+      }
+      .product {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        align-items: stretch;
+        gap: 0;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 44% 56%;
+        align-items: center;
+        min-height: min(60vh, 650px);
+        flex: 1;
+        padding: 15px 0 36px;
+      }
+      .lead {
+        padding-left: 1px;
+      }
+      #headline {
+        margin: 0;
+        font-family: inherit;
+        font-size: clamp(40px, 4.68vw, 70px);
+        font-weight: 645;
+        letter-spacing: -0.054em;
+        line-height: 1.24;
+      }
+      .lead p {
+        font-size: clamp(14px, 1.23vw, 18px);
+        color: #555;
+        margin: 25px 0 41px;
+      }
+      .actions {
+        gap: 20px;
+      }
+      .actions small a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: underline;
+      }
+      .actions small {
+        font-size: 14px;
+        color: #666;
+      }
+      .chart {
+        position: relative;
+        aspect-ratio: 680/480;
+        isolation: isolate;
+        width: 100%;
+        font-size: clamp(13px, 1.2vw, 18px);
+      }
+      .chart > svg {
+        width: 100%;
+        overflow: visible;
+      }
+      .chart path {
+        stroke-linecap: round;
+      }
+      .thin {
+        stroke: #ddd;
+        stroke-width: 1;
+      }
+      .spine {
+        stroke: #939393;
+        stroke-width: 1.6;
+      }
+      .side {
+        stroke: #bdbdbd;
+        stroke-width: 1.15;
+      }
+      .minor {
+        fill: #b3b3b3;
+      }
+      .axis {
+        fill: white;
+        stroke: #939393;
+        stroke-width: 1.5;
+      }
+      .hub {
+        fill: #898989;
+        stroke: white;
+        stroke-width: 2;
+      }
+      .spine.active {
+        stroke: #111;
+        stroke-width: 2.25;
+      }
+      .axis.active {
+        stroke: #111;
+        fill: #111;
+      }
+      .chart .role,
+      .chart button {
+        position: absolute;
+        translate: -50% -50%;
+        display: grid;
+        place-items: center;
+        white-space: nowrap;
+      }
+      .chart .role {
+        left: 48.38%;
+        top: 49.79%;
+        padding: 10px 19px;
+        background: white;
+        border: 1.5px solid #111;
+        border-radius: 50px;
+        font-size: 1em;
+        font-weight: 620;
+      }
+      .chart button {
+        left: var(--x);
+        top: var(--y);
+        height: 3.9em;
+        width: 5.35em;
+      }
+      .chart button em {
+        border: 1.3px solid #333;
+        border-radius: 50%;
+        width: 2.34em;
+        height: 2.34em;
+        display: grid;
+        place-items: center;
+        background: white;
+        font:
+          500 1em/1 Arial,
+          sans-serif;
+        box-shadow: 0 0 0 5px white;
+      }
+      .chart button span {
+        position: absolute;
+        top: 84%;
+        background: white;
+        padding: 1px 6px;
+        font-weight: 555;
+        letter-spacing: -0.025em;
+      }
+      .chart button[aria-pressed='true'] em {
+        color: white;
+        background: #111;
+        box-shadow:
+          0 0 0 6px white,
+          0 0 0 7px #1a1a1a,
+          0 0 0 12px white;
+      }
+      .chart button[aria-pressed='true'] span {
+        top: 96%;
+        font-weight: 650;
+      }
+      @media (hover: hover) {
+        .chart button:hover em {
+          background: #111;
+          color: white;
+        }
+      }
+      .reader {
+        border-block: 1px solid #bcbcbc;
+        padding: 22px 0 34px;
+      }
+      .row {
+        font-size: 15px;
+        color: #666;
+      }
+      .kicker {
+        gap: 7px;
+        font:
+          15px/1.1 Arial,
+          sans-serif;
+        letter-spacing: 0.03em;
+      }
+      .kicker b {
+        color: #121212;
+        font-weight: 580;
+      }
+      .caption {
+        border-left: 1px solid #ccc;
+        padding-left: 18px;
+        margin-left: 18px;
+        line-height: 1.1;
+      }
+      .arrows {
+        gap: 9px;
+        margin-left: auto;
+      }
+      .arrows button {
+        display: grid;
+        place-items: center;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        color: #121212;
+      }
+      .arrows button:hover {
+        border-color: #111;
+        background: #f5f5f5;
+      }
+      .readLine {
+        gap: 30px;
+        margin-top: 14px;
+      }
+      .readLine {
+        justify-content: space-between;
+      }
+      .readLine h2 {
+        margin: 0;
+        font-size: clamp(20px, 1.89vw, 28px);
+        line-height: 1.55;
+        letter-spacing: -0.03em;
+        font-weight: 550;
+        text-wrap: pretty;
+      }
+      #basis {
+        gap: 8px;
+        white-space: nowrap;
+        min-height: 40px;
+        font-size: 15px;
+      }
+      #basis[aria-expanded='true'] svg {
+        transform: rotate(180deg);
+      }
+      #reveal:not([hidden]) {
+        display: grid;
+        grid-template-columns: 1fr 1.8fr 1.36fr;
+        gap: 40px;
+        padding-top: 32px;
+      }
+      #reveal h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 480;
+        color: #727272;
+        margin-bottom: 8px;
+      }
+      #reveal p {
+        line-height: 1.85;
+      }
+
+      #landing .credit {
+        margin-top: auto;
+        min-height: 79px;
+        border: 0;
+        padding: 12px 0;
+        color: #696969;
+        flex-wrap: nowrap;
+        gap: 12px;
+      }
+      .credit div {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+      #preview {
+        gap: 6px;
+        min-height: 42px;
+      }
+      #preview:hover,
+      #basis:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 1100px) {
+        #landing {
+          width: 90%;
+        }
+        .lead p {
+          max-width: 21em;
+          line-height: 1.7;
+        }
+        .hero {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 820px) {
+        #landing {
+          width: 87%;
+          max-width: 565px;
+        }
+        .mast {
+          height: 75px;
+          min-height: 75px;
+          gap: 12px;
+        }
+        .mast .wordmark {
+          font-size: 22px;
+          gap: 6px;
+        }
+        .wordmark svg {
+          height: 26px;
+          width: 26px;
+        }
+        .mast nav {
+          gap: 20px;
+          font-size: 14px;
+        }
+        .codeLink span {
+          display: none;
+        }
+        .codeLink svg {
+          width: 20px;
+          height: 20px;
+        }
+        .hero {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          justify-content: space-evenly;
+          padding: 34px 0 27px;
+          gap: 30px;
+        }
+        .lead {
+          padding: 0;
+        }
+        #headline {
+          font-size: clamp(34px, 10.3vw, 52px);
+          line-height: 1.23;
+          font-weight: 630;
+        }
+        .lead p {
+          font-size: clamp(13px, 3.65vw, 16px);
+          margin: 14px 0 21px;
+          max-width: none;
+          line-height: 1.65;
+        }
+        .actions {
+          gap: 16px;
+        }
+        .actions small {
+          font-size: 13px;
+        }
+        .enter {
+          padding: 0 17px;
+          gap: 12px;
+          font-size: 15px;
+          min-height: 44px;
+          border-radius: 7px;
+        }
+        .enter svg {
+          width: 18px;
+        }
+        .chart {
+          font-size: clamp(12px, 3.3vw, 16px);
+          max-width: 480px;
+          align-self: center;
+        }
+        .chart button {
+          height: 3em;
+          width: 4.5em;
+        }
+        .chart button em {
+          width: 2em;
+          height: 2em;
+          box-shadow: 0 0 0 2px white;
+          font-size: 0.95em;
+        }
+        .chart button span {
+          font-size: 1em;
+          padding: 1px 3px;
+        }
+        .chart button[aria-pressed='true'] em {
+          box-shadow:
+            0 0 0 3px #fff,
+            0 0 0 4px #111,
+            0 0 0 6px #fff;
+        }
+        .chart .role {
+          font-size: 0.98em;
+          padding: 5px 10px;
+          border-width: 1px;
+        }
+        .reader {
+          padding: 15px 0 13px;
+        }
+        .row,
+        .kicker {
+          font-size: 13px;
+        }
+        .caption {
+          padding-left: 12px;
+          margin-left: 12px;
+        }
+        .arrows button svg {
+          width: 18px;
+        }
+        .readLine {
+          display: block;
+          margin-top: 11px;
+        }
+        .readLine h2 {
+          font-size: 18px;
+          font-weight: 540;
+          letter-spacing: -0.015em;
+          text-wrap: pretty;
+          line-height: 1.5;
+        }
+        #basis {
+          margin-top: 6px;
+          color: #585858;
+          font-size: 14px;
+        }
+        #reveal:not([hidden]) {
+          grid-template-columns: 1fr;
+          padding: 14px 0;
+          gap: 16px;
+          font-size: 15px;
+        }
+        #reveal h3 {
+          font-size: 13px;
+          margin-bottom: 4px;
+        }
+
+        #landing .credit {
+          min-height: 60px;
+          padding: 5px 0;
+          font-size: 12px;
+          gap: 8px;
+        }
+        .credit div {
+          gap: 14px;
+        }
+        .credit .disclaimer span {
+          display: none;
+        }
+      }
+      @media (max-width: 360px) {
+        #landing {
+          width: 89%;
+        }
+        .lead p {
+          font-size: 13px;
+        }
+        .hero {
+          padding: 24px 0 29px;
+        }
+        .readLine h2 {
+          font-size: 17px;
+        }
+        .chart .role {
+          font-size: 11px;
+        }
+        .mast nav {
+          gap: 13px;
+        }
+      }
+
+      #homeLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 42px;
+        font-weight: 600;
+      }
+      #homeLink svg {
+        width: 26px;
+        height: 26px;
+        color: #1c3056;
+      }
+      .start:hover {
+        text-decoration: none;
+      }
+      @media (max-width: 550px) {
+        .identity span {
+          display: none;
+        }
+        #homeLink {
+          font-size: 1rem;
+        }
+      }
+
+.watchTour,#tour button{display:inline-flex;align-items:center;gap:8px;color:#303030;background:none;border:0;font:inherit;font-size:14px;cursor:pointer;padding:0;min-height:44px}
+.watchTour:hover,#tour button:hover{text-decoration:underline;text-underline-offset:4px}
+.watchTour{margin-top:10px}
+#tour{position:fixed;inset:0;width:min(94vw,1180px);height:fit-content;max-height:95dvh;padding:0;background:#fff;color:#151515;border:0;border-radius:10px;margin:auto;overflow:auto}
+#tour::backdrop{background:rgba(0,0,0,.66)}
+#tour>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px;font-size:14px}
+#tour video{display:block;width:100%;max-height:calc(94dvh - 55px);background:#111}
+#tour p{padding:16px}
+@media (max-width:760px){.watchTour{font-size:13px;margin-top:2px}#tour>div{padding:0 10px;font-size:12px}}
+@media print{.watchTour,#tour{display:none!important}}
+
+    </style>
+  </head>
+  <body>
+    <div id="landing">
+      <header class="mast">
+        <a class="wordmark" href="#home" aria-label="JobAtlas 首页"
+          ><svg viewBox="0 0 32 32" fill="none" width="32" height="32" aria-hidden="true">
+            <path
+              d="M2 25 12 5 18 8 9 27Z M13 26 21.7 8.5 30 26H23L21.6 22.4H16.7L15 26Z"
+              fill="currentColor"
+            />
+            <circle cx="22" cy="4" r="2.8" fill="currentColor" /></svg
+          >JobAtlas</a
+        >
+        <nav aria-label="产品导航">
+          <a id="caseLink" href="#case">项目介绍</a>
+          <a
+            data-repository
+            href="https://github.com/qjia0033-dev/JobAtlas"
+            target="_blank"
+            rel="noopener"
+            class="codeLink"
+            aria-label="GitHub 源码"
+            ><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.28.74-1.58-2.59-.3-5.31-1.3-5.31-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.51-1.47.12-3.07 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.84 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.32 5.73.42.36.79 1.07.79 2.15v3.22c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+        </nav>
+      </header>
+      <main class="product">
+        <section class="hero" aria-labelledby="headline">
+          <div class="lead">
+            <h1 id="headline">面试官会怎么<br />追问你的简历？</h1>
+            <p>对照岗位要求，把简历里的经历变成面试题。</p>
+            <div class="actions">
+              <a id="enter" href="#preparation" aria-controls="demo" class="enter"
+                >进入试用
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg></a
+              ><small><a href="#workspace" id="tryExample">导入简历</a></small>
+            </div>
+            <button class="watchTour" type="button" aria-haspopup="dialog" aria-controls="tour" data-watch><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="9"/><path d="M8 6.4 13.2 10 8 13.6Z" fill="currentColor" stroke="none"/></svg>看两分钟操作</button>
+          </div>
+          <div class="chart" role="group" aria-label="面试练习主题">
+            <svg viewBox="0 0 680 480" aria-hidden="true">
+              <g fill="none">
+                <path class="spine" data-rel="0" d="M329 239 L244 175 M244 175 L170 76" />
+                <path class="spine" data-rel="1" d="M329 239 L428 158 M428 158 L511 72" />
+                <path class="spine" data-rel="2" d="M329 239 L421 290 M421 290 L524 344" />
+                <path class="spine" data-rel="3" d="M329 239 L224 291 M224 291 L123 332" />
+                <path
+                  class="thin"
+                  d="M329 239 L265 375 M329 239 L392 397 M329 239 L318 314 M421 290 L485 429 M318 314 Q475 465 601 290 M318 314 Q570 345 618 120 M318 314 L198 419 M318 314 L332 430 M318 314 Q130 367 53 221"
+                />
+                <path
+                  class="side"
+                  d="M170 76 L330 52 M511 72 L330 52 M244 175 L330 52 M428 158 L330 52 M570 222 L646 186 M330 52 L393 14 M392 397 L454 453"
+                />
+                <path
+                  class="side"
+                  stroke-dasharray="3 5"
+                  d="M524 344 L570 222 M421 290 L570 222 M330 52 L475 24 M618 120 L475 24"
+                />
+                <path
+                  class="thin"
+                  stroke-dasharray="3 5"
+                  d="M570 222 L584 183 M570 222 L633 254 M330 52 L312 133 M265 375 L218 361 M265 375 L271 470 M392 397 L143 400 M392 397 L383 472 M601 290 L668 304 M601 290 L634 353 M601 290 L583 354 M601 290 L633 254 M601 290 L592 395 M601 290 L665 220 M601 290 L665 365 M601 290 L661 267 M618 120 L679 95 M618 120 L584 183 M618 120 L566 32 M618 120 L647 62 M618 120 L671 151 M618 120 L602 47 M618 120 L555 121 M198 419 L89 421 M198 419 L271 470 M198 419 L131 468 M198 419 L218 361 M198 419 L227 478 M198 419 L300 420 M198 419 L69 386 M198 419 L143 400 M332 430 L271 470 M332 430 L218 361 M332 430 L89 421 M332 430 L131 468 M332 430 Q244 295 312 133 M332 430 L300 420 M332 430 L485 429 M332 430 L383 472 M53 221 L24 135 M53 221 L15 286 M53 221 L110 215 M53 221 L3 198 M53 221 L91 157 M53 221 L127 260 M53 221 L41 327 M53 221 L63 89"
+                />
+              </g>
+              <circle cx="244" cy="175" r="8" class="axis" data-rel="0" />
+              <circle cx="428" cy="158" r="8" class="axis" data-rel="1" />
+              <circle cx="421" cy="290" r="8" class="axis" data-rel="2" />
+              <circle cx="224" cy="291" r="8" class="axis" data-rel="3" />
+              <circle cx="570" cy="222" r="6.7" class="hub" />
+              <circle cx="646" cy="186" r="3.1" class="minor" />
+              <circle cx="330" cy="52" r="6.7" class="hub" />
+              <circle cx="393" cy="14" r="3.1" class="minor" />
+              <circle cx="265" cy="375" r="6.7" class="hub" />
+              <circle cx="392" cy="397" r="6.7" class="hub" />
+              <circle cx="454" cy="453" r="3.1" class="minor" />
+              <circle cx="318" cy="314" r="4.5" class="minor" />
+              <circle cx="601" cy="290" r="5.5" class="hub" />
+              <circle cx="618" cy="120" r="5.5" class="hub" />
+              <circle cx="198" cy="419" r="5.5" class="hub" />
+              <circle cx="332" cy="430" r="5.5" class="hub" />
+              <circle cx="53" cy="221" r="5.5" class="hub" />
+              <circle cx="668" cy="304" r="3.1" class="minor" />
+              <circle cx="634" cy="353" r="3.1" class="minor" />
+              <circle cx="583" cy="354" r="3.1" class="minor" />
+              <circle cx="633" cy="254" r="3.1" class="minor" />
+              <circle cx="592" cy="395" r="3.1" class="minor" />
+              <circle cx="665" cy="220" r="3.1" class="minor" />
+              <circle cx="665" cy="365" r="3.1" class="minor" />
+              <circle cx="661" cy="267" r="3.1" class="minor" />
+              <circle cx="679" cy="95" r="3.1" class="minor" />
+              <circle cx="475" cy="24" r="3.1" class="minor" />
+              <circle cx="584" cy="183" r="3.1" class="minor" />
+              <circle cx="566" cy="32" r="3.1" class="minor" />
+              <circle cx="647" cy="62" r="3.1" class="minor" />
+              <circle cx="671" cy="151" r="3.1" class="minor" />
+              <circle cx="602" cy="47" r="3.1" class="minor" />
+              <circle cx="555" cy="121" r="3.1" class="minor" />
+              <circle cx="89" cy="421" r="3.1" class="minor" />
+              <circle cx="271" cy="470" r="3.1" class="minor" />
+              <circle cx="131" cy="468" r="3.1" class="minor" />
+              <circle cx="218" cy="361" r="3.1" class="minor" />
+              <circle cx="227" cy="478" r="3.1" class="minor" />
+              <circle cx="300" cy="420" r="3.1" class="minor" />
+              <circle cx="69" cy="386" r="3.1" class="minor" />
+              <circle cx="143" cy="400" r="3.1" class="minor" />
+              <circle cx="312" cy="133" r="3.1" class="minor" />
+              <circle cx="485" cy="429" r="3.1" class="minor" />
+              <circle cx="383" cy="472" r="3.1" class="minor" />
+              <circle cx="24" cy="135" r="3.1" class="minor" />
+              <circle cx="15" cy="286" r="3.1" class="minor" />
+              <circle cx="110" cy="215" r="3.1" class="minor" />
+              <circle cx="3" cy="198" r="3.1" class="minor" />
+              <circle cx="91" cy="157" r="3.1" class="minor" />
+              <circle cx="127" cy="260" r="3.1" class="minor" />
+              <circle cx="41" cy="327" r="3.1" class="minor" />
+              <circle cx="63" cy="89" r="3.1" class="minor" />
+            </svg>
+            <div class="role"></div>
+            <button data-topic="0" aria-controls="question" style="--x: 25%; --y: 15.833%">
+              <em>01</em><span></span></button
+            ><button data-topic="1" aria-controls="question" style="--x: 75.147%; --y: 15%">
+              <em>02</em><span></span></button
+            ><button data-topic="2" aria-controls="question" style="--x: 77.059%; --y: 71.667%">
+              <em>03</em><span></span></button
+            ><button data-topic="3" aria-controls="question" style="--x: 18.088%; --y: 69.167%">
+              <em>04</em><span></span>
+            </button>
+          </div>
+        </section>
+        <section class="reader" aria-label="面试题示例">
+          <div class="row">
+            <div class="kicker"><b id="index">03</b><span>/ 04</span></div>
+            <div class="caption">面试题示例</div>
+            <div class="arrows">
+              <button id="back" aria-label="上一题">
+                <svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m12 19-7-7 7-7" />
+                  <path d="M19 12H5" />
+                </svg></button
+              ><button id="next" aria-label="下一题">
+                <svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="readLine">
+            <h2 id="question" aria-live="polite"></h2>
+            <button id="basis" aria-expanded="false" aria-controls="reveal">
+              出题依据
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <div hidden id="reveal">
+            <div>
+              <h3>岗位要求</h3>
+              <p id="need"></p>
+            </div>
+            <div>
+              <h3 id="sourceTitle">简历原文</h3>
+              <p id="evidenceText"></p>
+            </div>
+            <div>
+              <h3>追问</h3>
+              <p id="follow"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="credit">
+        <a href="../">江倩　/　全部作品</a>
+        <div>
+          <span class="disclaimer">AI 产品经理 · 示例</span>
+          <button
+            id="preview"
+            type="button"
+            aria-label="查看工作区完整截图"
+            aria-haspopup="dialog"
+            aria-controls="viewer"
+          >
+            <picture hidden>
+              <source
+                width="390"
+                height="844"
+                media="(max-width: 660px)"
+                srcset="docs/images/workspace-phone.png"
+              />
+              <img
+                src="docs/images/workspace-desktop.png"
+                width="1360"
+                height="818"
+                fetchpriority="low"
+                alt="AI 产品经理的岗位要求、面试题和简历经历"
+              />
+            </picture>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6M10 7v6M7 10h6" /></svg
+            >工作区实图
+          </button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="tour" aria-labelledby="tourTitle"><div><strong id="tourTitle">JobAtlas　/　操作视频</strong><form method="dialog"><button aria-label="关闭视频">关闭　×</button></form></div><video data-file="./docs/walkthrough.mp4" preload="none" controls playsinline aria-label="JobAtlas 中文操作视频"></video></dialog>
+    <div class="shell" hidden>
+      <header>
+        <div class="identity">
+          <a href="#home" id="homeLink" aria-label="返回 JobAtlas 首页"
+            ><svg viewBox="0 0 32 32" fill="none" width="32" height="32" aria-hidden="true">
+              <path
+                d="M2 25 12 5 18 8 9 27Z M13 26 21.7 8.5 30 26H23L21.6 22.4H16.7L15 26Z"
+                fill="currentColor"
+              />
+              <circle cx="22" cy="4" r="2.8" fill="#eba650" /></svg
+            >JobAtlas</a
+          ><span>江倩 · FDE 作品集</span>
+        </div>
+        <nav aria-label="项目资料">
+          <a href="docs/JobAtlas.pdf" download="JobAtlas.pdf">案例 PDF</a>
+          <a href="docs/JobAtlas.pptx" download="JobAtlas.pptx">PPT</a>
+          <a data-repository href="https://github.com/qjia0033-dev/JobAtlas" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+        </nav>
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="name">
+          <h1 id="name">JobAtlas</h1>
+          <h2>岗位题图</h2>
+          <p class="summary">给每份申请留下投递时的简历。面试前，按这份简历练习。</p>
+          <a href="#preparation" class="start" aria-controls="demo">进入试用</a>
+          <div class="meta">
+            <p><span>江倩独立完成</span>产品设计、交互、开发与测试</p>
+            <p><span>技术实现</span>JavaScript、BM25、D3</p>
+          </div>
+        </section>
+        <section aria-label="项目案例">
+          <div role="tablist" class="controls" aria-label="选择案例">
+            <button role="tab" id="graph" aria-selected="true" aria-controls="graph-panel">面试图谱</button>
+            <button role="tab" id="source" aria-selected="false" aria-controls="source-panel" tabindex="-1">
+              原文核对
+            </button>
+            <button role="tab" id="copy" aria-selected="false" aria-controls="copy-panel" tabindex="-1">
+              投递版本
+            </button>
+            <button role="tab" id="recall" aria-selected="false" aria-controls="recall-panel" tabindex="-1">
+              记忆图谱
+            </button>
+            <button role="tab" id="check" aria-selected="false" aria-controls="check-panel" tabindex="-1">
+              匹配测试
+            </button>
+          </div>
+          <figure role="tabpanel" id="graph-panel" aria-labelledby="graph">
+            <button class="picture" aria-label="放大准备图谱">
+              <img
+                loading="lazy"
+                alt="AI 产品经理的岗位要求、练习和简历经历，虚线表示待核对"
+                src="docs/images/network.png"
+              />
+            </button>
+            <figcaption>
+              选一道面试题，沿线就能查到岗位要求和简历原文。换一个岗位，面试题也跟着换。
+            </figcaption>
+          </figure>
+          <figure role="tabpanel" id="source-panel" aria-labelledby="source" hidden>
+            <button class="picture" aria-label="放大原文核对截图">
+              <img
+                loading="lazy"
+                alt="检索命中率来自 200 条历史工单的离线评估"
+                src="docs/images/evidence.png"
+              />
+            </button>
+            <figcaption>
+              检索命中率从 71% 提高到 84%，能直接写成客服解决率提高吗？我让每条修改建议都能回到原句。
+            </figcaption>
+          </figure>
+
+          <figure role="tabpanel" id="copy-panel" aria-labelledby="copy" hidden>
+            <button class="picture fit" aria-label="放大投递版本截图">
+              <img
+                loading="lazy"
+                alt="澄屿科技对应为 AI 产品经理单独修改的简历"
+                src="docs/images/submissions.png"
+              />
+            </button>
+            <figcaption>我为每次投递保存独立副本。简历再改，面试练习仍能读到当时的版本。</figcaption>
+          </figure>
+          <figure role="tabpanel" id="recall-panel" aria-labelledby="recall" hidden>
+            <button class="picture" aria-label="放大记忆图谱">
+              <img
+                loading="lazy"
+                alt="练过的题关联个人记忆点，展开后核对上次回答"
+                src="docs/images/recall.png"
+              />
+            </button>
+            <figcaption>
+              点「线上解决率」，能找到两道相关题。题目颜色表示上次自评，点开后可以对照自己的作答。
+            </figcaption>
+          </figure>
+          <figure role="tabpanel" id="check-panel" aria-labelledby="check" hidden>
+            <button class="picture fit" aria-label="放大简历核对截图">
+              <img
+                loading="lazy"
+                alt="改搜「重复录入」，在简历里找回逐条核对流水号的经历"
+                src="docs/images/matching.png"
+              />
+            </button>
+            <figcaption>
+              岗位写「多记的款项」，简历写「重复录入」。搜后面四个字，就能找到核对流水号的项目。
+            </figcaption>
+          </figure>
+        </section>
+      </main>
+      <section class="engineering" aria-label="独立开发内容">
+        <h2>我做了什么</h2>
+        <div>
+          <h3>每次投了哪一版</h3>
+          <p>同一份简历常常要改好几版。我在记录投递时存一份副本，让面试题始终对应发给这家公司的那份简历。</p>
+        </div>
+        <div>
+          <h3>题目怎么来</h3>
+          <p>
+            浏览器在本机读简历，把相同的字词画出来。选好经历后，主问题和追问就用这段经历来出题。
+          </p>
+        </div>
+        <div>
+          <h3>换个说法再查</h3>
+          <p>
+            我用 56 项要求测试。过去只对上单个汉字就推荐的情况有 9 次，现在是 0 次。有经历却没找到的情况从 3 次增到 9 次，所以我加了换词查找。
+          </p>
+        </div>
+      </section>
+      <footer>
+        <span>仅供试用，刷新后重置。</span
+        ><a
+          data-repository
+          href="https://github.com/qjia0033-dev/JobAtlas/blob/main/ENGINEERING.md"
+          target="_blank"
+          rel="noopener"
+          >查看工程实测</a
+        >
+      </footer>
+    </div>
+    <dialog id="viewer" aria-label="界面截图">
+      <div class="bar"><span>点图缩放</span><button type="button" data-close>关闭 ×</button></div>
+      <div class="sheet">
+        <img alt="" role="button" tabindex="0" aria-label="切换图片缩放" aria-pressed="false" />
+      </div>
+    </dialog>
+    <section id="demo" aria-label="求职工作区" hidden>
+      <iframe title="JobAtlas 求职工作区"></iframe>
+      <div id="loading" role="status"><b>JobAtlas</b>正在打开工作区…</div>
+    </section>
+    <template id="payload"></template>
+    <script id="landingExample" type="application/json">
+      {
+        "role": "AI 产品经理",
+        "topics": [
+          {
+            "label": "需求优先级",
+            "question": "访谈了 8 位客服后，你为什么优先解决查找退款依据的问题？",
+            "requirement": "识别客服的高频需求",
+            "evidence": "访谈 8 位客服，发现处理退款例外时查找制度依据耗时，整理高频问题和例外规则。",
+            "gap": false,
+            "follow": "自动回复和原文引用只能先做一个，你选哪个？"
+          },
+          {
+            "label": "引用与转人工",
+            "question": "退款规则有例外，系统只找到了通用条款。你希望客服看到什么？",
+            "requirement": "设计回答引用和转人工流程",
+            "evidence": "设计带原文引用的回答原型。依据不足时，建议转人工处理。",
+            "gap": false,
+            "follow": "转人工后，怎样发现知识库还缺什么？"
+          },
+          {
+            "label": "命中率与解决率",
+            "question": "知识库的前五条命中率从 71% 升到 84%，能说客服解决率也提高了吗？",
+            "requirement": "评估知识库的线上解决率",
+            "evidence": "前五条命中率从 71% 升至 84%。仅做离线评估，未测线上解决率。",
+            "gap": false,
+            "follow": "如果要验证线上解决率，你会怎么设计试点？"
+          },
+          {
+            "label": "灰度上线方案",
+            "question": "只有一个客服班组可以试用，你会选哪些退款场景，什么时候扩大范围？",
+            "requirement": "独立推进灰度上线",
+            "evidence": "简历中没有这项经历的直接证据。",
+            "gap": true,
+            "follow": "如果检索命中率提高，投诉也变多了，你会怎么办？"
+          }
+        ]
+      }
+    </script>
+    <script>
+      // This sample never reads an applicant's local data or initializes the full workspace.
+      const example = JSON.parse(document.querySelector('#landingExample').textContent)
+      const topics = [...document.querySelectorAll('.chart [data-topic]')]
+      const wires = document.querySelectorAll('.chart [data-rel]')
+      const question = document.querySelector('#question')
+      const basis = document.querySelector('#basis')
+      const reveal = document.querySelector('#reveal')
+      let selected = 2
+      function selectTopic(index) {
+        selected = index
+        const item = example.topics[index]
+        for (const button of topics)
+          button.setAttribute('aria-pressed', Number(button.dataset.topic) === index)
+        for (const wire of wires) wire.classList.toggle('active', Number(wire.dataset.rel) === index)
+        document.querySelector('#index').textContent = String(index + 1).padStart(2, '0')
+        question.textContent = item.question
+        document.querySelector('#need').textContent = item.requirement
+        document.querySelector('#sourceTitle').textContent = item.gap ? '简历缺口' : '简历原文'
+        document.querySelector('#evidenceText').textContent = item.evidence
+        document.querySelector('#follow').textContent = item.follow
+      }
+      document.querySelector('.chart .role').textContent = example.role
+      for (const button of topics) {
+        const n = Number(button.dataset.topic)
+        button.querySelector('span').textContent = example.topics[n].label
+        button.onclick = () => {
+          selectTopic(n)
+          question.scrollIntoView({ block: 'nearest' })
+        }
+      }
+      document.querySelector('#back').onclick = () =>
+        selectTopic((selected + topics.length - 1) % topics.length)
+      document.querySelector('#next').onclick = () => selectTopic((selected + 1) % topics.length)
+      basis.onclick = () => {
+        reveal.hidden = !reveal.hidden
+        basis.setAttribute('aria-expanded', !reveal.hidden)
+        if (!reveal.hidden) reveal.scrollIntoView({ block: 'nearest' })
+      }
+      selectTopic(selected)
+    </script>
+    <script>
+      const tabs = [...document.querySelectorAll('[role=tab]')]
+      function select(tab) {
+        for (const b of tabs) {
+          const on = b === tab
+          b.setAttribute('aria-selected', on)
+          b.tabIndex = on ? 0 : -1
+          document.getElementById(b.getAttribute('aria-controls')).hidden = !on
+        }
+      }
+      tabs.forEach((b, i) => {
+        b.onclick = () => select(b)
+        b.onkeydown = (e) => {
+          const next = {
+            ArrowLeft: (i + tabs.length - 1) % tabs.length,
+            ArrowRight: (i + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1,
+          }[e.key]
+          if (next === undefined) return
+          e.preventDefault()
+          select(tabs[next])
+          tabs[next].focus()
+        }
+      })
+      const viewer = document.querySelector('#viewer')
+      const sheet = viewer.querySelector('.sheet')
+      const big = sheet.querySelector('img')
+      function showImage(picture) {
+        big.src = picture.currentSrc || picture.src
+        big.alt = picture.alt
+        big.setAttribute('aria-label', picture.alt + '，切换缩放')
+        big.setAttribute('aria-pressed', 'false')
+        sheet.classList.remove('zoomed')
+        viewer.showModal()
+        sheet.scrollTo(0, 0)
+      }
+      for (const b of document.querySelectorAll('.picture')) {
+        b.onclick = () => showImage(b.querySelector('img'))
+      }
+      const preview = document.querySelector('#preview')
+      preview.onclick = () => {
+        history.pushState({ screenshot: true }, '', '#screenshot')
+        showImage(preview.querySelector('img'))
+      }
+      function dismissViewer() {
+        if (location.hash !== '#screenshot') viewer.close()
+        else if (history.state?.screenshot) history.back()
+        else location.replace('#home')
+      }
+      viewer.addEventListener('cancel', (event) => {
+        event.preventDefault()
+        dismissViewer()
+      })
+      big.onkeydown = (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          big.click()
+        }
+      }
+      big.onclick = (e) => {
+        const rect = big.getBoundingClientRect()
+        const x = e.detail ? (e.clientX - rect.left) / rect.width : 0.5,
+          y = e.detail ? (e.clientY - rect.top) / rect.height : 0.5
+        const magnified = sheet.classList.toggle('zoomed')
+        big.setAttribute('aria-pressed', String(magnified))
+        if (magnified)
+          sheet.scrollTo(
+            x * big.clientWidth - sheet.clientWidth / 2,
+            y * big.clientHeight - sheet.clientHeight / 2,
+          )
+      }
+      viewer.querySelector('[data-close]').onclick = dismissViewer
+      const demo = document.querySelector('#demo')
+      const frame = demo.querySelector('iframe')
+      const landing = document.querySelector('#landing')
+      const shell = document.querySelector('.shell')
+      const launch = document.querySelector('.start')
+      const loading = document.querySelector('#loading')
+      const homeTitle = document.title
+      let requested = null
+      let mounted = null
+      function syncWorkspace() {
+        if (mounted === requested) return
+        frame.contentWindow.postMessage(
+          requested === '#memory'
+            ? 'jobatlas:memory'
+            : requested === '#preparation'
+              ? 'jobatlas:example'
+              : 'jobatlas:workspace',
+          '*',
+        )
+        mounted = requested
+      }
+      frame.addEventListener('load', () => {
+        if (mounted === null) return
+        loading.hidden = true
+        syncWorkspace()
+      })
+      function openWorkspace(section) {
+        requested = section
+        if (mounted !== null) {
+          if (loading.hidden) syncWorkspace()
+          return
+        }
+        mounted = requested
+        const encoded = document.querySelector('#payload').content.textContent.trim()
+        if (encoded)
+          frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)))
+        else frame.src = 'demo/JobAtlas.html' + section
+      }
+      function route(event) {
+        const hash = location.hash
+        const workspace = ['#workspace', '#preparation', '#memory'].includes(hash)
+        landing.hidden = workspace || hash === '#case'
+        shell.hidden = hash !== '#case'
+        demo.hidden = !workspace
+        if (viewer.open && hash !== '#screenshot') viewer.close()
+        if (workspace) {
+          document.title = hash === '#memory' ? '记忆图谱 · JobAtlas' : '求职工作区 · JobAtlas'
+          openWorkspace(hash)
+        } else if (!shell.hidden) {
+          document.title = '江倩 · JobAtlas 项目介绍'
+          launch.textContent = mounted !== null ? '返回工作区' : '进入试用'
+          launch.href = requested ?? '#preparation'
+        } else {
+          document.title = homeTitle
+          if (hash === '#screenshot' && !viewer.open) showImage(preview.querySelector('img'))
+        }
+        if (!event?.oldURL?.endsWith('#screenshot')) window.scrollTo(0, 0)
+      }
+      window.addEventListener('message', (event) => {
+        if (event.source !== frame.contentWindow || demo.hidden) return
+        if (event.data === 'jobatlas:sample-opened' && location.hash === '#workspace') {
+          requested = mounted = '#preparation'
+          history.replaceState(null, '', '#preparation')
+        }
+        if (event.data === 'jobatlas:personal' && location.hash === '#preparation') {
+          requested = mounted = '#workspace'
+          history.replaceState(null, '', '#workspace')
+          document.title = '求职工作区 · JobAtlas'
+        }
+        if (event.data === 'jobatlas:view-project') location.hash = 'case'
+        if (event.data === 'jobatlas:view-home') location.hash = 'home'
+      })
+
+// Load video only on request. Closing the dialog stops playback.
+const walkthrough = document.querySelector('#tour')
+const player = walkthrough.querySelector('video')
+for (const button of document.querySelectorAll('[data-watch]')) {
+  button.addEventListener('click', () => {
+    if (!player.getAttribute('src')) player.src = player.dataset.file
+    walkthrough.showModal()
+    player.play().catch(error => {
+      if (error.name !== 'AbortError') {
+        const message = document.createElement('p')
+        message.setAttribute('role', 'alert')
+        message.textContent = '视频未能播放，请检查网络后重新打开。'
+        walkthrough.querySelector('[role=alert]')?.remove()
+        walkthrough.append(message)
+      }
+    })
+  })
+}
+player.addEventListener('playing',()=>walkthrough.querySelector('[role=alert]')?.remove())
+walkthrough.addEventListener('close', () => player.pause())
+
+      window.addEventListener('hashchange', route)
+      route()
+    </script>
+  </body>
+</html>
