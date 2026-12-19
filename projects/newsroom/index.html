@@ -1,0 +1,1227 @@
+<!doctype html>
+<html data-jq-screen="news" lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="江倩">
+  <meta property="og:title" content="江倩的 产品作品集 · Newsroom AI">
+  <meta property="og:description" content="RSS 自动收稿，设置常用写法。用同一篇来稿试试三种写法。">
+  <meta property="og:image" content="./preview.png">
+  <meta property="og:url" content="./">
+  <meta name="description" content="江倩的 产品作品集。RSS 收稿，按来源匹配范文，再按编辑要求起草。">
+  <title>江倩 · 产品作品集 | Newsroom AI · BMI 编辑部工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22%23101010%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M1%2027%207%205h6l7%2013%202.6-9H29l-5%2018h-6L11%2014%207.5%2027Z%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%224%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+:root{
+ --ink:#121212;--text:#292929;--muted:#626262;--line:#d8d8d8;--wash:#f6f6f6;
+ --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+ --press:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;
+ --ease:cubic-bezier(.2,.75,.15,1);
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+button{color:inherit;font:inherit;padding:0;background:none;border:0;cursor:pointer}
+svg{flex:none;display:block}
+[hidden]{display:none!important}
+.print-only{display:none}
+@media screen{
+html{scroll-padding-top:82px}
+::selection{background:#171717;color:white}
+.cover button:disabled{cursor:progress;color:#777}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #111;outline-offset:4px}
+img{filter:grayscale(1)}
+.wrap{width:min(85%,1224px);margin-inline:auto}
+.skip,.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;padding:8px;clip-path:none;background:#fff;z-index:15}
+.mast,.brand,nav,nav a,.actions,.read,.switchboard,.format-tabs,.reader-row,.reader-line,.reader button,.match-end,.cover-end,.cover-end a,.case-head,.case-head a,.case-links,.brief-end,.workspace-head,.viewer-head,.section-line,.viewer-nav,.footer,.footer a,.labs summary{display:flex;align-items:center}
+.mast,.reader-line,.match-end,.cover-end,.case-head,.brief-end,.section-line,.footer{justify-content:space-between}
+.shell{display:flex;flex-direction:column;min-height:100svh}
+.mast{height:102px;flex:none;gap:8px}
+.brand{gap:8px;font:700 26px/1 Arial,sans-serif;letter-spacing:-1.4px;white-space:nowrap}
+nav{gap:36px;font-size:15px;font-weight:500}
+nav a{min-height:44px}
+.code{font-family:Arial,sans-serif;gap:8px}
+nav a:hover,.cover-end a:hover,.footer a:hover,.brief-end a:hover{text-decoration:underline;text-underline-offset:5px}
+#main,.cover{flex:1;display:flex;flex-direction:column}
+.cover-grid{flex:1;display:grid;grid-template-columns:44% 56%;align-items:center;min-height:min(60vh,650px);padding:18px 0 28px}
+.cover-copy{padding-left:1px}
+.cover h1{font-size:clamp(40px,4.68vw,70px);font-weight:650;letter-spacing:-.054em;line-height:1.24}
+.cover-copy p{font-size:clamp(15px,1.23vw,18px);color:#555;margin:25px 0 41px;line-height:1.7}
+.actions{gap:20px;flex-wrap:wrap}
+.actions small{font-size:14px;color:#666}
+.read{display:inline-flex;align-items:center;justify-content:center;gap:19px;min-height:52px;padding:0 23px;background:#111;color:white;border:1px solid #111;border-radius:9px;font-size:16px;font-weight:520;transition:background .18s}
+.read:not(:disabled):hover{background:#373737}
+.read svg,.text-link svg{transition:transform .26s var(--ease)}
+.read:hover svg{transform:translateX(3px)}
+.text-link:hover svg{transform:translate(2px,-2px)}
+
+/* Printed samples, all set in live type. */
+.cover-figure{justify-self:center;position:relative;width:min(74%,57svh);min-width:min(65%,390px);margin-left:5%;container-type:inline-size}
+.paper-stage{position:relative;isolation:isolate;margin-top:4cqw}
+.cover-link{display:block;position:relative;z-index:2;transform:rotate(-2.7deg);transition:transform .5s var(--ease)}
+.paper,.underlay{background:white;outline:1px solid #0002;box-shadow:0 2px 4px #0000000c,0 8px 14px -8px #0002,0 19px 29px -18px #0002}
+.underlay{position:absolute;inset:2% 1.8% 2%;transform:rotate(9deg) translateX(3%);padding:4%;overflow:hidden}
+.underlay.leaf{transform:rotate(3.6deg) translateX(1.5%)}
+.underlay i{display:block;border-block:1px solid #bbb;height:10%;margin-bottom:4%}
+.underlay i:last-child{height:76%;opacity:.38;background:repeating-linear-gradient(0deg,#ccc 0 1px,transparent 1px 1.45cqw)}
+.paper{position:relative;padding:4cqw 4.6cqw 3.1cqw}
+.paper.outgoing{position:absolute;z-index:3;inset:0;pointer-events:none;transform-origin:6% 55%;backface-visibility:hidden}
+.dateline,.folio{display:flex;justify-content:space-between;align-items:center}
+.dateline{border-top:.59cqw solid;border-bottom:.23cqw solid;padding:1.8cqw 0;margin-bottom:2.35cqw}
+.dateline>b{font:900 6.6cqw/1.13 var(--press);letter-spacing:.05em;-webkit-text-stroke:.09cqw}
+.dateline span{min-width:19%}
+.edition-mark{font:800 2.03cqw/1 Arial,sans-serif;letter-spacing:-.015em}
+.dateline span:last-child{text-align:right;font:600 2.8cqw var(--sans)}
+.press-image{display:block;position:relative;aspect-ratio:2.94;overflow:hidden}
+.press-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:grayscale(1) contrast(1.15) brightness(1.13)}
+.press-image:after{position:absolute;inset:0;content:"";background:radial-gradient(circle,#fff6 .5px,transparent .9px) 50% 50% / 2.4px 2.4px;opacity:.58;pointer-events:none}
+.format-copy{padding-top:2.8cqw;min-height:19cqw}
+.format-copy h2{font:850 5.04cqw/1.3 var(--press);letter-spacing:-.05em;text-wrap:balance}
+.format-copy p{font:400 3.03cqw/1.45 var(--press);margin-top:1.1cqw;color:#252525;text-wrap:pretty}
+.folio{border-top:1px solid #888;padding-top:1.55cqw;font-size:2.55cqw;font-weight:575;line-height:1.32}
+.folio span:last-child{font:1.17cqw/1 Arial, sans-serif;letter-spacing:.15em}
+.switchboard{gap:clamp(14px,2.1vw,32px);justify-content:center;margin-top:max(29px,8.1cqw)}
+.format-tabs{gap:clamp(17px,2vw,32px);position:relative}
+.switchboard button{display:grid;place-items:center;min-height:44px;white-space:nowrap}
+.format-tabs button{font-size:clamp(14px,1.18vw,17px);color:#666}
+.format-tabs button:hover,.format-tabs button[aria-pressed=true]{color:#111}
+.format-tabs button[aria-pressed=true]{font-weight:650}
+.active-line{position:absolute;bottom:0;left:0;width:var(--extent);height:2px;background:currentColor;transform:translateX(var(--offset));transition:transform .3s var(--ease),width .3s var(--ease)}
+#play-edition{width:40px}
+#play-edition svg{width:32px;overflow:visible;fill:currentColor}
+#play-edition circle{fill:none;stroke:#ccc;stroke-width:1.6}
+#play-edition .elapsed{stroke:#111;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:center}
+#play-edition.playing .play,#play-edition:not(.playing) .pause{display:none}
+@media(hover:hover) and (pointer:fine){
+ .cover-link:hover{transform:translateY(-4px) rotate(-.5deg)}
+ #play-edition:hover circle:first-child{stroke:#777}
+}
+
+/* The incoming story and its optional reference. */
+.reader{border-block:1px solid #bcbcbc;padding:18px 0 26px}
+.reader-row{color:#666;font-size:15px}
+.counter{font:15px/1.1 Arial,sans-serif;letter-spacing:.04em}
+.counter b{color:#111;font-weight:600;margin-right:4px}
+.source{border-left:1px solid #ccc;margin-left:18px;padding-left:18px;line-height:1.1}
+.reader button{gap:9px;min-height:42px;font-size:15px;color:#111;justify-content:center;white-space:nowrap}
+#change-story{margin-left:auto}
+.reader button:hover{text-decoration:underline;text-underline-offset:5px}
+#change-story svg,#compare svg{transition:transform .3s var(--ease)}
+#compare[aria-expanded=true] svg{transform:rotate(180deg)}
+#change-story:hover svg{transform:rotate(-12deg)}
+.reader-line{margin-top:12px;gap:20px}
+.reader h2{font-size:clamp(20px,1.89vw,28px);line-height:1.48;letter-spacing:-.03em;font-weight:610;text-wrap:pretty}
+.parallel{display:grid;grid-template-columns:1.22fr 1fr 1.24fr;gap:4%;padding-top:28px}
+.parallel h3{font-size:15px;font-weight:500;color:#616161;margin-bottom:12px}
+.parallel p{line-height:1.75}
+#extras{display:flex;align-items:center;column-gap:18px;flex-wrap:wrap;margin-top:8px}
+#extras label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;font-size:15px}
+#extras input{width:17px;height:17px;margin:0;accent-color:#111}
+.match-end{border-top:1px solid #ddd;margin-top:16px;padding-top:14px;gap:6px;color:var(--muted);font-size:14px}
+.match-end a{color:#111}
+.cover-end{font-size:13px;color:#666;min-height:79px;gap:12px}
+.cover-end a,.footer a{min-height:42px;gap:5px}
+.text-link,.plate figcaption a,.next-step{display:inline-flex;gap:5px;color:#111;align-items:center;font-size:16px;font-weight:540;min-height:42px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#aaa}
+.text-link:hover,.plate figcaption a:hover,.next-step:hover{text-decoration-color:#111}
+
+/* Case study */
+.case-head{position:sticky;z-index:5;top:0;min-height:78px;background:#fff;border-bottom:1px solid var(--line);gap:20px}
+.case-head>a:first-child{font:700 22px Arial,sans-serif;letter-spacing:-1px;gap:12px}
+.case-head nav{margin-left:auto;margin-right:25px}
+.case-head .read{min-height:44px;font-size:15px;gap:10px;padding:0 17px}
+.brief{padding:clamp(52px,6vw,105px) 0 0}
+.author{font-size:15px;color:var(--muted);margin-bottom:37px}
+.brief h1{font-size:clamp(40px,4.7vw,70px);font-weight:650;letter-spacing:-.05em;line-height:1.23}
+.brief-body p{font-size:clamp(17px,1.4vw,21px);line-height:1.74;text-wrap:pretty}
+.brief-body p+p{margin-top:18px}
+.brief-end{font-size:14px;color:#666;gap:16px;margin:clamp(36px,5vw,68px) 0 23px}
+.brief-end a{color:#111}
+.case-links{gap:6px 25px;flex-wrap:wrap;margin-top:16px}
+/* Sections and the five views of the editor */
+.section {padding-block:clamp(42px,4.5vw,76px)}
+.section.wrap {border-top:1px solid var(--line)}
+.section-line {justify-content:space-between;gap:12px;margin-bottom:clamp(36px,4vw,62px);line-height:1.3}
+.section-line span {font-size:19px;font-weight:600}
+.section-line span:last-child {font-size:14px;color:var(--muted);font-weight:400}
+.section h2 {font-size:clamp(36px,3.54vw,56px);line-height:1.2;font-weight:650;letter-spacing:-.055em;text-wrap:balance}
+.section p,.exercise blockquote {font-size:clamp(17px,1.29vw,21px);line-height:1.75;color:var(--text);margin-top:20px;text-wrap:pretty}
+.workspace {background:#fff;border-top:1px solid #bbb}
+.workspace-head,.viewer-nav {justify-content:space-between;gap:18px}
+.workspace-head {margin-bottom:clamp(28px,3.45vw,56px)}
+.gallery-tabs {display:grid;grid-template-columns:repeat(5,1fr);counter-reset:steps;border-bottom:1px solid #ccc}
+.gallery-tabs button {position:relative;min-height:56px;color:var(--muted);font-size:clamp(16px,1.4vw,21px);counter-increment:steps}
+.gallery-tabs button::before {content:"0" counter(steps);font:14px Arial,sans-serif;margin-right:14px;color:var(--muted)}
+.gallery-tabs button::after {content:"";height:2px;position:absolute;inset:auto 0 -1px;background:var(--ink);transform:scaleX(0);transition:transform .3s var(--ease)}
+.gallery-tabs button:is(:hover,[aria-selected=true]) {color:var(--ink)}
+.gallery-tabs [aria-selected=true]::before {color:#111}
+.gallery-tabs [aria-selected=true] {font-weight:650}
+.gallery-tabs [aria-selected=true]::after {transform:scaleX(1)}
+.plate {display:grid;grid-template-columns:minmax(0,2.35fr) minmax(220px,1fr);align-items:center;gap:5.4%;padding-block:clamp(22px,3.4vw,50px)}
+.frame {aspect-ratio:1.49;display:grid;align-items:center}
+.frame img,.trial-preview img {display:block;width:100%;height:auto;box-shadow:0 1px 2px #0001,0 14px 34px -10px #0001;outline:1px solid #0002}
+.frame img {cursor:zoom-in;transition:transform .44s var(--ease)}
+.frame img:hover {transform:scale(1.012)}
+.plate h3 {font:700 clamp(27px,2.7vw,48px)/1.35 var(--sans);letter-spacing:-.035em}
+.plate p {margin-top:16px;max-width:17em}
+.plate figcaption a {color:var(--ink)}
+.enlarge {display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--muted);margin-top:10px}
+.enlarge::before {content:'＋';font-size:18px}
+.enlarge:hover {color:var(--ink)}
+.viewer-nav {border-top:1px solid var(--line);padding-top:15px}
+.view-index {font:15px Arial,sans-serif;color:var(--muted)}
+.next-step::before {display:none}
+#viewer {width:min(96vw,1640px);max-width:96vw;max-height:94dvh;overflow:hidden;margin:auto;padding:0;border:none;background:white;color:var(--ink)}
+#viewer::backdrop {background:#101010c9}
+.viewer-head {justify-content:space-between;padding:3px 20px;border-bottom:1px solid var(--line)}
+.viewer-head button {min-height:44px;padding-inline:10px}
+.viewer-image {max-height:calc(94dvh - 52px);overflow:auto;overscroll-behavior:contain}
+.viewer-image img {display:block;width:100%;min-width:1040px;height:auto}
+body:has(#viewer[open]) {overflow:hidden}
+
+/* Proofreading */
+.exercise.section {border-top:0;padding-bottom:0}
+.exercise-grid,.results-grid,.brief-grid,.incident {display:grid;grid-template-columns:42fr 53fr;gap:7%;align-items:start}
+.exercise blockquote {max-width:21em;padding-left:1em;border-left:2px solid var(--line);font-family:var(--sans);margin-block:25px 12px}
+.proof button {display:flex;width:100%;align-items:baseline;text-align:left;gap:clamp(14px,2vw,28px);border-top:1px solid var(--line);padding:18px 12px;font-size:clamp(16px,1.32vw,22px);line-height:1.6;transition:background-color .21s}
+.proof button:last-child {border-bottom:1px solid var(--line)}
+.proof b {font:600 18px var(--sans);color:var(--muted)}
+.proof button:hover {background:var(--wash)}
+.proof button[aria-pressed=true] {color:#111;background:#eee}
+.proof button[aria-pressed=true] b {color:inherit}
+.proof button[data-note=accurate][aria-pressed=true]{color:#fff;background:#111}
+.proof [role=status] {min-height:6.7em;padding-top:13px}
+.proof p {font-size:clamp(16px,1.2vw,19px);margin-top:0}
+.headline {border-top:1px solid var(--line);text-align:center;font-family:var(--sans);line-height:1.3;letter-spacing:-.04em;padding-block:clamp(50px,7vw,126px) clamp(66px,8vw,156px);container-type:inline-size}
+.old-title {font-size:3.65cqw;color:#747474}
+.headline h2 {margin-top:.42em;font-size:5.55cqw}
+.headline del,.headline em {position:relative;text-decoration:none;font-style:normal;white-space:nowrap}
+.headline svg {position:absolute;left:-2%;width:104%;fill:none;stroke:#111;stroke-linecap:round;stroke-width:3px;top:32%;overflow:visible}
+.headline em svg {top:96%}
+
+/* Results and replay */
+.results-intro p,.replay .exercise-grid>div:first-child p,.incident p,.trial-lead {max-width:21em}
+.chart figcaption {font-size:clamp(17px,1.38vw,23px);line-height:1.45;font-weight:600;margin-bottom:20px;text-wrap:balance}
+.rounds button {display:grid;grid-template-columns:7em 1fr 1.5em;align-items:center;gap:12px;font-size:15px;width:100%;text-align:left;min-height:47px;padding:0 10px;font-variant-numeric:tabular-nums}
+.rounds button:hover {background:var(--wash)}
+.rounds b {text-align:right;font:24px/1 var(--sans)}
+.rounds meter {width:100%;height:12px;appearance:none;border:none;background:#eee;--fill:#525252;transform-origin:left}
+.rounds meter::-webkit-meter-bar {background:#eee;border:none;border-radius:0;height:100%}
+.rounds meter::-webkit-meter-optimum-value {background:var(--fill)}
+.rounds meter::-moz-meter-bar {background:var(--fill)}
+.rounds button[aria-pressed=true] {color:#111;font-weight:650;background:#f2f2f2}
+.rounds button[aria-pressed=true] meter {--fill:#111}
+.chart>p,.metrics p {font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px}
+.metrics {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.value {font-size:18px}
+.value b {font:clamp(44px,4.4vw,72px)/1 var(--sans);letter-spacing:-.05em}
+#info,.methods p,.trace p {font-size:17px;line-height:1.7}
+#info {min-height:3.4em}
+.methods {border-top:1px solid var(--line);margin-top:32px}
+.methods summary {cursor:pointer;padding-block:14px 0;font-weight:550;min-height:44px}
+.methods a {text-decoration:underline;text-underline-offset:4px}
+.methods p {max-width:50em}
+.incident p.incident-links {display:flex;flex-wrap:wrap;column-gap:22px}
+.versions h2 {font-size:clamp(38px,3.48vw,65px)}
+.revision-lab {min-width:0;border-block:1px solid var(--ink);}
+.lab-head,.lab-pair h3 {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.lab-head {padding-block:12px;font-size:clamp(15px,1.18vw,20px);font-weight:550;}
+.lab-head button {color:inherit;background:none;border:0;padding:8px 0 8px 8px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;}
+.lab-pair {display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);}
+.lab-pair > div {padding:23px 0;}
+.lab-pair > div:first-child {padding-right:clamp(16px,2vw,35px);}
+.lab-pair > div+div {border-left:1px solid var(--line);padding-left:clamp(16px,2vw,35px);}
+.lab-pair h3 {font-size:18px;font-weight:600;flex-wrap:wrap;}
+.lab-pair small {font-weight:400;color:var(--muted);font-size:15px;}
+.lab-title {font-size:clamp(20px,1.8vw,32px);line-height:1.55;font-weight:500;margin:20px 0;font-variant-numeric:tabular-nums;}
+.lab-title span {white-space:nowrap;}
+.lab-title .changed {color:#111;text-decoration:underline double;text-underline-offset:.18em;}
+.lab-pair .read {font-size:16px;width:100%;padding-inline:8px;}
+#sign-copy {background:white;color:var(--ink);}
+.lab-pair button:disabled {opacity:.53;cursor:default;}
+.lab-status {padding:15px 0;min-height:calc(3.4em + 30px);font-size:17px;}
+.lab-status.blocked {font-weight:600;color:#111;}
+@media(max-width:1100px) { .versions .incident {grid-template-columns:1fr;gap:28px;} }
+@media(max-width:560px) {
+  .lab-head {font-size:14px;gap:4px;}
+  .lab-pair > div {padding-block:17px;}
+  .lab-pair > div:first-child {padding-right:9px;}
+  .lab-pair > div+div {padding-left:9px;}
+  .lab-pair h3 {display:grid;gap:0;font-size:16px;}
+  .lab-title {font-size:clamp(15px,4.5vw,22px);margin-block:12px;}
+  .lab-pair .read {padding-inline:0;font-size:clamp(13px,3.8vw,16px);}
+  .lab-status {font-size:16px;}
+}
+#sign-copy:enabled:hover {background:var(--wash)}
+.trace div {display:flex;justify-content:space-between;gap:10px;padding-block:16px;border-top:1px solid var(--line);font-size:clamp(16px,1.3vw,20px)}
+.trace div:first-child {border-color:var(--ink)}
+.trace b {text-align:right;font-weight:550}
+.trace p {margin-top:10px}
+#stage {color:#111}
+#resume {margin-top:24px}
+.trial-preview img {transition:transform .4s var(--ease)}
+.trial-preview:hover img {transform:translateY(-5px)}
+.brief-body p:first-child {margin-top:0}
+.brief-body .text-link {margin-top:18px}
+
+.labs{border-top:1px solid #aaa;padding-block:clamp(44px,5vw,80px)}
+.labs>h2{font-size:clamp(32px,3.5vw,56px);letter-spacing:-.04em;font-weight:650;margin-bottom:30px}
+.experiment{border-top:1px solid #ccc}
+.experiment:last-child{border-bottom:1px solid #ccc}
+.experiment>summary{min-height:94px;list-style:none;cursor:pointer;gap:3vw;padding:20px 0}
+.experiment>summary::-webkit-details-marker{display:none}
+.experiment>summary span{font-size:15px;min-width:7em;color:#626262}
+.experiment>summary strong{font-size:clamp(18px,1.76vw,27px);font-weight:580;letter-spacing:-.03em}
+.experiment>summary svg{margin-left:auto;transition:transform .25s var(--ease)}
+.experiment[open]>summary svg{transform:rotate(45deg)}
+.experiment>summary:hover strong{text-decoration:underline;text-underline-offset:5px}
+.experiment>.section{padding-block:26px 55px}
+.experiment .exercise{padding-bottom:0}
+.experiment .section h2{font-size:clamp(26px,2.52vw,40px)}
+.experiment .headline{padding-block:4.5vw 6vw;border:0}
+.experiment .headline h2{font-size:4.9cqw}
+.experiment .old-title{font-size:3.4cqw}
+.footer{border-top:1px solid #aaa;padding-block:18px;color:#555;font-size:14px}
+.footer a{display:flex;gap:6px;align-items:center;min-height:44px}
+
+@media(prefers-reduced-motion:no-preference){
+  .cover-copy>*{animation:lift .6s var(--ease) backwards}
+  .cover-copy p{animation-delay:80ms}
+  .cover-copy .actions{animation-delay:135ms}
+  .paper-stage{animation:settle .88s var(--ease) backwards}
+  .underlay{animation:unfold .95s .15s var(--ease) backwards}
+  .switchboard{animation:lift .46s .34s var(--ease) backwards}
+  #viewer[open]{animation:lift .25s var(--ease)}
+  @keyframes lift{from{opacity:0;transform:translateY(12px)}}
+  @keyframes settle{from{opacity:0;transform:translateY(22px) rotate(5deg) scale(.96)}}
+  @keyframes unfold{from{transform:rotate(-2deg)}}
+}
+@media(max-width:1100px){
+ .wrap{width:90%}
+ .mast{height:85px}
+ .cover-grid{min-height:0}
+ .cover-copy p{max-width:22em}
+ .cover-figure{width:80%}
+ .plate{grid-template-columns:minmax(0,2fr) 1fr;gap:4%}
+ .case-head nav{gap:24px;margin-right:10px}
+}
+@media(min-width:821px) and (max-height:780px){
+ .mast{height:80px}
+ .cover-grid{padding:10px 0 24px}
+ .cover-figure{width:min(76%,56svh);min-width:min(69%,367px)}
+ .switchboard{margin-top:max(22px,6.4cqw)}
+ .reader{padding:12px 0 17px}
+ .reader-line{margin-top:4px}
+ .cover-end{min-height:60px}
+ .cover-copy p{margin:20px 0 33px}
+}
+@media(max-width:920px){
+ .plate,.exercise-grid,.results-grid,.brief-grid,.incident{grid-template-columns:1fr;gap:28px}
+ .plate figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+ .plate p,.exercise blockquote,.results-intro p,.replay .exercise-grid>div:first-child p,.incident p,.trial-lead{max-width:32em}
+ .plate p{margin-top:10px}
+ .enlarge{flex-shrink:0;margin-top:0}
+ .proof [role=status]{min-height:7.1em}
+ .trial-preview{margin-top:10px}
+ .case-head nav{display:none}
+}
+@media(max-width:820px){
+ html{scroll-padding-top:67px}
+ .wrap{width:87%;max-width:565px}
+ .mast{height:75px}
+ .brand{font-size:22px;gap:6px;letter-spacing:-1.25px}
+ .brand svg{width:26px;height:26px}
+ nav{gap:20px;font-size:14px}
+ .code span{display:none}
+ .code svg{width:20px;height:20px}
+ .cover-grid{display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;padding:25px 0 22px;gap:26px}
+ .cover-copy{padding:0}
+ .cover h1{font-size:clamp(35px,10.3vw,54px);font-weight:645;line-height:1.23}
+ .cover-copy p{max-width:none;font-size:clamp(14px,3.6vw,17px);margin:14px 0 21px}
+ .actions{gap:16px}
+ .actions small{font-size:13px}
+ .read{min-height:44px;font-size:15px;padding-inline:17px;gap:12px;border-radius:7px}
+ .read svg{width:18px}
+ .cover-figure{align-self:center;margin:0;min-width:0;width:min(88%,410px)}
+ .paper-stage{margin:4cqw auto 0}
+ .format-copy{min-height:22.8cqw}
+ .format-copy h2{font-size:5.1cqw}
+ .format-copy p{font-size:3.55cqw;margin-top:1.5cqw}
+ .folio{font-size:3.1cqw}
+ .switchboard{margin:7cqw -6% 0;gap:5.5vw}
+ .format-tabs{gap:5.5vw}
+ .format-tabs button{font-size:clamp(14px,3.7vw,17px)}
+ #play-edition{width:35px}
+ #play-edition svg{width:30px}
+ .reader{padding:9px 0 9px}
+ .source{margin-left:12px;padding-left:12px}
+ .counter,.reader-row{font-size:13px}
+ .reader button{font-size:14px}
+ .reader-line{gap:8px;margin-top:6px}
+ .reader h2{font-size:clamp(18px,4vw,21px)}
+ .parallel{grid-template-columns:1fr;gap:22px;padding-top:18px}
+ .parallel h3{font-size:14px;margin-bottom:6px}
+ .parallel p{font-size:16px}
+ .match-end{align-items:flex-start;flex-direction:column;font-size:13px}
+ .cover-end{font-size:12px;min-height:54px;flex-wrap:wrap}
+ .cover-end a{gap:3px}
+ .case-head{min-height:67px}
+ .case-head>a:first-child{font-size:20px;gap:8px}
+ .case-head .read{padding-inline:12px;font-size:14px}
+ .author{font-size:13px;margin-bottom:25px}
+ .brief h1{font-size:clamp(34px,9vw,53px)}
+ .case-links{gap:0 15px}
+ .brief-end{font-size:12px}
+ .brief-end a{display:none}
+ .experiment>summary{display:grid;grid-template-columns:1fr auto;gap:10px}
+ .experiment>summary svg{grid-area:1/2/3/3}
+ .experiment>summary span{font-size:14px}
+ .experiment>summary strong{font-size:18px}
+ .experiment .headline h2{font-size:5.85cqw}
+ .experiment .old-title{font-size:4.6cqw}
+ .experiment .headline{padding:10px 0 42px}
+}
+@media(max-width:620px){
+ .gallery-tabs button::before{display:none}
+ .text-link,.plate figcaption a,.next-step{font-size:14px}
+ .section {padding-block:44px}
+  .section-line {margin-bottom:30px}
+  .section-line span {gap:8px;font-size:15px}
+  .section-line span:last-child {font-size:12px}
+  .section h2 {font-size:clamp(30px,8.3vw,44px)}
+  .workspace-head {align-items:start;flex-direction:column;gap:10px;margin-bottom:15px}
+  .gallery-tabs button {font-size:clamp(14px,3.8vw,17px);min-height:46px}
+  .plate figcaption {position:relative;display:block}
+  .enlarge {position:absolute;right:0;top:-5px;font-size:14px}
+  .plate h3 {font-size:24px}
+  .viewer-nav {padding-top:8px}
+  .section p,.exercise blockquote {font-size:17px}
+  .proof button {padding:14px 6px;gap:12px}
+  .proof p,.trace p,.methods p,#info {font-size:16px}
+  .proof [role=status] {min-height:8em}
+  .headline {padding-block:44px 54px}
+  .old-title {font-size:4.7cqw}
+  .headline h2 {font-size:5.95cqw;margin-top:.75em}
+  .rounds button {padding-inline:4px;font-size:14px;gap:4px}
+  .chart>p,.metrics p {font-size:14px}
+  #info {min-height:5.1em}
+}
+@media(max-width:480px){
+ .reader-line{display:block;margin-top:6px}
+ #compare{margin-top:4px}
+ .cover-grid{gap:24px;padding-block:15px 16px}
+ .cover-figure{width:min(87%,38svh);min-width:260px}
+}
+@media(max-width:480px) and (max-height:830px){
+ .mast{height:65px}
+ .cover-grid{padding:12px 0;gap:20px}
+ .cover-end{min-height:48px}
+}
+@media(max-width:365px){
+ .mast{height:62px}
+ .brand{font-size:19px}
+ .brand svg{width:23px;height:23px}
+ nav{gap:13px}
+ .cover-end{font-size:11px;gap:3px}
+ .cover-end svg{width:13px}
+ .cover-figure{min-width:244px}
+ .format-tabs,.switchboard{gap:4vw}
+ .cover-copy p{font-size:13px}
+ .cover-grid{gap:21px}
+ .section-line span:last-child{font-size:11px}
+ .plate h3{font-size:21px}
+}
+@media(min-width:1101px) and (max-height:680px){
+ .cover-figure{min-width:0;width:min(70%,54svh)}
+ .mast{height:70px}
+ .cover-end{min-height:50px}
+ .reader{padding:8px 0 12px}
+ .cover-grid{padding-block:13px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .frame img:hover,.trial-preview:hover img{transform:none}
+}
+}
+
+.watchTour,#tour button{display:inline-flex;align-items:center;gap:8px;color:#303030;background:none;border:0;font:inherit;font-size:14px;cursor:pointer;padding:0;min-height:44px}
+.watchTour:hover,#tour button:hover{text-decoration:underline;text-underline-offset:4px}
+.watchTour{margin-top:10px}
+#tour{position:fixed;inset:0;width:min(94vw,1180px);height:fit-content;max-height:95dvh;padding:0;background:#fff;color:#151515;border:0;border-radius:10px;margin:auto;overflow:auto}
+#tour::backdrop{background:rgba(0,0,0,.66)}
+#tour>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px;font-size:14px}
+#tour video{display:block;width:100%;max-height:calc(94dvh - 55px);background:#111}
+#tour p{padding:16px}
+@media (max-width:760px){.watchTour{font-size:13px;margin-top:2px}#tour>div{padding:0 10px;font-size:12px}}
+@media print{.watchTour,#tour{display:none!important}}
+
+.deskStudy{display:grid;grid-template-columns:1fr 1fr;gap:9%;padding-block:68px;border-bottom:1px solid #ccc;align-items:center}
+.deskStudy h2{font-size:clamp(25px,2.7vw,40px);letter-spacing:-.045em;line-height:1.3}
+.deskStudy p{color:#454545;line-height:1.85;margin:16px 0 0}
+.deskStudy table{border-collapse:collapse;width:100%;margin-bottom:12px;text-align:right;font-variant-numeric:tabular-nums}
+.deskStudy caption{text-align:left;font-weight:600;padding-bottom:12px;border-bottom:1px solid #111}
+.deskStudy th,.deskStudy td{padding:12px 0;border-bottom:1px solid #dedede}
+.deskStudy th{color:#595959;font-size:14px;font-weight:450}
+.deskStudy tr>*:first-child{text-align:left}
+@media(max-width:760px){.deskStudy{grid-template-columns:1fr;gap:26px;padding-block:36px}.deskStudy p{font-size:15px}}
+
+</style>
+  <style media="print">
+@page{size:1280px 720px;margin:0}
+html,body{width:1280px;margin:0;padding:0;background:#fff;color:#111}
+body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body>:not(.print-case){display:none!important}
+.print-case{display:block;font:20px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.sheet{box-sizing:border-box;width:1280px;height:720px;padding:0 72px;display:grid;grid-template-rows:100px 548px 72px;break-before:page}
+.sheet:first-child{break-before:auto}
+.sheet a{color:inherit;text-decoration:none}
+.sheet img{display:block;filter:grayscale(1);object-fit:cover}
+.sheet header,.sheet footer,.sheet .wordmark,.print-band,.print-mast,.paper-edge,.print-choice,.print-compare div{display:flex;align-items:center;justify-content:space-between}
+.sheet .wordmark{gap:9px;font:700 30px/1 Arial,sans-serif;letter-spacing:-1.5px}
+.sheet header>span{font-size:19px;font-weight:500}
+.sheet footer{border-top:1px solid #bbb;font-size:17px;color:#575757}
+.sheet footer a{color:#111}
+.sheet .spread{display:grid;grid-template-columns:475px 595px;gap:66px;align-items:center}
+.print-copy h2{font-weight:660;font-size:67px;letter-spacing:-.053em;line-height:1.24}
+.print-copy p{font-size:26px;line-height:1.63;margin-top:26px;max-width:17em;text-wrap:pretty;color:#454545}
+.sheet .jump{margin-top:38px;display:inline-flex;align-items:center;gap:23px;font-size:20px;font-weight:560;background:#111;color:#fff;border-radius:8px;padding:12px 23px}
+.sheet .jump span{font:24px/1 Arial,sans-serif}
+.print-art{min-width:0}
+.print-art>a{display:block}
+.print-art span{font-size:20px;color:#555}
+.print-paper{width:564px;margin:auto;transform:rotate(-2.6deg);border:1px solid #c4c4c4;padding:22px 24px 15px;background:#fff;box-shadow:9px 10px 0 #eee,11px 12px 0 #cacaca}
+.print-mast{border-top:2px solid;border-bottom:1px solid;padding:8px 0 11px}
+.print-paper .print-mast span{width:86px;color:#111;font:700 13px/1 Arial,sans-serif}
+.print-paper .print-mast span:last-child{text-align:right;font-size:16px}
+.print-mast b{font:700 35px/1.2 var(--press,"Songti SC",serif);letter-spacing:.1em}
+.print-paper img{width:100%;height:182px;margin:13px 0 14px}
+.print-paper strong{font:700 31px/1.3 var(--press,"Songti SC",serif)}
+.print-paper p{margin:7px 0 20px;font-size:19px}
+.paper-edge{border-top:1px solid #888;padding-top:10px;font-size:15px}
+.paper-edge span{font-size:9px}
+.print-band{border-bottom:1.5px solid;padding-bottom:16px;font-size:23px}
+.print-pair a{display:flex;align-items:center;gap:28px;padding:25px 0;border-bottom:1px solid #ccc}
+.print-pair img{width:168px;height:122px}
+.print-pair strong{display:block;margin-top:10px;font-size:30px;line-height:1.36;letter-spacing:-.025em}
+.print-read>div{padding:22px 0;border-top:1px solid #aaa}
+.print-read>div:first-child{border-color:#111}
+.print-read p{font-size:28px;line-height:1.55;margin-top:10px}
+.print-read p b,.print-compare ins{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.print-choice b{font-size:23px;font-weight:550}
+.print-compare img{width:100%;height:203px;margin-bottom:12px}
+.print-compare div{padding:21px 0;border-bottom:1px solid #ccc}
+.print-compare strong{font-size:30px;letter-spacing:-.045em}
+.print-compare del{text-decoration-thickness:2px;color:#666}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;text-align:center;align-items:end;padding:26px 0 12px}
+.bars b{font:600 40px/1 Arial,sans-serif}
+.bars i{display:block;margin:12px 0;background:#111}
+.bars div:nth-child(-n+2) i{background:#aaa}
+.print-legend{display:grid;grid-template-columns:226px 349px;gap:20px;text-align:center}
+.print-legend span{padding-top:10px;border-top:1px solid #aaa}
+
+</style>
+<style>
+#folio-nav{box-sizing:border-box;position:sticky;top:0;z-index:20;flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:42px;background:#fff;color:#171717;border-bottom:1px solid #dedede;padding:0 max(5%,(100% - 1260px)/2);font:500 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+#folio-nav div{display:flex;align-items:center;gap:clamp(14px,2.2vw,35px)}
+#folio-nav a{height:42px;display:inline-flex;align-items:center;font:inherit;text-decoration:none;box-sizing:border-box;padding:0;color:#525252;border:0;border-radius:0;background:none}
+#folio-nav a[aria-current],#folio-nav a:hover{color:#101010;box-shadow:inset 0 -2px currentColor}
+#folio-nav a[aria-current]{font-weight:650}
+#folio-nav .back{color:#171717;font-weight:550}
+#folio-nav a:focus-visible{outline:2px solid #151515;outline-offset:-2px}
+#folio-nav .links{display:flex;gap:18px}
+html{scroll-padding-top:42px}
+@media(max-width:760px){#folio-nav .links{display:none}#folio-nav{padding:0 3.5%;font-size:12px}#folio-nav div{gap:12px}}
+@media(max-width:395px){#folio-nav{font-size:11.5px;padding:0 2.5%}#folio-nav div{gap:8px}}
+@media(max-width:365px){#folio-nav{font-size:10.5px;letter-spacing:-.15px}#folio-nav div{gap:6px}}
+@media print{#folio-nav,.case-tools{display:none!important}}
+.case-head{top:42px}.shell{min-height:calc(100svh - 42px)}
+    @media screen{
+      :is(#title,.brief h1,#exercise-title,#versions-title,#replay-title,#trial-title){
+        position:relative;box-sizing:border-box;align-content:center;
+        width:fit-content;max-width:100%;min-height:var(--pose-height,2.66em);
+        padding-right:calc(var(--pose-height,2.66em)*2/3 + .16em);
+      }
+      :is(#title,.brief h1,#exercise-title,#versions-title,#replay-title,#trial-title)::after{
+        content:"";position:absolute;top:50%;right:0;pointer-events:none;
+        height:var(--pose-height,2.66em);aspect-ratio:2/3;transform:translateY(-50%);
+        background:0 50% / 8000% 100% no-repeat url("../portrait/greet.webp");
+      }
+      
+        #title,.brief h1{font-size:min(4vw,58px)}
+        @media(max-width:820px){#title,.brief h1{font-size:min(9.7vw,54px)}}
+        #exercise-title,#versions-title,#replay-title,#trial-title{--pose-height:2.1em}
+    
+    }
+    @media screen and (prefers-reduced-motion:no-preference){
+      @keyframes jqGesture{from{background-position-x:0%}to{background-position-x:100%}}
+      :is(#title,.brief h1,#exercise-title,#versions-title,#replay-title,#trial-title).jq-gesture::after{animation:jqGesture 3.333333s steps(79,end) both}
+    }
+    </style><style media="screen">
+/* Navigation shared by the standalone projects. Keep its height in sync with
+   the native app viewports and respect the contrast of the product themes. */
+html[data-jq-screen] {
+  --sea:#006794;
+  --pen:#f02137;
+  --action:#da1930;
+  --ruler:#aac8d6;
+  --press-face:"DIN Condensed",Impact,"Arial Narrow",sans-serif;
+}
+#folio-nav {
+  z-index:60;
+  border-color:var(--sea);
+  font-family:"Helvetica Neue","PingFang SC",sans-serif;
+  background:#fff;
+}
+#folio-nav .back, #folio-nav a[aria-current], #folio-nav a:hover {
+  color:var(--sea);
+  font-weight:700;
+  box-shadow:none;
+}
+#folio-nav .back {font-weight:650}
+#folio-nav a {position:relative;color:#161a1f}
+#folio-nav a:hover {text-decoration:underline;text-underline-offset:.32em}
+#folio-nav a[aria-current]::after {
+  content:"";
+  position:absolute;
+  height:5px;
+  inset:calc(100% - 10px) -4% auto;
+  background:var(--pen);
+  clip-path:polygon(1% 70%,36% 21%,83% 5%,67% 53%,99% 21%,99% 62%,55% 100%,63% 50%,0 100%);
+}
+#folio-nav a:focus-visible {outline-color:var(--sea)}
+@media(min-width:761px) {
+  #folio-nav {font-size:14px}
+  #folio-nav .back::before {
+    content:"";display:block;width:17px;height:17px;margin-right:12px;background:var(--pen);
+    clip-path:polygon(50% 0,55% 37%,85% 13%,62% 45%,100% 50%,62% 55%,87% 87%,55% 63%,50% 100%,45% 63%,13% 87%,38% 55%,0 50%,38% 45%,13% 13%,45% 37%);
+  }
+}
+@media(max-width:365px) {
+  [data-jq-screen=case] #folio-nav, [data-jq-screen=trial] #folio-nav {margin-inline:calc(50% - 48vw);width:96vw}
+}
+.jq-edition {
+  display:flex;align-items:center;gap:.78em;
+  margin:0 0 clamp(12px,1.8vw,23px);
+  color:var(--sea);font:650 clamp(13px,1.05vw,16px)/1.4 "Helvetica Neue","PingFang SC",sans-serif;
+  letter-spacing:.015em;
+}
+.jq-edition::before {content:"";width:1.7em;height:3px;background:var(--pen);transform:rotate(-4deg)}
+/* Project covers */
+[data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand,.spread .copy small,.reader .counter b,.reader .kicker b,header .identity>a,.brief-end a,.lab-head button) {color:var(--sea)}
+[data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand,[data-jq-screen=case] body>header b){
+  color:var(--sea);
+  font:700 clamp(38px,4.6vw,68px)/1 var(--press-face);
+  text-transform:uppercase;
+  letter-spacing:-.018em;
+  padding-top:.12em;
+}
+[data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand) svg {
+  width:.73em;height:.73em;margin-top:-.14em;flex:none;
+}
+[data-jq-screen] :is(.mast,.case-head,.shell header,body>header,.reader,.cover-end,.credit,.footer,.case-tools,.record,.exercise-grid,.revision-lab,.practice){border-color:var(--sea)}
+[data-jq-screen] :is(.mast,.shell header,body>header) nav a:hover {text-decoration-color:var(--pen);text-decoration-thickness:2px}
+[data-jq-screen] :is(.read,.enter,.start[href],.primary[href],.case-tools a:first-child),
+[data-jq-screen=trial] :is(#intro,#exercise,#between,#results) button.primary{
+  border-radius:0;
+  background:var(--action);
+  color:white;
+  font-weight:620;
+  border-color:var(--action);
+  text-decoration:none;
+}
+[data-jq-screen] :is(.read,.enter,.start[href],.primary[href],.case-tools a:first-child):hover:not(:disabled),
+[data-jq-screen=trial] :is(#intro,#exercise,#between,#results) button.primary:enabled:hover{background:#b3152a;color:white;border-color:#b3152a}
+[data-jq-screen] :is(.watchTour,.text-link,.credit a,.cover-end a,.footer a,.case-links a,.reader h3,.lead p small a,#basis,#compare,#change-story,.controls [aria-selected=true]){color:var(--sea)}
+[data-jq-screen] :is(.text-link,.reader a,#compare,#change-story,.credit a,.cover-end a,.watchTour):hover{text-decoration-color:var(--pen)}
+[data-jq-screen] :is(.watchTour svg,.case-head>a:first-child,.text-link svg,summary>svg){color:var(--sea)}
+@media(max-width:540px) {
+  [data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand,[data-jq-screen=case] body>header b){font-size:clamp(28px,8.6vw,38px);letter-spacing:-.02em}
+}
+/* Newsroom. The newspaper itself is still a live, switchable edition. */
+html[data-jq-screen=news] {scroll-padding-top:132px}
+@media(max-width:820px){html[data-jq-screen=news]{scroll-padding-top:118px}}
+[data-jq-screen=news] .cover-figure .underlay {background:#e9f6fb;outline-color:#9cc3d2}
+[data-jq-screen=news] .cover-figure .underlay.leaf {background:var(--sea)}
+[data-jq-screen=news] .cover-figure .underlay.leaf i{opacity:.3;border-color:#fff}
+[data-jq-screen=news] .cover-link .paper{background:#fffef9}
+[data-jq-screen=news] :is(.dateline,.folio,#play-edition,.format-tabs button[aria-pressed=true],.section-line,.experiment[open]>summary strong,#page-index,.case-head>a:first-child,.lab-pair h3){color:var(--sea);border-color:var(--sea)}
+[data-jq-screen=news] #play-edition .elapsed {stroke:var(--pen)}
+[data-jq-screen=news] .active-line{background:var(--pen);height:3px}
+[data-jq-screen=news] .case-head a.read{color:white}
+[data-jq-screen=news] :is(.rounds button[aria-pressed=true],.lab-status.blocked){color:var(--sea);background:#edf7fa}
+[data-jq-screen=news] .rounds button[aria-pressed=true] meter{--fill:var(--sea)}
+[data-jq-screen=news] .lab-title .changed{color:#be1128;text-decoration-color:var(--pen)}
+[data-jq-screen=news] #sign-copy{border:1px solid var(--sea);color:var(--sea);background:#fff}
+[data-jq-screen=news] #sign-copy:hover:not(:disabled){background:var(--sea);color:white}
+[data-jq-screen=news] .lab-status.blocked{padding-inline:13px;border-left:3px solid var(--pen)}
+[data-jq-screen=news] :is(.experiment,.lab-pair,.lab-pair>div+div){border-color:var(--ruler)}
+/* Newsroom practical exercises and desktop. */
+[data-jq-screen=trial] #exercise{min-height:calc(100svh - 42px - var(--header))}
+[data-jq-screen=trial] :is(.eyebrow,.spread b,#clock,.row:has(input:checked) .title){color:var(--sea)}
+[data-jq-screen=trial] input[type=checkbox]{accent-color:var(--sea)}
+[data-jq-screen=trial] .row:has(input:checked){background:#eef7fa}
+[data-jq-screen=trial] :is(.task,.practice,.export,.toolbar){border-color:var(--sea)}
+@media(min-height:560px){[data-jq-screen=trial] .task{top:42px}}
+[data-jq-screen=desk]:not([data-theme=dark]) #root {
+  --accent:var(--sea);--accent-strong:#005075;--focus-edge:var(--sea);--select:#edf6fa;
+}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.newsroom-head .mast-home,.desk-nav button[aria-current],.desk-tabs button[aria-pressed=true],.library-trial,.ink-link,.desk .proof-note h2,.rewrite-fields h1,.write-toolbar h1) {color:var(--sea)}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.desk-nav button[aria-current],.desk-tabs button[aria-pressed=true],.style-switch button[aria-pressed=true]){border-bottom-color:var(--pen)}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.btn.primary,.desk button.solid,.figure-options button[aria-pressed=true]):not(:disabled) {background:var(--action);border-color:var(--action);color:white;border-radius:3px}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.btn.primary,.desk button.solid):enabled:hover {background:#b3152a}
+/* JobAtlas. Current node and its matching line share the correction ink. */
+[data-jq-screen=jobs] .chart .spine{stroke:#669fbb}
+[data-jq-screen=jobs] .chart .thin{stroke:#d0e2e9}
+[data-jq-screen=jobs] .chart .side{stroke:#a4c4d7}
+[data-jq-screen=jobs] .chart .minor {fill:#86acbc}
+[data-jq-screen=jobs] .chart .hub{fill:#558aa7}
+[data-jq-screen=jobs] .chart .axis{stroke:var(--sea)}
+[data-jq-screen=jobs] .chart .spine.active{stroke:var(--pen);stroke-width:2.8}
+[data-jq-screen=jobs] .chart .axis.active{fill:var(--pen);stroke:var(--pen)}
+[data-jq-screen=jobs] .chart .role{background:var(--sea);color:white;border-color:var(--sea)}
+[data-jq-screen=jobs] .chart button em{color:var(--sea);border-color:var(--sea)}
+[data-jq-screen=jobs] .chart button[aria-pressed=true] em{background:var(--action);color:white;border-color:var(--action);box-shadow:0 0 0 5px white,0 0 0 6.5px var(--pen),0 0 0 10px white}
+[data-jq-screen=jobs] .chart button[aria-pressed=true] span{color:var(--action)}
+[data-jq-screen=jobs] .chart button:not([aria-pressed=true]):hover em{color:white;background:var(--sea)}
+[data-jq-screen=jobs] :is(.controls button[aria-selected=true],.arrows button){color:var(--sea);border-color:var(--sea)}
+[data-jq-screen=jobs] .controls button[aria-selected=true]{border-bottom-color:var(--pen)}
+[data-jq-screen=jobs] #name{color:var(--sea);font-family:var(--press-face);text-transform:uppercase;letter-spacing:-.02em}
+html[data-jq-screen=practice]:not([data-theme=dark]){
+  --brand:var(--sea);--tint:#eaf4f8;--line:#d4e2e8;--side:#f8fbfc;--highlight:#cfecf4;--soft:#eff6fa;
+}
+[data-jq-screen=practice]:not([data-theme=dark]) :is(#top .word,#top .steps button[aria-current],#main .roleHeading button,.queueItem strong,.tabs button.selected){color:var(--sea)}
+[data-jq-screen=practice]:not([data-theme=dark]) :is(#top .steps button[aria-current],#main[data-view=practice]>.tabs button.selected){border-bottom-color:var(--pen)}
+[data-jq-screen=practice]:not([data-theme=dark]) button.primary{background:var(--action);color:white;border-color:var(--action);border-radius:3px}
+[data-jq-screen=practice]:not([data-theme=dark]) button.primary:enabled:hover{background:#b3152a}
+/* Radar Pantai. Content and photographs keep their own palette. */
+[data-jq-screen=radar] .hero .copy h1 {
+  color:var(--sea);font:700 clamp(66px,6vw,88px)/1 var(--press-face);letter-spacing:-.02em;text-transform:uppercase;
+  --pose-height:1.54em;
+}
+[data-jq-screen=radar] :is(section,footer,.role,.film-heading,#outline button[aria-current]){border-color:var(--sea)}
+[data-jq-screen=radar] :is(.kicker,.buttons a:not(.primary),.under,.role b,header nav a,#outline [aria-current],.direct,dt,.sprints button[aria-pressed=true],.film-heading h2){color:var(--sea)}
+[data-jq-screen=radar] #outline button[aria-current] span {color:var(--action)}
+[data-jq-screen=radar] .hero .phones {position:relative;isolation:isolate}
+[data-jq-screen=radar] .hero .phones:before {
+  content:"";inset:14% 0;position:absolute;z-index:-1;
+  background:radial-gradient(#98c9dd 1px,transparent 1.1px) 0 0 / 6px 6px #e8f5fa;
+}
+[data-jq-screen=case] :is(.spread small,.spread .pair svg,.proof summary,header strong,summary:after,details[open] summary,.case-tools a:not(:first-child)){color:var(--sea)}
+[data-jq-screen=case] :is(.record,.proof){border-color:var(--sea)}
+[data-jq-screen=case] .case-tools a:first-child{padding:0 13px}
+@media(max-width:960px){[data-jq-screen=radar] .hero .copy h1{font-size:min(6.4vw,65px)}}
+@media(max-width:760px){[data-jq-screen=radar] .hero .copy h1{font-size:min(13.8vw,72px)}}
+
+</style></head>
+<body id="cover"><div id="folio-nav" role="navigation" aria-label="作品集导航" data-project="news" data-root="../index.html">
+    <a class="back" href="../index.html#work-news">← 作品集</a>
+    <div><a href="../newsroom/index.html" aria-current="true">Newsroom AI</a><a href="../jobs/index.html">JobAtlas</a><a href="../radar-pantai/index.html">Radar Pantai</a></div>
+    <div class="links"><a href="../index.html#pm-news">设计思路</a><a href="../index.html#fde-news">开发与测试</a></div>
+    </div><script>
+    (()=>{
+      const nav=document.getElementById('folio-nav'),back=nav.querySelector('.back')
+      const key=nav.dataset.project, origin=new URLSearchParams(location.search).get('via')
+      const via=/^(work-|pm[-/]|fde[-/])(news|job|radar)(?::(on|off|morib|context|flow|decide|numbers|test|recover|pilot))?$/.exec(origin)
+      if(via && via[2]===key || (origin==='check' && key==='job')){
+        back.href=nav.dataset.root+'#'+origin
+        if(!origin.startsWith('work-')) back.textContent='← '+(origin==='check'?'匹配题':origin.startsWith('pm')?'设计思路':'开发与测试')
+      }
+      if(origin==='team' && key==='radar'){
+        back.href='index.html#team'
+        back.textContent='← 项目页'
+      }
+    })()
+    </script>
+  <dialog id="tour" aria-labelledby="tourTitle"><div><strong id="tourTitle">Newsroom AI　/　操作视频</strong><form method="dialog"><button aria-label="关闭视频">关闭　×</button></form></div><video data-file="./walkthrough.mp4" preload="none" controls playsinline aria-label="Newsroom AI 中文操作视频"></video></dialog>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="shell wrap">
+    <header class="mast">
+      <a href="#cover" class="brand" aria-label="Newsroom AI 首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a>
+      <nav aria-label="主导航">
+        <a href="#case" id="about-link">项目介绍</a>
+        <a class="code" aria-label="GitHub 源码" href="https://github.com/qjia0033-dev/editer"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.28.74-1.58-2.59-.3-5.31-1.3-5.31-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.51-1.47.12-3.07 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.84 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.77.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.32 5.73.42.36.79 1.07.79 2.15v3.22c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="cover" aria-labelledby="title">
+        <div class="cover-grid">
+          <div class="cover-copy"><small class="jq-edition">01　/　03　　新闻编辑工作台</small>
+            <h1 id="title">同一篇来稿，<br>能有几种写法？</h1>
+            <p>编辑挑稿，AI 按栏目起草。点数字就能查原文。</p>
+            <div class="actions">
+              <a class="read" href="./demo/index.html#write">进入改写台 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+              <a class="text-link" href="./demo/index.html#write/paste">用自己的稿子试试 ↗</a>
+            </div>
+            <button class="watchTour" type="button" aria-haspopup="dialog" aria-controls="tour" data-watch><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="9"/><path d="M8 6.4 13.2 10 8 13.6Z" fill="currentColor" stroke="none"/></svg>看两分钟操作</button>
+          </div>
+          <figure class="cover-figure" aria-label="改写效果">
+            <div class="paper-stage">
+              <div class="underlay" aria-hidden="true"><i></i><i></i></div>
+              <div class="underlay leaf" aria-hidden="true"><i></i><i></i></div>
+              <a class="cover-link" href="./demo/index.html#write" aria-label="在改写台打开当前来稿">
+                <div class="paper">
+                  <div class="dateline">
+                    <span class="edition-mark">PENANG<br>BUSINESS</span>
+                    <b>槟城商业通讯</b>
+                    <span id="edition">社区版</span>
+                  </div>
+                  <div class="press-image">
+                    <img class="cover-image" data-photo="books" src="assets/49199ff305-books.jpg" fetchpriority="high" alt="夜读的书店">
+                    <img class="cover-image" data-photo="chairs" src="assets/9047541d44-chairs.jpg" alt="家具行的木椅" hidden>
+                  </div>
+                  <div class="format-copy">
+                  <div id="short-copy"><h2>乔治市老书店本周五恢复夜读</h2><p>每周五、周六晚 8 点至 10 点，店内长桌免费开放。</p></div>
+                  <div id="biz-copy" hidden><h2>每晚 24 个座位，老书店重启夜读</h2><p>每周五、周六开放，先试行 6 周。</p></div>
+                  <div id="ask-copy" hidden><h2>周末想去书店夜读，几点能去？</h2><p>周五、周六晚 8 点至 10 点。当天中午就能预约。</p></div>
+                  <div id="repair-brief" hidden><h2>槟城家具行周三开放木椅维修站</h2><p>展厅每周三上午改作维修站，首批收 40 把旧木椅。</p></div>
+                  <div id="repair-business" hidden><h2>首批受理 40 把旧木椅，家具行增设维修站</h2><p>检查榫卯和椅面免费，换件和上漆另收费。</p></div>
+                  <div id="repair-faq" hidden><h2>旧木椅什么时候能送修？</h2><p>每周三上午。首批收 40 把，顾客确认报价后才开工。</p></div>
+                </div>
+                  <div class="folio"><span id="paper-style">新闻快讯</span><span aria-hidden="true">●　●　●</span></div>
+                </div>
+              </a>
+            </div>
+            <figcaption class="switchboard">
+              <div class="format-tabs" role="group" aria-label="写作风格">
+                <button type="button" disabled aria-pressed="true" data-copy="short-copy" data-style="brief">新闻快讯</button>
+                <button type="button" disabled aria-pressed="false" data-copy="biz-copy" data-style="business">商业报道</button>
+                <button type="button" disabled aria-pressed="false" data-copy="ask-copy" data-style="faq">读者问答</button>
+                <i class="active-line" aria-hidden="true"></i>
+              </div>
+              <button id="play-edition" type="button" aria-label="播放演示" title="播放演示" hidden>
+                <svg viewBox="0 0 42 42" aria-hidden="true"><circle r="19" cx="21" cy="21"/><circle class="elapsed" r="19" cx="21" cy="21" pathLength="100"/><path class="play" d="M17 14l11 7-11 7Z"/><path class="pause" d="M16 15h3v12h-3zm7 0h3v12h-3z"/></svg>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="reader" id="matching">
+          <div class="reader-row">
+            <span class="counter"><b id="page-index">01</b> / 02</span>
+            <span class="source">RSS 来稿</span>
+            <button type="button" disabled id="change-story" aria-label="换篇稿，沿用当前写法">换篇稿 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14a4 4 0 0 1 4 4M21 18H7a4 4 0 0 1-4-4M13 2l4 4-4 4M11 14l-4 4 4 4"/></svg></button>
+          </div>
+          <div class="reader-line">
+            <h2 id="original-title">乔治市老书店重启夜读计划</h2>
+            <button type="button" disabled id="compare" aria-expanded="false" aria-controls="proof-panel">对照范文 <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          <div id="proof-panel" hidden>
+            <div class="parallel">
+              <div><h3>原文</h3><p id="raw-copy"></p></div>
+              <div><h3>匹配的范文</h3><p id="ref-copy"></p></div>
+              <div><h3>初稿 · <span id="genre"></span></h3><p id="draft-body"></p><div id="extras" role="group" aria-label="写入初稿的内容"></div></div>
+            </div>
+            <div class="match-end"><span>系统会按栏目查找范文。这里展示的是示例初稿。</span><a class="text-link" id="edit-example" href="./demo/index.html#write">继续改这篇 <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          </div>
+          <span class="screen-reader" id="edition-status" role="status"></span>
+        </div>
+        <footer class="cover-end"><a href="../index.html" aria-label="江倩的三个产品">江倩　/　全部作品</a>
+          <a href="../jobs/index.html">求职工作区　JobAtlas <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <article id="case" aria-label="项目介绍" hidden>
+    <header class="case-head wrap">
+      <a href="#cover"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Newsroom AI</a>
+      <nav aria-label="项目导航"><a href="#workspace">工作流程</a><a href="#results">实测</a><a href="#labs">交互演示</a></nav>
+      <a class="read" href="./demo/index.html#write">进入改写台 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+    </header>
+    <section class="wrap brief" id="delivery">
+      <div class="author">江倩　/　Monash University　/　产品作品集</div>
+      <div class="brief-grid">
+        <h1>先让编辑挑稿，<br>再交给 AI。</h1>
+        <div class="brief-body">
+          <p>在 Monash 答辩时，我向马来西亚商业媒体 Business Media International 演示了用 Make.com 搭的原型。客户希望编辑先筛一遍来稿。</p>
+          <p>课后，我独立开发了这套工作台。编辑可以为每家媒体设置常用写法，也能为某一篇稿子临时换个写法。</p>
+          <div class="case-links"><a class="text-link" href="https://github.com/qjia0033-dev/editer">工程源码 <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">架构说明 <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="text-link" href="./Newsroom-AI.pdf">5 页 PDF <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+        </div>
+      </div>
+      <div class="brief-end"><span>React　 /　 FastAPI　 /　 LangGraph</span><a href="#workspace">看工作流程 ↓</a></div>
+    </section>
+    <div id="brief"></div>
+    <section class="workspace section" id="workspace" aria-labelledby="workspace-title">
+      <div class="wrap">
+
+        <div class="workspace-head"><h2 id="workspace-title">一篇稿子怎么改</h2><a class="text-link" href="./demo/index.html#sources">给来源绑定风格 ↗</a></div>
+        <div class="gallery-tabs" aria-label="选择工作台视图" hidden>
+          <button type="button" data-panel="workflow">先选稿</button><button type="button" data-panel="style">找范文</button><button type="button" data-panel="rewrite">改写</button><button type="button" data-panel="evidence">核数字</button><button type="button" data-panel="review">审标题</button>
+        </div>
+        <div class="plates">
+          <figure id="workflow" class="plate">
+            <div class="frame"><img loading="lazy" src="assets/541e8424c4-newsroom-filter.jpg" alt="从文章库的十篇来稿中筛出三篇未改写的本地新闻。" width="1440" height="900"></div>
+            <figcaption><div><h3>先选一篇</h3><p>10 篇来稿里，槟城商业通讯还有 3 篇没改。编辑挑中一篇，再交给 AI。</p><p><a href="./demo/index.html#filter">试用筛选器 ↗</a></p></div><button class="enlarge" type="button" aria-label="放大文章库截图" hidden>放大查看</button></figcaption>
+          </figure>
+          <figure id="style" class="plate">
+            <div class="frame"><img loading="lazy" src="assets/5866193a3d-newsroom-style.jpg" alt="用读者问答的写法，匹配一篇同样讲夜读预约的范文。" width="1440" height="970"></div>
+            <figcaption><div><h3>按风格找范文</h3><p>范文里有 20 个座位，来稿里有 24 个。编辑参考范文怎么提问，座位数照来稿写。</p><p><a href="./demo/index.html#voice">添加自己的范文 ↗</a></p></div><button class="enlarge" type="button" aria-label="放大风格库截图" hidden>放大查看</button></figcaption>
+          </figure>
+          <figure id="rewrite" class="plate">
+            <div class="frame"><img loading="lazy" src="assets/1243f78224-writing.jpg" alt="同一篇夜读来稿，横向对比新闻快讯、商业报道和读者问答。" width="1440" height="960"></div>
+            <figcaption><div><h3>同一篇，三种开头</h3><p>快讯先报时间，商业版先写座位数。读者想知道几点能去，我选问答。</p><p><a href="./demo/index.html#write/compare">对比三版 ↗</a></p></div><button class="enlarge" type="button" aria-label="放大改写台截图" hidden>放大查看</button></figcaption>
+          </figure>
+          <figure id="evidence" class="plate">
+            <div class="frame"><img loading="lazy" src="assets/a8a8f498de-figures.png" alt="点 12，查看标题和来稿原句中的开店时间。" width="1440" height="900"></div>
+            <figcaption><div><h3>核对数字</h3><p>点「12」就能同时读到两句话。初稿说明年开店，来稿写的是第三季度已经开了。</p><p><a href="./demo/index.html#figures">点数字查出处 ↗</a></p></div><button class="enlarge" type="button" aria-label="放大数字核对截图" hidden>放大查看</button></figcaption>
+          </figure>
+          <figure id="review" class="plate">
+            <div class="frame"><img loading="lazy" src="assets/8f08234383-newsroom-review.jpg" alt="审稿台标出了初稿中的时间错误，右侧显示原文依据与预设建议。" width="1586" height="992"></div>
+            <figcaption><div><h3>编辑核对标题</h3><p>改好标题再送审。编辑每改一次稿，审稿人都能查到这一版的数字和出处。</p><p><a href="./demo/index.html#desk">自己改一次标题 ↗</a></p></div><button class="enlarge" type="button" aria-label="放大审稿台截图" hidden>放大查看</button></figcaption>
+          </figure>
+        </div>
+        <div class="viewer-nav"><span class="view-index" aria-hidden="true">01 / 05</span><button type="button" class="next-step" hidden></button></div>
+      </div>
+    </section>
+    <section class="wrap deskStudy" id="selection" aria-labelledby="study-title">
+      <div><h2 id="study-title">先选栏目，再找范文</h2>
+      <p>同一条书店夜读的消息，快讯先说哪天恢复，问答先讲几点能预约。只按主题找，两种写法很容易混在一起。</p>
+      <p>我用 12 篇模拟新闻各试了两种写法。限定栏目后，24 次推荐里有 23 次把合适的范文排在第一位。</p></div>
+      <div><table><caption>24 次选范文</caption><thead><tr><th>查找范围</th><th>第一篇选对</th><th>前三篇找到</th></tr></thead><tbody><tr><td>全部栏目</td><td>12</td><td>23</td></tr><tr><td>指定栏目</td><td>23</td><td>24</td></tr></tbody></table>
+      <a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/retrieval-check.md">查看范文和重复稿测试 ↗</a></div>
+    </section>
+    <section class="results section wrap" id="results" aria-labelledby="results-title">
+      <div class="section-line"><span>五轮改写测试</span><span>本地实测　/　DeepSeek</span></div>
+      <div class="results-grid">
+        <div class="results-intro">
+          <h2 id="results-title">5 篇稿子<br>卡在了日期上</h2>
+          <p>来稿把发布日期和正文分开存。程序只查正文，把正确的日期当成了新编的数字。</p>
+          <p>我让程序只在初稿写出日期时核对发布日期。第四轮，30 篇都不用重写。再跑一轮，有 29 篇不用重写。</p>
+          <p><a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/evaluation-report.md">查看评测记录 ↗</a></p>
+        </div>
+        <div class="results-data">
+          <figure class="chart"><figcaption>每轮 30 篇，有多少篇初稿不用重写？</figcaption>
+            <div class="rounds">
+              <button type="button" aria-pressed="false" aria-label="第 1 轮，首次通过 25 篇" data-p50="7.0" data-p95="14.6" data-info="第 1 轮每篇估算 0.00308 美元，1 篇收到漏写提示。5 篇需要再次改写。"><span>01　初测</span><meter min="0" max="30" value="25">25</meter><b>25</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 2 轮，首次通过 25 篇" data-p50="8.0" data-p95="20.2" data-info="第 2 轮每篇估算 0.00215 美元，1 篇收到漏写提示。5 篇因日期被退回，另有一次模型请求超时。"><span>02　记录原因</span><meter min="0" max="30" value="25">25</meter><b>25</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 3 轮，首次通过 30 篇" data-p50="7.0" data-p95="9.5" data-info="第 3 轮每篇估算 0.00185 美元，28 篇收到漏写提示。首次全部通过，但漏写提示过多。"><span>03　加入日期</span><meter min="0" max="30" value="30">30</meter><b>30</b></button>
+              <button type="button" aria-pressed="true" aria-label="第 4 轮，首次通过 30 篇" data-p50="6.5" data-p95="9.0" data-info="第 4 轮每篇估算 0.0018 美元，1 篇收到漏写提示。拆分日期规则后，漏写提示回落。"><span>04　拆分规则</span><meter min="0" max="30" value="30">30</meter><b>30</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 5 轮，首次通过 29 篇" data-p50="7.0" data-p95="9.5" data-info="第 5 轮每篇估算 0.0019 美元，2 篇收到漏写提示。一篇出现摘要式措辞，重写后通过。"><span>05　后续运行</span><meter min="0" max="30" value="29">29</meter><b>29</b></button>
+            </div>
+            <p>点选轮次，查看耗时和退回原因。</p>
+          </figure>
+          <div class="measurement" aria-live="polite"><div class="metrics"><div><span class="value"><b id="p50">6.5</b><small> 秒</small></span><p>送审耗时中位数</p></div><div><span class="value"><b id="p95">9.0</b><small> 秒</small></span><p>送审耗时的第 95 百分位</p></div></div><p id="info"></p></div>
+        </div>
+      </div>
+      <details class="methods"><summary>测试方法</summary><div><p>每轮处理 30 篇英文财经稿，3 路并发，五轮用同一组稿件。第四轮输入缓存命中率为 95.4%，模型费用估算每篇 0.0018 美元。第一轮缓存命中率为 30.9%，每篇约 0.0031 美元。</p><p>计时从启动改写开始，进入人工审核时结束。<a href="https://github.com/qjia0033-dev/editer/tree/main/evaluation/results">查看各轮原始汇总 ↗</a></p></div></details>
+    </section>
+    <section class="wrap labs" id="labs" aria-labelledby="labs-title">
+      <h2 id="labs-title">自己试一遍</h2>
+      <details class="experiment" id="exercise">
+        <summary><span>核对原文</span><strong>数字都对，句子就能发吗？</strong><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <section class="exercise section" aria-labelledby="exercise-title">
+      <div class="exercise-grid">
+        <div><h2 id="exercise-title">哪句能发？</h2>
+          <blockquote>第三季度，家具商新开 12 家店，营收同比增长 18%，原材料成本上涨 9%。管理层表示，明年计划继续扩张。</blockquote><a class="text-link" href="#evidence">对照原文与初稿 ↗</a>
+        </div>
+        <div class="proof">
+          <div role="group" aria-label="选择符合原文的句子">
+            <button type="button" data-note="figures" aria-pressed="false"><b>A</b>营收同比增长 9%，原材料成本上涨 18%。</button>
+            <button type="button" data-note="accurate" aria-pressed="false"><b>B</b>家具商第三季度新开 12 家店。</button>
+            <button type="button" data-note="plan" aria-pressed="false"><b>C</b>公司确认明年将再开 12 家店。</button>
+          </div>
+          <div role="status" aria-live="polite"><p id="figures" hidden><strong>退回修改。</strong>两项增幅写反了。18% 对应营收，9% 对应原材料成本。两个数字都能通过数值匹配。</p><p id="accurate" hidden><strong>这句可以保留。</strong>12 家是第三季度已经开业的门店数。至于明年，公司只说计划扩张。</p><p id="plan" hidden><strong>退回修改。</strong>12 家是第三季度的数据。管理层没有说明明年要开多少家店。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="headline" class="headline" aria-label="编辑修改标题的前后对照">
+      <p class="old-title">槟城家具商<del>明年再开<svg viewBox="0 0 160 26" preserveAspectRatio="none" aria-hidden="true"><path d="M3 20 Q60 6 155 6 Q83 10 17 17 Q104 4 157 13"/></svg></del> 12 家店</p>
+      <h2>槟城家具商<em>第三季度新开<svg viewBox="0 0 224 17" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 Q107 -2 221 9 Q182 6 146 12"/></svg></em> 12 家店</h2>
+    </section>
+      </details>
+      <details class="experiment" id="versions">
+        <summary><span>两人同时审稿</span><strong>稿子改过了，还能批准旧版吗？</strong><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <section class="versions section" aria-labelledby="versions-title">
+      <div class="incident">
+        <div>
+          <h2 id="versions-title">试着批准旧稿</h2>
+          <p>先在编辑窗口改稿，再到审稿窗口点「审核通过」。</p>
+          <p class="incident-links"><a class="text-link" href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/ENGINEERING.md">查看实测截图 ↗</a><a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/frontend/tests/revisions.cjs#L64-L98">看测试代码 ↗</a></p>
+        </div>
+        <div class="revision-lab" id="revision-lab" hidden>
+          <div class="lab-head"><span>原稿　新开 12 家店，营收增长 18%</span><button type="button" id="restart-lab">重来</button></div>
+          <div class="lab-pair">
+            <div>
+              <h3>编辑窗口 <small id="written-version">第 1 版</small></h3>
+              <div class="lab-title" id="written-copy"></div>
+              <button type="button" class="read" id="change-copy">改成 120 家、12%</button>
+            </div>
+            <div>
+              <h3>审稿窗口 <small id="read-version">第 1 版</small></h3>
+              <div class="lab-title" id="read-copy"></div>
+              <button type="button" class="read" id="sign-copy">审核通过</button>
+            </div>
+          </div>
+          <div class="lab-status" role="status" aria-live="polite" aria-atomic="true" id="lab-status"></div>
+        </div>
+        <noscript><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/ENGINEERING.md">打开双窗口实测记录</a></noscript>
+      </div>
+    </section>
+      </details>
+      <details class="experiment" id="replay">
+        <summary><span>故障回放</span><strong>改写超时，要从头再来吗？</strong><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <section class="replay section" aria-labelledby="replay-title">
+      <div class="exercise-grid">
+        <div><h2 id="replay-title">改写超时，只重试这一步</h2><p>这里模拟了四次改写超时。恢复时，系统还记得编辑选了哪篇稿。</p></div>
+        <div>
+          <div class="trace" aria-live="polite">
+            <div><span>读稿、查重、检索</span><b>各 1 次</b></div>
+            <div><span>改写</span><b id="attempt">尝试 3 次，均超时</b></div>
+            <div><span>流程状态</span><b id="stage">暂停，等待重试</b></div>
+            <p id="outcome" hidden>第 4 次仍然超时，第 5 次生成了初稿。系统沿用已有的选稿和检索结果，完成数字核对后停在人工审核。</p>
+          </div>
+          <button type="button" class="read" id="resume">从改写处重试</button>
+        </div>
+      </div>
+    </section>
+      </details>
+      <details class="experiment" id="trial">
+        <summary><span>选稿计时</span><strong>筛选器能省几秒？</strong><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <section class="trial section" aria-labelledby="trial-title">
+      <div class="brief-grid">
+        <div><h2 id="trial-title">两轮，各 12 篇</h2>
+          <p class="trial-lead">找出指定来源里还没改过的稿子。一轮手动挑，一轮用筛选器，看看差了几秒。</p>
+          <div class="actions"><a class="read" href="./trial/index.html">开始计时 ↗</a><a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/editor-pilot.md">试用方法 ↗</a></div>
+        </div>
+        <a class="trial-preview" href="./trial/index.html"><img loading="lazy" width="1440" height="900" src="assets/fdbeab43f7-selection.jpg" alt="两轮选稿计时练习"></a>
+      </div>
+    </section>
+      </details>
+    </section>
+    <footer class="wrap footer"><a href="#cover">返回首页 ↑</a><a href="../jobs/index.html">求职工作区　JobAtlas <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+  </article>
+  <article class="print-only print-case" aria-label="Newsroom AI 项目介绍">
+    <section class="sheet">
+      <header><a class="wordmark" href="./index.html" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>客户需求　 /　 01　/　05</span></header>
+      <div class="spread">
+        <div class="print-copy">
+          <h2>先让编辑挑稿，<br>再交给 AI。</h2>
+          <p>马来西亚媒体 BMI 在答辩时<br>提了这个要求。课后，我独立<br>开发了这套工作台。</p>
+          <a class="jump" href="./demo/index.html#filter">试用筛选器<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="print-art">
+          <a class="print-paper" href="./demo/index.html#filter">
+            <div class="print-mast"><span>PENANG<br>BUSINESS</span><b>槟城商业通讯</b><span>社区版</span></div>
+            <img data-print-photo="books" alt="老书店夜读的长桌">
+            <strong>乔治市老书店本周五恢复夜读</strong>
+            <p>周五、周六晚 8 点至 10 点，店内长桌免费开放。</p>
+            <div class="paper-edge"><b>新闻快讯</b><span>●　●　●</span></div>
+          </a>
+        </div>
+      </div>
+      <footer><span>江倩　独立设计与开发</span><a href="https://github.com/qjia0033-dev/editer">GitHub 源码 ↗</a></footer>
+    </section>
+    <section class="sheet">
+      <header><a class="wordmark" href="./index.html" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>来源绑定　 /　 02　/　05</span></header>
+      <div class="spread">
+        <div class="print-copy">
+          <h2>换篇稿，<br>写法照旧。</h2>
+          <p>给 RSS 来源选一次「读者问答」，<br>下一篇来稿也会写成问答。</p>
+          <a class="jump" href="./demo/index.html#sources">绑定来源<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="print-art">
+          <div class="print-pair"><div class="print-band"><b>槟城商业通讯</b><span>读者问答</span></div>
+            <a href="./demo/index.html#write/faq"><img data-print-photo="books" alt=""><div><span>老书店恢复夜读</span><strong>周末想去书店夜读，<br>几点能去？</strong></div></a>
+            <a href="./demo/index.html#write/repair/faq"><img data-print-photo="chairs" alt=""><div><span>家具行推出维修服务</span><strong>旧木椅什么时候<br>能送修？</strong></div></a></div>
+        </div>
+      </div>
+      <footer><span>江倩　独立设计与开发</span><a href="https://github.com/qjia0033-dev/editer">GitHub 源码 ↗</a></footer>
+    </section>
+    <section class="sheet">
+      <header><a class="wordmark" href="./index.html" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>范文匹配　 /　 03　/　05</span></header>
+      <div class="spread">
+        <div class="print-copy">
+          <h2>20 个座位，<br>还是 24 个？</h2>
+          <p>问法参考范文，座位数看原稿。<br>要不要写预约方式，编辑来选。</p>
+          <a class="jump" href="./demo/index.html#write/faq?keep=10">试着改写<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="print-art">
+          <a href="./demo/index.html#write/faq?keep=10" class="print-read">
+            <div><span>匹配到的范文</span><p>夜读座位怎么约？每晚开放 <b>20 个</b>座位，读者可在前一天预约。</p></div>
+            <div><span>书店来稿</span><p>每晚开放 <b>24 个</b>座位，读者可在当天中午预约。</p></div>
+            <div class="print-choice"><span>保留内容</span><b>☑　预约方式</b><b>☐　试行期限</b></div>
+          </a>
+        </div>
+      </div>
+      <footer><span>江倩　独立设计与开发</span><a href="https://github.com/qjia0033-dev/editer">GitHub 源码 ↗</a></footer>
+    </section>
+    <section class="sheet">
+      <header><a class="wordmark" href="./index.html" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>人工审稿　 /　 04　/　05</span></header>
+      <div class="spread">
+        <div class="print-copy">
+          <h2>这 12 家店，<br>明年开？</h2>
+          <p>这 12 家店第三季度就开了。<br>至于明年，来稿只说计划扩张。</p>
+          <a class="jump" href="./demo/index.html#desk">核对标题<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="print-art">
+          <a href="./demo/index.html#desk" class="print-compare">
+            <img data-print-photo="chairs" alt="槟城家具行">
+            <div><span>初稿</span><strong>槟城家具商<del>明年再开</del> 12 家店</strong></div>
+            <div><span>改后</span><strong>槟城家具商<ins>第三季度新开</ins> 12 家店</strong></div>
+          </a>
+        </div>
+      </div>
+      <footer><span>江倩　独立设计与开发</span><a href="https://github.com/qjia0033-dev/editer">GitHub 源码 ↗</a></footer>
+    </section>
+    <section class="sheet">
+      <header><a class="wordmark" href="./index.html" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>五轮实测　 /　 05　/　05</span></header>
+      <div class="spread">
+        <div class="print-copy">
+          <h2>5 篇稿子，<br>都卡在日期上。</h2>
+          <p>程序只查正文，漏了发布日期。<br>我把日期单独核对，复测时<br>30 篇里有 29 篇一次送审。</p>
+          <a class="jump" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/evaluation-report.md">查看实测记录<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="print-art">
+          <a class="print-data" href="./index.html#results">
+            <div class="print-band"><b>一次改写就能送审的篇数</b><span>每轮 30 篇</span></div>
+            <div class="bars"><div><b>25</b><i style="height:150px"></i><span>第 1 轮</span></div><div><b>25</b><i style="height:150px"></i><span>第 2 轮</span></div><div><b>30</b><i style="height:180px"></i><span>第 3 轮</span></div><div><b>30</b><i style="height:180px"></i><span>第 4 轮</span></div><div><b>29</b><i style="height:174px"></i><span>第 5 轮</span></div></div>
+            <div class="print-legend"><span>只查正文</span><span>同时核对发布日期</span></div>
+          </a>
+        </div>
+      </div>
+      <footer><span>江倩　独立设计与开发</span><a href="https://github.com/qjia0033-dev/editer">GitHub 源码 ↗</a></footer>
+    </section>
+  </article>
+  <dialog id="viewer" aria-label="放大工作台截图"><div class="viewer-head"><b></b><button type="button" autofocus>关闭</button></div><div class="viewer-image"><img alt=""></div></dialog>
+<script>
+(function(){"use strict";const Oe=new Map(Object.entries({万亿:12,十亿:9,百万:6,亿:8,万:4,千:3,trillion:12,billion:9,million:6,thousand:3,bn:9,b:9,m:6,k:3})),Ue=new RegExp("(?<![a-z])Q([1-4])(?!\\d)|第([一二三四1-4])季度","gi"),ze=new RegExp("(?<![\\d.])([−+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)(?:[ \\t]*(万亿|十亿|百万|亿|万|千|trillion|billion|million|thousand|bn|b|m|k)(?![a-z]))?(?:[ \\t]*(%|(?:个\\s*)?百分点|percent(?:age)?(?:\\s+points?)?\\b|per\\s+cent\\b))?","gi");function Ne(e,t){const[n,s=""]=e.replace(/[,+−-]/g,"").split("."),o=(n+s).replace(/^0+/,"");if(!o)return"0";const r=o.replace(/0+$/,""),c=t-s.length+o.length-r.length;return(/^[−-]/.test(e)?"-":"")+r+"e"+c}function ee(e,t=!1){let n=e.normalize("NFKC");const s=Pe(e,n);t||(n=n.replace(/^[ \t]*\d{1,2}[ \t]*[.、)][ \t]+/gm,c=>" ".repeat(c.length)));const o=[];n=n.replace(Ue,(c,i,a,u)=>{const d=i||a;return o.push([u,"quarter:"+("一二三四".indexOf(d)+1||d),c])," ".repeat(c.length)});for(const c of n.matchAll(ze)){const[i,a,u,d]=c,f=/^[ \t]*月/.test(n.slice(c.index+i.length)),p=d?"pct":f?"month":"num",y=Ne(a,u?Oe.get(u.toLowerCase()):0);o.push([c.index,p+":"+y,i])}const r=new Map;for(const[c,i,a]of o.sort((u,d)=>u[0]-d[0]))r.has(i)||r.set(i,{raw:a,spans:[]}),r.get(i).spans.push(s(c,c+a.length));return r}function Pe(e,t){if(e===t)return(o,r)=>[o,r];const n=[],s=[];for(const{segment:o,index:r}of new Intl.Segmenter("zh").segment(e)){const c=o.normalize("NFKC").length;for(let i=0;i<c;i++)n.push(r),s.push(r+o.length)}if(n.length!==t.length)throw Error("无法在原文中定位数字。");return(o,r)=>[n[o],s[r-1]]}function He(e,t,n,s){const o=new Map;for(const[r,c]of Object.entries({headline:n,body:s,source:t}))for(const[i,{raw:a,spans:u}]of c)o.has(i)||o.set(i,{label:a,kind:i.split(":")[0],headline:[],body:[],source:[]}),o.get(i)[r]=u;return{source_text:e,groups:[...o.values()]}}function V(e,t){return Array.from(e).filter(([n])=>!t.has(n)).map(([,n])=>n.raw)}const he=e=>e.normalize("NFKC").replace(/[\p{White_Space}\p{P}\p{Cf}]/gu,"");function Re(e){const{title:t,content:n,original:s,proof:o,edit_count:r}=e,c=e.source_title?e.source_title+`
+`+s:s,i=ee(c),a=ee(t,!0),u=ee(n),d=new Map([...a,...u]);return{title_issue:!!o&&he(t).includes(he(o.problem)),current_check:{revision:r,available:!0,evidence:He(c,i,a,u),title_new:V(a,i),body_new:V(u,i),new:V(d,i),dropped:V(i,d)}}}const X=[{id:"retail",coverKey:"retail",minutes:75,source:"槟城商业通讯",title:"槟城家具商公布第三季度业绩",full_text:`第三季度，槟城一家家具商新开了 12 家门店。营收同比增长 18%，原材料成本上涨 9%。
+
+管理层表示，公司明年计划继续扩张，具体开店数量尚未确定。`,headline:"槟城家具商明年再开 12 家店",copy:`这家家具商第三季度营收同比增长 18%，同期原材料成本上涨 9%。
+
+管理层表示，公司明年计划继续扩张。`,suggestion:"槟城家具商第三季度新开 12 家店",proof:{issue:"开店时间有误",problem:"明年再开",correct:"第三季度新开",evidence:"第三季度",explanation:"12 家店开在第三季度，明年的开店数还没确定。"},hint:"请核对开店时间。",style:"业绩报道",guide:"标题写清时间和已经发生的变化。把管理层的计划留在正文里，并注明是谁说的。"},{id:"fx",coverKey:"fx",minutes:108,source:"每日汇市",title:"周二收盘，林吉特兑美元小幅走强",full_text:`周二收盘，1 美元兑 4.38 林吉特。上一个交易日的收盘价为 4.41 林吉特。
+
+周一的快讯也报道了这一货币对，但报价日期不同。`,headline:"林吉特周二收高，1 美元兑 4.38 林吉特",copy:"周一收盘时，1 美元兑 4.41 林吉特。",similar:"周一收盘，林吉特兑美元小幅走强",hint:"请确认两天的汇价与日期一一对应。",style:"市场快讯",guide:"先写最新报价，再给出对比日期和前值。同一货币对的相邻两日快讯很像，要保留各自的日期。"},{id:"cargo",coverKey:"cargo",minutes:157,source:"港口简报",title:"北港增开两条夜间货运专线",full_text:`北港自周五起增开 2 条夜间货运专线。首班车晚上 8 点发车，试运行 30 天。
+
+港口将在试运行结束后决定是否保留这两条线路。`,headline:"北港新增 2 条夜间货运专线，试运行 30 天",copy:"新专线从周五开始运营，首班车晚上 8 点出发。港口将在试运行结束后决定是否保留线路。",timeout:!0,hint:"线路仍在试运行，长期安排尚未确定。",style:"交通简讯",guide:"从读者最关心的开通时间和服务变化写起。临时安排要写明期限。"},{id:"night",coverKey:"books",minutes:8,source:"槟城商业通讯",title:"乔治市老书店重启夜读计划",full_text:`本周五起，乔治市一间老书店将恢复夜间阅读活动。每周五、周六晚 8 点至 10 点，店内的长桌将留给读者免费使用。
+
+每晚开放 24 个座位，读者可在当天中午预约。店方会在试行 6 周后决定是否长期开放。`,headline:"乔治市老书店周末开放 24 个夜读座位",copy:`从本周五开始，这家书店将在每周五和周六晚 8 点到 10 点免费开放长桌。读者可于当天中午预约。
+
+书店将先试行 6 周，再决定是否长期开放。`,hint:"请核对活动时段和试行期限。",style:"社区活动",guide:"把读者能参加的时间、地点和预约办法写在前面。"},{id:"repair",coverKey:"retail",minutes:34,source:"槟城商业通讯",title:"槟城家具行推出旧木椅修复服务",full_text:`槟城一家家具行将每周三上午的展厅改为维修站，首批受理 40 把旧木椅。
+
+店内木工会免费检查松动的榫卯和椅面，换件与上漆另计费用。顾客确认报价后，师傅才会动工。`,headline:"槟城家具行周三开维修站，首批受理 40 把木椅",copy:"家具行将在周三上午提供免费检查，顾客确认报价后再修复木椅。换件和上漆需另付费用。",hint:"免费项目仅限检查。",style:"零售服务",guide:"分清免费检查与付费维修，写清顾客何时确认报价。"},{id:"exports",coverKey:"cargo",minutes:66,source:"槟城商业通讯",title:"槟城小型出口商试用拼箱新航线",full_text:`槟城首批 16 家小型出口商已报名参加拼箱试运。货物将集中运往北港，再装船发往新加坡。
+
+试运行期间每周安排 2 班。承运商表示，后续班次将视实际货量调整。`,headline:"槟城 16 家小型出口商报名参加拼箱试运",copy:"新航线经北港发往新加坡，初期每周安排 2 班。承运商将根据货量调整班次。",hint:"报名数量不代表实际发运量。",style:"出口贸易",guide:"把已报名的企业数和计划班次放在不同句子里。"},{id:"midday",coverKey:"fx",minutes:138,source:"每日汇市",title:"午盘林吉特兑美元回到 4.40",full_text:`周二午盘，1 美元兑 4.40 林吉特，早盘开市时报 4.42 林吉特。
+
+汇市仍在交易，午盘报价并非当日收盘价。`,headline:"林吉特午盘走强，1 美元兑 4.40 林吉特",copy:"周二开市时，1 美元兑 4.42 林吉特。午盘报价为 4.40 林吉特。",hint:"请保留午盘时点。",style:"盘中报价",guide:"先写报价时点，再补开盘价，避免将盘中数据写成收盘结论。"},{id:"counter",coverKey:"fx",minutes:232,source:"每日汇市",title:"吉隆坡换汇点增加小面额外币备钞",full_text:`吉隆坡市中心一组换汇柜台已增加小面额外币库存。参与的 6 家门店接受电话预留，最迟可保留至当天下午 5 点。
+
+门店提醒，预留的是纸币面额，实际汇率以取钞时的报价为准。`,headline:"吉隆坡 6 家换汇门店可预留小面额外币",copy:"预留服务最长持续至当天下午 5 点。顾客取钞时按现场报价兑换。",hint:"预留纸币不代表锁定汇率。",style:"消费金融",guide:"明确门店承诺保留的是现金面额，汇率按取钞时计算。"},{id:"gate",coverKey:"cargo",minutes:280,source:"港口简报",title:"北港新增预约提箱时段",full_text:`北港从下周一起增加清晨提箱时段，货车可提前预约早上 6 点至 8 点的进场名额。
+
+新安排只适用于已完成通关的普通集装箱，冷藏箱继续走原有通道。`,headline:"北港下周起开放清晨提箱预约",copy:"已通关的普通集装箱可预约早上 6 点至 8 点提取。冷藏箱仍按原流程办理。",hint:"请说明适用箱型。",style:"港务通知",guide:"写清业务开始时间和适用范围，再说明例外。"},{id:"pier",coverKey:"cargo",minutes:360,source:"港口简报",title:"北港两台岸桥完成检修",full_text:`北港 2 台岸桥已完成季度检修，今天上午恢复装卸。码头安排工程人员连续观察设备运行 48 小时。
+
+港方尚未公布检修后的装卸效率数据。`,headline:"北港 2 台岸桥恢复装卸",copy:"岸桥完成季度检修后于今天上午重新投入使用。工程人员将持续观察 48 小时。",hint:"暂无装卸效率数据。",style:"设施动态",guide:"先交代设备是否恢复运行，缺少实测数据时不要推算增幅。"},{id:"books",coverKey:"books",minutes:0,collect:!0,source:"槟城商业通讯",title:"社区书店延长周末营业时间",full_text:"自本周六起，槟城一家社区书店的周末闭店时间从晚上 8 点延至 10 点。工作日营业时间不变。",headline:"槟城社区书店周末营业至晚上 10 点",copy:"这项调整从本周六开始。书店此前在周末晚上 8 点闭店，工作日营业时间维持不变。",hint:"请核实延长营业的日期范围。",style:"社区新闻",guide:"用具体变化做标题，把例外情况和生效日期放在开头。"}],te=()=>new Date().toISOString(),ne=[],se=[],Te=[],F=(e,t)=>{const n=e.find(s=>(s.id??s.run_id)===t);if(!n)throw Error("找不到这条记录，请重新选择。");return n};function je(e){const{id:t,source:n,title:s,full_text:o,coverKey:r,minutes:c}=e,i=new Date(Date.now()-c*6e4).toISOString(),a=["repair","midday","gate"].includes(t)?"new":"saved";ne.push({id:t,source:n,title:s,full_text:o,coverKey:r,summary:o,status:a,published_at:i})}function S(e,t,n,s="done"){e.updated_at=te(),e.events.push({id:e.events.length+1,at:new Date().toTimeString().slice(0,8),node:t,message:n,kind:s})}function pe(e,t,{title:n,content:s,style:o,reference:r,edited:c},i){const{id:a,source:u,full_text:d}=t;e.error="",e.current_node="human_review",e.status="waiting_review",e.draft_id=a,e.state.attention=i?[i.hint]:[],e.state.style={examples:r?[{title:r}]:[]},t.has_rewrite=!0;const f={id:a,article_id:a,edit_count:0,title:n,content:s,source:u,model:c?"手改稿":"示例稿",status:"draft",submitted:!0,revision_history:[],updated_at:te(),quality:{estimated_char_count:s.length},editorial_review_notes:o,original:d,source_title:t.title,initial_title:n,...i&&{suggestion:i.suggestion,proof:i.proof}};Te.unshift({...f,...Re(f)})}function Ve(e){const t=F(X,e.article_id),n=e.preview||{title:t.headline,content:t.copy,style:t.guide,reference:t.style};pe(e,F(ne,e.article_id),n,t),delete e.preview,S(e,"generate",n.edited?"载入编辑修改的初稿":"载入预设初稿"),S(e,"validate","提交人工核对")}function oe(e,t){const n=se.find(c=>c.article_id===e);if(n&&!["stopped","dropped"].includes(n.status))return n;const s=F(ne,e);if(s.pasted&&!t)throw Error("请先手动写好初稿再送审。");const o={run_id:String(se.length+1),article_id:e,options:{output_language:"zh"},created_at:te(),events:[],state:{article:{title:s.title,chars:s.full_text.length}}};if(se.unshift(o),s.pasted)return pe(o,s,t),S(o,"load_article","读取手动来稿"),S(o,"human_review","提交手写初稿","decision"),S(o,"validate","已对照来稿核对数字"),o;const r=F(X,e);return o.state.duplicates=[],S(o,"load_article","读取"+r.source+"的来稿"),r.similar?(o.status="waiting_duplicate",o.current_node="duplicate_gate",o.state.duplicates=[{id:"previous",title:r.similar,score:.94}],S(o,"check_duplicates","找到一篇相似的旧稿，请核对日期","flag")):(S(o,"check_duplicates","没有重复稿件"),Xe(o,r)),o}function Xe(e,t){var n;S(e,"retrieve_style","参考写法："+(((n=e.preview)==null?void 0:n.style)||t.style)),e.state.style={examples:[{title:t.style}]},t.timeout?(e.status="failed",e.error="模拟改写超时。前面的步骤已保存，可以从改写处继续。",e.current_node="generate",S(e,"generate","模拟超时","error")):Ve(e)}X.filter(e=>!e.collect).forEach(je),oe("cargo"),oe("fx"),oe("retail");const Fe={brief:{label:"新闻快讯",guide:"先说发生了什么，时间写在前面。"},business:{label:"商业报道",guide:"先看经营数据，再交代下一步。"},faq:{label:"读者问答",guide:"标题替读者提问，开头直接回答。"}},z={night:{headlineParts:{brief:["乔治市老书店","本周五恢复夜读"],business:["每晚 24 个座位，","老书店重启夜读"],faq:["周末想去书店夜读，","几点能去？"]},brief:["乔治市老书店本周五恢复夜读","从本周五起，乔治市一间老书店每周五、周六晚 8 点至 10 点免费开放长桌，每晚可坐 24 人。"],business:["每晚 24 个座位，老书店重启夜读","乔治市一家老书店每晚提供 24 个免费座位。夜读从本周五恢复，开放时间为周五、周六晚 8 点至 10 点。"],faq:["周末想去书店夜读，几点能去？","周五、周六晚 8 点至 10 点。本周五起，乔治市这家老书店每晚有 24 个免费座位。"],facts:[["预约方式","读者可以在当天中午预约。"],["试行期限","店方会在试行 6 周后决定是否长期开放。"]],samples:["下月起，马六甲一家书店恢复夜间阅读活动，每晚开放 16 个座位。","怡保一家书店每晚开放 32 个座位，周末免费夜读将试行 4 周。","夜读座位怎么约？每晚开放 20 个座位，读者可在前一天预约。"]},retail:{brief:["槟城家具商第三季度新开 12 家店","第三季度，槟城一家家具商新开 12 家门店，营收同比增长 18%。"],business:["营收增长 18%，槟城家具商继续扩店","槟城一家家具商第三季度的营收比去年同期高出 18%。这家企业当季新开了 12 家门店。"],faq:["槟城家具商这 12 家店什么时候开的？","第三季度。槟城这家家具商当季新开 12 家店，营收同比增长 18%。"],facts:[["原料成本","同期，原材料成本上涨 9%。"],["明年计划","管理层表示，明年计划继续扩张，具体开店数量还没定。"]],samples:["上月，怡保一家家具商新开了 5 家门店，营收同比增长 7%。","营收同比增长 6%，原材料成本上涨 3%。吉隆坡一家家具商计划继续扩张。","家电商新开了多少家门店？上半年新增 7 家，具体开店时间由各分店公布。"]},cargo:{brief:["北港周五起增开 2 条夜间货运专线","周五起，北港将增开 2 条夜间货运专线。"],business:["北港增加夜间运力","北港新增的运力来自 2 条夜间货运专线，周五开始运营。"],faq:["北港什么时候增开夜班车？","周五起，北港将增开 2 条夜间货运专线。"],facts:[["首班时间","首班车晚上 8 点发车。"],["试运行安排","试运行 30 天后，港口再决定是否保留这两条线路。"]],samples:["周三起，南港增开 3 条夜间货运专线，首班车晚 9 点发车。","南港将增开 4 条夜间货运专线。港口将在试运行结束后评估成本。","夜班货车何时发车？首班车晚上 7 点发车，试运行 20 天。"]},repair:{headlineParts:{brief:["槟城家具行周三","开放木椅维修站"],business:["首批受理 40 把旧木椅，","家具行增设维修站"],faq:["旧木椅什么时候","能送修？"]},brief:["槟城家具行周三开放木椅维修站","每周三上午，槟城一家家具行把展厅改成维修站，首批受理 40 把旧木椅。"],business:["首批受理 40 把旧木椅，家具行增设维修站","槟城一家家具行开始做旧木椅维修。首批受理 40 把，每周三上午在展厅接待。"],faq:["旧木椅什么时候能送修？","每周三上午。槟城这家家具行在展厅设站，首批收 40 把旧木椅。"],facts:[["收费方式","检查榫卯和椅面免费，换件和上漆另收费。"],["开工条件","顾客确认报价后，木工才会动工。"]],samples:["每周一上午，一家家具行将展厅改为维修站，首批受理 25 把旧木椅。","首批受理 60 件家具。店内木工免费检查松动的榫卯，换件另计费用。","旧木椅要收检查费吗？家具行免费检查椅面，顾客确认报价后才动工。"]},exports:{brief:["槟城 16 家出口商报名拼箱试运","槟城首批 16 家小型出口商已报名试用拼箱新航线。"],business:["拼箱新航线吸引 16 家小型出口商","首批报名参加拼箱试运的，是槟城的 16 家小型出口商。"],faq:["哪些企业报名试用拼箱新航线？","首批有 16 家，都是槟城的小型出口商。"],facts:[["运输路线","货物先集中运往北港，再装船发往新加坡。"],["开船班次","试运行期间每周 2 班，承运商将按实际货量调整后续班次。"]],samples:["首批 30 家小型出口商已报名参加拼箱试运。","新航线试运行期间每周安排 5 班，后续班次将视实际货量调整。","拼箱试运何时开始？首批出口商已报名，货物下月装船。"]},fx:{brief:["林吉特周二收高","周二收盘，1 美元兑 4.38 林吉特。"],business:["美元兑林吉特收报 4.38","林吉特周二小幅走强，收盘时 1 美元兑 4.38 林吉特。"],faq:["周二收盘时，1 美元能换多少林吉特？","4.38 林吉特，这是周二的收盘价。"],facts:[["上日收盘价","上一个交易日收盘时，1 美元兑 4.41 林吉特。"]],samples:["周三收盘，1 美元兑 4.52 林吉特。","林吉特收盘走强，上一个交易日的收盘价为 4.49 林吉特。","美元兑林吉特收盘价是多少？周三收报 4.48。"]},midday:{brief:["周二午盘林吉特走强","周二午盘，1 美元兑 4.40 林吉特。"],business:["林吉特午盘回升","林吉特在周二午盘走强，1 美元兑 4.40 林吉特。"],faq:["周二午盘，1 美元能换多少林吉特？","4.40 林吉特，这是午盘的报价。"],facts:[["开盘价","当天早盘开市时报 4.42 林吉特。"],["报价时点","交易仍在进行，收盘价尚未确定。"]],samples:["周四午盘，1 美元兑 4.56 林吉特，开市时报 4.57 林吉特。","午盘报价较早盘开市时回升，汇市仍在交易。","午盘美元兑林吉特是多少？1 美元兑 4.55 林吉特，汇市仍在交易。"]},counter:{brief:["吉隆坡 6 家换汇门店可预留外币","吉隆坡市中心 6 家换汇门店增加小面额外币库存，接受电话预留。"],business:["换汇柜台增加小面额外币备钞","吉隆坡市中心有 6 家门店增加了小面额外币库存，顾客可以打电话预留。"],faq:["小面额外币可以提前留吗？","可以。吉隆坡市中心增加了小面额外币库存的 6 家门店都接受电话预留。"],facts:[["保留时间","纸币最迟保留至当天下午 5 点。"],["适用汇率","实际汇率以取钞时的报价为准。"]],samples:["市中心 8 家换汇门店接受电话预留小面额外币。","换汇柜台增加小面额外币库存，参与的门店接受预留。","电话预留能锁定汇率吗？实际汇率以取钞时的报价为准。"]},gate:{brief:["北港下周一起增加清晨提箱时段","北港下周一起开放新的提箱时段，货车可提前预约。"],business:["北港增加提箱预约时段","北港将从下周一起增加清晨提箱时段，货车可预约进场。"],faq:["货车能提前预约清晨提箱吗？","可以。北港从下周一起增加清晨提箱时段，接受提前预约。"],facts:[["进场时间","新增的进场时段是早上 6 点至 8 点。"],["适用箱型","仅限已通关的普通集装箱，冷藏箱仍走原有通道。"]],samples:["东港从下月起增加清晨提箱时段，货车可提前预约。","码头开放普通集装箱进场名额，冷藏箱继续走原有通道。","新增提箱时段适用哪些车辆？已完成通关的货车可提前预约。"]},pier:{brief:["北港 2 台岸桥今早恢复装卸","北港 2 台岸桥完成季度检修，今天上午重新投入使用。"],business:["北港恢复 2 台岸桥作业","完成季度检修后，北港的 2 台岸桥已于今天上午恢复装卸。"],faq:["北港检修的岸桥恢复了吗？","恢复了。2 台岸桥完成季度检修，今天上午起重新装卸。"],facts:[["后续观察","工程人员将连续观察设备运行 48 小时。"],["装卸效率","港方还没有公布检修后的装卸效率数据。"]],samples:["东港 4 台岸桥完成检修，上午恢复装卸。","季度检修结束后，码头安排工程人员连续观察设备运行情况。","岸桥检修后更快了吗？港方尚未公布装卸效率数据。"]},books:{brief:["槟城社区书店周末延长营业时间","本周六起，槟城一家社区书店调整周末营业时间。"],business:["槟城社区书店延长周末营业","槟城一家社区书店将延长周末营业时间，新安排本周六生效。"],faq:["周末能晚些去书店吗？","可以。槟城这家社区书店从本周六起延长周末营业时间。"],facts:[["闭店时间","周末闭店时间从晚上 8 点推迟到 10 点。"],["工作日安排","工作日营业时间不变。"]],samples:["下周日起，社区书店的周末闭店时间推迟一小时。","书店延长营业时间，工作日营业时间不变。","社区书店周末几点闭店？本周日起，晚上 9 点闭店。"]}};/*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */function Ye(e){return e instanceof Uint8Array||ArrayBuffer.isView(e)&&e.constructor.name==="Uint8Array"}function re(e){if(!Number.isSafeInteger(e)||e<0)throw new Error("positive integer expected, got "+e)}function ie(e,...t){if(!Ye(e))throw new Error("Uint8Array expected");if(t.length>0&&!t.includes(e.length))throw new Error("Uint8Array expected of length "+t+", got length="+e.length)}function ge(e,t=!0){if(e.destroyed)throw new Error("Hash instance has been destroyed");if(t&&e.finished)throw new Error("Hash#digest() has already been called")}function Ge(e,t){ie(e);const n=t.outputLen;if(e.length<n)throw new Error("digestInto() expects output buffer of length at least "+n)}function Y(e){return new Uint32Array(e.buffer,e.byteOffset,Math.floor(e.byteLength/4))}function ce(...e){for(let t=0;t<e.length;t++)e[t].fill(0)}const ye=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;function me(e){return e<<24&4278190080|e<<8&16711680|e>>>8&65280|e>>>24&255}const A=ye?e=>e:e=>me(e);function We(e){for(let t=0;t<e.length;t++)e[t]=me(e[t]);return e}const D=ye?e=>e:We;function $e(e){if(typeof e!="string")throw new Error("string expected");return new Uint8Array(new TextEncoder().encode(e))}function N(e){return typeof e=="string"&&(e=$e(e)),ie(e),e}class Qe{}function Je(e){const t=(s,o)=>e(o).update(N(s)).digest(),n=e({});return t.outputLen=n.outputLen,t.blockLen=n.blockLen,t.create=s=>e(s),t}const Ze=Uint8Array.from([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3,11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4,7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8,9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13,2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9,12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11,13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10,6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5,10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3,11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4,7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8,9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13,2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9]),G=BigInt(2**32-1),ve=BigInt(32);function et(e,t=!1){return t?{h:Number(e&G),l:Number(e>>ve&G)}:{h:Number(e>>ve&G)|0,l:Number(e&G)|0}}const be=(e,t,n)=>e>>>n|t<<32-n,xe=(e,t,n)=>e<<32-n|t>>>n,tt=(e,t,n)=>e<<64-n|t>>>n-32,nt=(e,t,n)=>e>>>n-32|t<<64-n,st=(e,t)=>t,ot=(e,t)=>e;function we(e,t,n,s){const o=(t>>>0)+(s>>>0);return{h:e+n+(o/2**32|0)|0,l:o|0}}const Ee=(e,t,n)=>(e>>>0)+(t>>>0)+(n>>>0),ke=(e,t,n,s)=>t+n+s+(e/2**32|0)|0,b=Uint32Array.from([4089235720,1779033703,2227873595,3144134277,4271175723,1013904242,1595750129,2773480762,2917565137,1359893119,725511199,2600822924,4215389547,528734635,327033209,1541459225]),l=new Uint32Array(32);function L(e,t,n,s,o,r){const c=o[r],i=o[r+1];let a=l[2*e],u=l[2*e+1],d=l[2*t],f=l[2*t+1],p=l[2*n],y=l[2*n+1],m=l[2*s],h=l[2*s+1],g=Ee(a,d,c);u=ke(g,u,f,i),a=g|0,{Dh:h,Dl:m}={Dh:h^u,Dl:m^a},{Dh:h,Dl:m}={Dh:st(h,m),Dl:ot(h)},{h:y,l:p}=we(y,p,h,m),{Bh:f,Bl:d}={Bh:f^y,Bl:d^p},{Bh:f,Bl:d}={Bh:be(f,d,24),Bl:xe(f,d,24)},l[2*e]=a,l[2*e+1]=u,l[2*t]=d,l[2*t+1]=f,l[2*n]=p,l[2*n+1]=y,l[2*s]=m,l[2*s+1]=h}function B(e,t,n,s,o,r){const c=o[r],i=o[r+1];let a=l[2*e],u=l[2*e+1],d=l[2*t],f=l[2*t+1],p=l[2*n],y=l[2*n+1],m=l[2*s],h=l[2*s+1],g=Ee(a,d,c);u=ke(g,u,f,i),a=g|0,{Dh:h,Dl:m}={Dh:h^u,Dl:m^a},{Dh:h,Dl:m}={Dh:be(h,m,16),Dl:xe(h,m,16)},{h:y,l:p}=we(y,p,h,m),{Bh:f,Bl:d}={Bh:f^y,Bl:d^p},{Bh:f,Bl:d}={Bh:tt(f,d,63),Bl:nt(f,d,63)},l[2*e]=a,l[2*e+1]=u,l[2*t]=d,l[2*t+1]=f,l[2*n]=p,l[2*n+1]=y,l[2*s]=m,l[2*s+1]=h}function rt(e,t={},n,s,o){if(re(n),e<0||e>n)throw new Error("outputLen bigger than keyLen");const{key:r,salt:c,personalization:i}=t;if(r!==void 0&&(r.length<1||r.length>n))throw new Error("key length must be undefined or 1.."+n);if(c!==void 0&&c.length!==s)throw new Error("salt must be undefined or "+s);if(i!==void 0&&i.length!==o)throw new Error("personalization must be undefined or "+o)}class it extends Qe{constructor(t,n){super(),this.finished=!1,this.destroyed=!1,this.length=0,this.pos=0,re(t),re(n),this.blockLen=t,this.outputLen=n,this.buffer=new Uint8Array(t),this.buffer32=Y(this.buffer)}update(t){ge(this),t=N(t),ie(t);const{blockLen:n,buffer:s,buffer32:o}=this,r=t.length,c=t.byteOffset,i=t.buffer;for(let a=0;a<r;){this.pos===n&&(D(o),this.compress(o,0,!1),D(o),this.pos=0);const u=Math.min(n-this.pos,r-a),d=c+a;if(u===n&&!(d%4)&&a+u<r){const f=new Uint32Array(i,d,Math.floor((r-a)/4));D(f);for(let p=0;a+n<r;p+=o.length,a+=n)this.length+=n,this.compress(f,p,!1);D(f);continue}s.set(t.subarray(a,a+u),this.pos),this.pos+=u,this.length+=u,a+=u}return this}digestInto(t){ge(this),Ge(t,this);const{pos:n,buffer32:s}=this;this.finished=!0,ce(this.buffer.subarray(n)),D(s),this.compress(s,0,!0),D(s);const o=Y(t);this.get().forEach((r,c)=>o[c]=A(r))}digest(){const{buffer:t,outputLen:n}=this;this.digestInto(t);const s=t.slice(0,n);return this.destroy(),s}_cloneInto(t){const{buffer:n,length:s,finished:o,destroyed:r,outputLen:c,pos:i}=this;return t||(t=new this.constructor({dkLen:c})),t.set(...this.get()),t.buffer.set(n),t.destroyed=r,t.finished=o,t.length=s,t.pos=i,t.outputLen=c,t}clone(){return this._cloneInto()}}class ct extends it{constructor(t={}){const n=t.dkLen===void 0?64:t.dkLen;super(128,n),this.v0l=b[0]|0,this.v0h=b[1]|0,this.v1l=b[2]|0,this.v1h=b[3]|0,this.v2l=b[4]|0,this.v2h=b[5]|0,this.v3l=b[6]|0,this.v3h=b[7]|0,this.v4l=b[8]|0,this.v4h=b[9]|0,this.v5l=b[10]|0,this.v5h=b[11]|0,this.v6l=b[12]|0,this.v6h=b[13]|0,this.v7l=b[14]|0,this.v7h=b[15]|0,rt(n,t,64,16,16);let{key:s,personalization:o,salt:r}=t,c=0;if(s!==void 0&&(s=N(s),c=s.length),this.v0l^=this.outputLen|c<<8|65536|1<<24,r!==void 0){r=N(r);const i=Y(r);this.v4l^=A(i[0]),this.v4h^=A(i[1]),this.v5l^=A(i[2]),this.v5h^=A(i[3])}if(o!==void 0){o=N(o);const i=Y(o);this.v6l^=A(i[0]),this.v6h^=A(i[1]),this.v7l^=A(i[2]),this.v7h^=A(i[3])}if(s!==void 0){const i=new Uint8Array(this.blockLen);i.set(s),this.update(i)}}get(){let{v0l:t,v0h:n,v1l:s,v1h:o,v2l:r,v2h:c,v3l:i,v3h:a,v4l:u,v4h:d,v5l:f,v5h:p,v6l:y,v6h:m,v7l:h,v7h:g}=this;return[t,n,s,o,r,c,i,a,u,d,f,p,y,m,h,g]}set(t,n,s,o,r,c,i,a,u,d,f,p,y,m,h,g){this.v0l=t|0,this.v0h=n|0,this.v1l=s|0,this.v1h=o|0,this.v2l=r|0,this.v2h=c|0,this.v3l=i|0,this.v3h=a|0,this.v4l=u|0,this.v4h=d|0,this.v5l=f|0,this.v5h=p|0,this.v6l=y|0,this.v6h=m|0,this.v7l=h|0,this.v7h=g|0}compress(t,n,s){this.get().forEach((a,u)=>l[u]=a),l.set(b,16);let{h:o,l:r}=et(BigInt(this.length));l[24]=b[8]^r,l[25]=b[9]^o,s&&(l[28]=~l[28],l[29]=~l[29]);let c=0;const i=Ze;for(let a=0;a<12;a++)L(0,4,8,12,t,n+2*i[c++]),B(0,4,8,12,t,n+2*i[c++]),L(1,5,9,13,t,n+2*i[c++]),B(1,5,9,13,t,n+2*i[c++]),L(2,6,10,14,t,n+2*i[c++]),B(2,6,10,14,t,n+2*i[c++]),L(3,7,11,15,t,n+2*i[c++]),B(3,7,11,15,t,n+2*i[c++]),L(0,5,10,15,t,n+2*i[c++]),B(0,5,10,15,t,n+2*i[c++]),L(1,6,11,12,t,n+2*i[c++]),B(1,6,11,12,t,n+2*i[c++]),L(2,7,8,13,t,n+2*i[c++]),B(2,7,8,13,t,n+2*i[c++]),L(3,4,9,14,t,n+2*i[c++]),B(3,4,9,14,t,n+2*i[c++]);this.v0l^=l[0]^l[16],this.v0h^=l[1]^l[17],this.v1l^=l[2]^l[18],this.v1h^=l[3]^l[19],this.v2l^=l[4]^l[20],this.v2h^=l[5]^l[21],this.v3l^=l[6]^l[22],this.v3h^=l[7]^l[23],this.v4l^=l[8]^l[24],this.v4h^=l[9]^l[25],this.v5l^=l[10]^l[26],this.v5h^=l[11]^l[27],this.v6l^=l[12]^l[28],this.v6h^=l[13]^l[29],this.v7l^=l[14]^l[30],this.v7h^=l[15]^l[31],ce(l)}destroy(){this.destroyed=!0,ce(this.buffer32),this.set(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)}}const lt=Je(e=>new ct(e));function*at(e){for(const{0:t,index:n}of e.matchAll(/[a-z0-9]+/g))yield[t,n];for(const{0:t,index:n}of e.matchAll(/[㐀-鿿豈-﫿]+/g)){t.length===1&&(yield[t,n]);for(let s=0;s<t.length-1;s++)yield[t.slice(s,s+2),n+s]}}function Se(e){const t=e.toLowerCase(),n=new Float32Array(512),s=new Map;for(const[r]of at(t))s.set(r,(s.get(r)||0)+1);for(const[r,c]of s){const i=lt(r,{dkLen:16});n[(i[6]&1)*256+i[7]]+=i[8]&1?-c:c}const o=Math.hypot(...n);return o?n.map(r=>r/o):n}const ut=Object.keys(Fe).flatMap((e,t)=>Object.values(z).map(n=>{const s=n.samples[t];return{key:e,text:s,values:Se(s)}})),dt=[];function ft(e,t){const n=Se(e);return[...dt,...ut].filter(s=>s.key===t).map(({key:s,values:o,...r})=>({...r,score:n.reduce((c,i,a)=>c+i*o[a],0)})).filter(s=>s.score>=.18).sort((s,o)=>o.score-s.score).slice(0,3)}function ht(e,t,n){const s=z[e],[o,r]=s[t],c=s.facts.filter(([i])=>n.includes(i)).map(([,i])=>i);return{title:o,content:[r,...c].join(t==="brief"?"":`
+
+`)}}for(const e of document.querySelectorAll("[data-print-photo]")){const t=document.querySelector('[data-photo="'+e.dataset.printPhoto+'"]');e.src=t.src}function pt(){const e=u=>document.getElementById(u),t=["night","repair"].map(u=>X.find(d=>d.id===u)),n=t.map(u=>new Set(z[u.id].facts.map(([d])=>d))),s=e("extras"),o=document.querySelectorAll(".cover-link, .cover .read, #edit-example");let r,c;function i(){const u=ht(t[r].id,c,[...n[r]]);e("draft-body").textContent=u.content;const d=z[t[r].id].facts.map(([p])=>Number(n[r].has(p))).join(""),f=r?"write/repair/"+c:c==="brief"?"write":"write/"+c;for(const p of o)p.hash=d.includes("0")?f+"?keep="+d:f}function a(u,d){const f=u!==r;r=u,c=d.dataset.style;const p=t[r],[y]=ft(p.full_text,c);if(e("original-title").textContent=p.title,e("raw-copy").textContent=p.full_text,e("genre").textContent=d.textContent,e("ref-copy").textContent=y.text,f){const m=z[p.id].facts.map(([h])=>{const g=document.createElement("label"),q=document.createElement("input");return q.type="checkbox",q.checked=n[r].has(h),q.addEventListener("change",()=>{q.checked?n[r].add(h):n[r].delete(h),i(),x(e("draft-body"),0,4)}),g.append(q,h),g});s.replaceChildren(...m)}i(),f&&x(e("original-title"),0,6),e("proof-panel").hidden||(x(e("ref-copy"),0,6),x(e("draft-body"),50,6))}return a}const P=window.matchMedia("(prefers-reduced-motion: reduce)"),W="cubic-bezier(.2,.75,.15,1)";function x(e,t=0,n=15){P.matches||e.animate([{opacity:0,transform:"translateY("+n+"px)"},{opacity:1,transform:"none"}],{duration:430,delay:t,easing:W,fill:"backwards"})}function gt(){const e=document.querySelector(".cover-figure"),t=e.querySelector(".paper"),n=[...e.querySelectorAll("[data-style]")],s=e.querySelectorAll(".format-copy > div"),o=e.querySelectorAll(".cover-image"),r=document.querySelectorAll(".cover-link, .cover .read"),c=e.querySelector(".active-line"),i=document.getElementById("change-story"),a=pt(),u=document.getElementById("play-edition"),d=u.querySelector(".elapsed"),f=document.getElementById("edition-status"),p=document.getElementById("edition"),y=document.getElementById("paper-style"),m=document.getElementById("page-index");let h=0,g=n[0],q=!1,E=!P.matches,k,O;function $(){c.style.setProperty("--extent",g.offsetWidth+"px"),c.style.setProperty("--offset",g.offsetLeft+"px")}new ResizeObserver($).observe(e.querySelector(".format-tabs")),$(),a(h,g);function xt(){O==null||O.remove();const v=t.cloneNode(!0);v.querySelectorAll("[id]").forEach(fe=>fe.removeAttribute("id")),v.classList.add("outgoing"),v.inert=!0,v.setAttribute("aria-hidden","true"),t.after(v),O=v;const Q=v.animate([{transform:"perspective(3000px) translate(0,0) rotateY(0)",opacity:1},{transform:"perspective(3000px) translate(-6%,-2%) rotate(-3deg) rotateY(-23deg)",opacity:1,offset:.4},{transform:"perspective(3000px) translate(-14%,-3%) rotate(-5deg) rotateY(-91deg)",opacity:1}],{duration:600,easing:"cubic-bezier(.44,.05,.22,1)",fill:"forwards"});Q.onfinish=()=>{v.remove(),O===v&&(O=null)},t.animate([{transform:"rotate(5deg) translate(2%,1%) scale(.96)"},{transform:"none"}],{duration:740,easing:W})}function T(v,Q,fe=!1){const J=h!==Q;if(!J&&g===v)return;J&&!P.matches&&xt(),g=v,h=Q;const wt=g.dataset.style,Z=document.getElementById(h?"repair-"+wt:g.dataset.copy);for(const C of s)C.hidden=C!==Z;o.forEach((C,Et)=>{C.hidden=Et!==h}),n.forEach(C=>C.setAttribute("aria-pressed",String(C===g))),$(),p.textContent=h?"生活版":"社区版",y.textContent=J?"沿用「"+g.textContent+"」":g.textContent,m.textContent=h?"02":"01",a(h,g),fe&&(f.textContent=y.textContent+"，"+Z.innerText),J||(x(Z.querySelector("h2"),0,14),x(Z.querySelector("p"),80,9),x(y,60,5))}function I(){E=!1,k==null||k.cancel(),k=null,U()}function Me(){k=d.animate([{strokeDashoffset:100},{strokeDashoffset:0}],{duration:3850,fill:"backwards"}),k.onfinish=()=>{if(!E)return;const v=n[n.indexOf(g)+1];if(!v){T(g,1-h),I();return}T(v,h),Me()}}function U(){u.classList.toggle("playing",E),u.title=E?"暂停演示":"播放演示",u.setAttribute("aria-label",u.title),!E||!q||document.hidden?k==null||k.pause():k?k.play():Me()}const de=document.getElementById("compare"),j=document.getElementById("proof-panel");de.addEventListener("click",()=>{I(),j.hidden=!j.hidden,de.setAttribute("aria-expanded",String(!j.hidden)),j.hidden||(x(j,0,10),document.querySelector(".reader").scrollIntoView({block:"nearest"}))}),u.hidden=!1,u.addEventListener("click",()=>{if(E){E=!1,U();return}!k&&h&&g===n.at(-1)&&T(n[0],0),E=!0,U()}),n.forEach(v=>v.addEventListener("click",()=>{I(),T(v,h,!0)})),i.addEventListener("click",()=>{I(),T(g,1-h,!0)}),r.forEach(v=>{v.addEventListener("focus",I),v.addEventListener("pointerdown",I)}),P.addEventListener("change",I),document.addEventListener("visibilitychange",U),new IntersectionObserver(([v])=>{q=v.intersectionRatio>=.48,U()},{threshold:[0,.48]}).observe(e);for(const v of[...n,i,de])v.disabled=!1;return U(),{stop:I,positionLine:$}}const qe=gt(),H=document.querySelector(".gallery-tabs"),w=[...H.querySelectorAll("button")],le=[...document.querySelectorAll(".plate")],ae=document.querySelector(".next-step");function R(e){const t=w.indexOf(e),n=w[t+1],s=e.getAttribute("aria-selected")!=="true",o=r=>String(r).padStart(2,"0");document.querySelector(".view-index").textContent=o(t+1)+" / "+o(w.length),ae.textContent=n?"下一步，"+n.textContent+" →":"自己审一篇 ↓",w.forEach(r=>{const c=r===e;r.setAttribute("aria-selected",String(c)),r.tabIndex=c?0:-1,document.getElementById(r.dataset.panel).hidden=!c}),s&&(x(le[t].querySelector(".frame")),x(le[t].querySelector("figcaption"),60))}H.setAttribute("role","tablist"),w.forEach((e,t)=>{const n=e.dataset.panel;e.id="tab-"+n,e.setAttribute("role","tab"),e.setAttribute("aria-controls",n);const s=document.getElementById(n);s.setAttribute("role","tabpanel"),s.setAttribute("aria-labelledby",e.id),e.addEventListener("click",()=>R(e)),e.addEventListener("keydown",o=>{const r={ArrowRight:(t+1)%w.length,ArrowLeft:(t+w.length-1)%w.length,Home:0,End:w.length-1};if(!(o.key in r))return;o.preventDefault();const c=w[r[o.key]];R(c),c.focus()})}),H.hidden=!1,ae.hidden=!1,R(w[0]),ae.addEventListener("click",()=>{const e=w.findIndex(t=>t.getAttribute("aria-selected")==="true")+1;if(e===w.length){location.hash="exercise";return}R(w[e]),w[e].focus({preventScroll:!0}),H.scrollIntoView({block:"start"})});const _=document.getElementById("viewer"),Ae=_.querySelector("img"),yt=_.querySelector("b");le.forEach(e=>{const t=e.querySelector(".enlarge"),n=e.querySelector("img");function s(){Ae.src=n.src,Ae.alt=n.alt,yt.textContent=e.querySelector("h3").textContent,_.showModal(),_.querySelector(".viewer-image").scrollTo(0,0)}t.hidden=!1,t.addEventListener("click",s),n.addEventListener("click",s)}),_.querySelector("button").addEventListener("click",()=>_.close()),_.addEventListener("click",e=>{e.target===_&&_.close()});const _e=document.querySelectorAll(".proof button"),mt=document.querySelectorAll(".proof p");_e.forEach(e=>{e.addEventListener("click",()=>{_e.forEach(t=>t.setAttribute("aria-pressed",String(t===e))),mt.forEach(t=>{t.hidden=t.id!==e.dataset.note}),x(document.getElementById(e.dataset.note),0,8)})});const Le=document.querySelectorAll(".rounds button");function Be(e){Le.forEach(t=>t.setAttribute("aria-pressed",String(t===e)));for(const t of["p50","p95","info"])document.getElementById(t).textContent=e.dataset[t]}Le.forEach(e=>e.addEventListener("click",()=>{Be(e),x(document.querySelector(".measurement"),0,8)})),Be(document.querySelector('.rounds button[aria-pressed="true"]'));const Ie=document.getElementById("resume"),Ce=document.getElementById("outcome");Ie.addEventListener("click",()=>{const e=Ce.hidden;Ce.hidden=!e,document.getElementById("attempt").textContent=e?"尝试 5 次，已成功":"尝试 3 次，均超时",document.getElementById("stage").textContent=e?"数字核对完成，等待审稿":"暂停，等待重试",x(document.querySelector(".trace"),0,8),Ie.textContent=e?"重新回放":"从改写处重试"});function vt(){const e=y=>document.getElementById(y),t={stores:12,growth:18},n={stores:120,growth:12},s=e("change-copy"),o=e("sign-copy"),r=e("lab-status");let c,i,a,u;function d(y,m){e(y+"-version").textContent="第 "+m.version+" 版";const h=(g,q)=>{const E=document.createElement("span");return E.textContent=m[g]+q,m[g]!==t[g]&&(E.className="changed"),E};e(y+"-copy").replaceChildren("新开 ",h("stores"," 家店"),document.createElement("br"),"营收增长 ",h("growth","%"))}function f(y){d("written",c),d("read",i),s.textContent=c.stores===t.stores?"改成 120 家、12%":"改回原稿",s.disabled=o.disabled=u,o.textContent=u?"已通过":a?"重新加载":"审核通过",r.classList.toggle("blocked",a),r.textContent=y,x(r,0,7)}function p(){c=i={...t,version:1},a=u=!1,f("两个窗口都在看第 1 版。")}s.addEventListener("click",()=>{const y=c.stores===t.stores?n:t;c={...y,version:c.version+1},f((y===n?"120 家和 12% 在原稿里找不到。":"已改回原稿，版本号已更新。")+(a?"请重新加载。":"试试从旧窗口签发。"))}),o.addEventListener("click",()=>{if(a){i=c,a=!1,f(i.stores!==t.stores?"读到新版了。店数和增幅都变了，试试在编辑窗口改回原稿。":"已读到最新的第 "+i.version+" 版，可以重新审核。");return}if(i.version!==c.version){a=!0,f("审批被拦下。你看到的是第 "+i.version+" 版，稿件已更新到第 "+c.version+" 版。");return}u=!0,f("第 "+i.version+" 版已通过。"+(i.stores!==t.stores?"版本一致，但数字和原稿不同。编辑签发前仍要核对。":"店数和增幅与原稿一致。"))}),e("restart-lab").addEventListener("click",p),p(),e("revision-lab").hidden=!1}vt();const De=new IntersectionObserver(e=>{for(const t of e){if(!t.isIntersecting)continue;const n=t.target;De.unobserve(n),!P.matches&&(n.id==="headline"?(n.querySelectorAll("path").forEach((s,o)=>{const r=s.getTotalLength();s.animate([{strokeDasharray:r,strokeDashoffset:r},{strokeDasharray:r,strokeDashoffset:0}],{duration:610,delay:150+o*560,easing:W,fill:"backwards"})}),x(n.querySelector("h2"),440,20)):n.classList.contains("rounds")?n.querySelectorAll("meter").forEach((s,o)=>{s.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:650,delay:o*85,easing:W,fill:"backwards"})}):x(n,0,22))}},{rootMargin:"0px 0px -4% 0px"});document.querySelectorAll(".section h2, #headline, .rounds, .plates, .trial-preview").forEach(e=>De.observe(e));const Ke=document.getElementById("case"),bt=document.querySelector(".shell");function ue(){const e=location.hash.slice(1),t=document.getElementById(e),n=!!(t&&Ke.contains(t));if(Ke.hidden=!n,bt.hidden=n,n){qe.stop();const s=t.closest("details");s&&(s.open=!0);const o=t.closest(".plate");o&&R(w.find(r=>r.dataset.panel===o.id))}else qe.positionLine();!t||e==="cover"||e==="case"||e==="home"?window.scrollTo({top:0,behavior:"instant"}):(t.closest(".plate")?H:t).scrollIntoView({block:"start",behavior:"instant"})}window.addEventListener("hashchange",ue),document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",t=>{location.hash===e.hash&&(t.preventDefault(),ue())})}),ue();const K=document.querySelector("#tour"),M=K.querySelector("video");for(const e of document.querySelectorAll("[data-watch]"))e.addEventListener("click",()=>{M.getAttribute("src")||(M.src=M.dataset.file),K.showModal(),M.play().catch(t=>{var n;if(t.name!=="AbortError"){const s=document.createElement("p");s.setAttribute("role","alert"),s.textContent="视频未能播放，请检查网络后重新打开。",(n=K.querySelector("[role=alert]"))==null||n.remove(),K.append(s)}})});M.addEventListener("playing",()=>{var e;return(e=K.querySelector("[role=alert]"))==null?void 0:e.remove()}),K.addEventListener("close",()=>M.pause())})();
+
+</script>
+<script>
+    (()=>{
+      const selector='#title,.brief h1,#exercise-title,#versions-title,#replay-title,#trial-title'
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+      function play(el){
+        if(!reduced.matches)el.classList.add('jq-gesture')
+      }
+      const watch=new IntersectionObserver(entries=>{
+        for(const e of entries)if(e.isIntersecting)play(e.target)
+      })
+      function register(el){
+        if(el.matches(selector))watch.observe(el)
+        el.querySelectorAll(selector).forEach(item=>watch.observe(item))
+      }
+      register(document.body)
+      new MutationObserver(changes=>{
+        for(const {addedNodes,removedNodes} of changes){
+          for(const el of removedNodes)if(el.nodeType===1){
+            if(el.matches(selector))watch.unobserve(el)
+            el.querySelectorAll(selector).forEach(item=>watch.unobserve(item))
+          }
+          for(const el of addedNodes)if(el.nodeType===1)register(el)
+        }
+      }).observe(document.body,{childList:true,subtree:true})
+      for(const event of ['focusin','pointerover'])document.addEventListener(event,e=>{
+        const el=e.target.closest(selector)
+        if(el&&!el.contains(e.relatedTarget))play(el)
+      })
+      for(const event of ['animationend','animationcancel'])document.addEventListener(event,e=>{
+        if(e.animationName==='jqGesture')e.target.classList.remove('jq-gesture')
+      })
+    })()
+    </script><script>
+(() => {
+  const page = document.documentElement.dataset.jqScreen
+  if (page === 'practice') {
+    // Direct bookmarks should run the same contained app and have the same navigation.
+    if (window.top === window) {
+      const url = new URL('../index.html', location.href)
+      url.search = location.search
+      url.hash = ['#memory', '#preparation', '#workspace'].includes(location.hash) ? location.hash : '#workspace'
+      location.replace(url)
+    }
+    return
+  }
+
+  const nav = document.getElementById('folio-nav')
+  const back = nav.querySelector('.back')
+  const active = nav.querySelector('a[aria-current]')
+  const params = new URLSearchParams(location.search)
+  const project = nav.dataset.project
+  const root = new URL(nav.dataset.root, location.href)
+  const product = new URL('.', active.href)
+  const team = page === 'case' && params.get('via') === 'team'
+  // folio.py validates ordinary landing routes. A map comparison may have
+  // one extra stop, the team section, before returning to the source case.
+  const origin = team ? params.get('origin') : params.get('via')
+  const proof = project === 'news' && origin === 'proof'
+  if (proof) {
+    back.href = new URL('proof.html', root)
+    back.textContent = '← 审稿校样'
+  }
+  const validTeam = /^(work-|pm[-/]|fde[-/])radar(?::(?:on|off|morib))?$/.test(origin)
+  const carries = proof || origin && (team ? validTeam : decodeURIComponent(back.hash.slice(1)) === origin)
+  if (team && carries) {
+    const url = new URL(back.href)
+    url.searchParams.set('via', origin)
+    back.href = url
+  }
+  if (page === 'radar' && params.get('from') === 'try') {
+    // In the portable package the portfolio is a sibling file, not the /try/ URL.
+    for (const id of ['portfolioBack','home']) document.getElementById(id).href = root.href
+    document.getElementById('mapCase').href = root.href + '#pm-radar'
+  }
+  if (!carries) return
+
+  const passOrigin = link => {
+    if (!link.hasAttribute('href') || link === back) return
+    const relative = link.getAttribute('href')
+    if (relative.startsWith('#') || relative.startsWith('data:')) return
+    const url = new URL(link.href)
+    if (url.href.startsWith(product.href) && url.pathname.endsWith('.html')) {
+      const param = url.searchParams.get('via') === 'team' ? 'origin' : 'via'
+      if (url.searchParams.get(param) !== origin) {
+        url.searchParams.set(param, origin)
+        link.href = url
+      }
+    } else if (url.href === root.href + '#work-' + project && !link.closest('#folio-nav')) {
+      link.href = proof ? back.href : root.href + '#' + origin
+    }
+  }
+
+  document.querySelectorAll('a[href]').forEach(passOrigin)
+  if (page === 'desk') {
+    // React creates the library link and the return action after initial render.
+    new MutationObserver(records => {
+      for (const change of records) for (const el of change.addedNodes) {
+        if (el.nodeType !== 1) continue
+        if (el.matches('a[href]')) passOrigin(el)
+        el.querySelectorAll('a[href]').forEach(passOrigin)
+      }
+    }).observe(document.getElementById('root'), {childList: true, subtree: true})
+  }
+})()
+
+</script></body>
+</html>

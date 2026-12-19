@@ -1,0 +1,387 @@
+<!doctype html>
+<html data-jq-screen="radar" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Radar Pantai 净滩平台。江倩负责项目看板、交互设计、测试和产品视频。查看海滩地图、拍照记录垃圾和人工确认的交互设计。">
+<title>Radar Pantai · 江倩的移动端产品设计</title>
+<link rel="stylesheet" href="./radar.css">
+<style>
+#folio-nav{box-sizing:border-box;position:sticky;top:0;z-index:20;flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:42px;background:#fff;color:#171717;border-bottom:1px solid #dedede;padding:0 max(5%,(100% - 1260px)/2);font:500 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+#folio-nav div{display:flex;align-items:center;gap:clamp(14px,2.2vw,35px)}
+#folio-nav a{height:42px;display:inline-flex;align-items:center;font:inherit;text-decoration:none;box-sizing:border-box;padding:0;color:#525252;border:0;border-radius:0;background:none}
+#folio-nav a[aria-current],#folio-nav a:hover{color:#101010;box-shadow:inset 0 -2px currentColor}
+#folio-nav a[aria-current]{font-weight:650}
+#folio-nav .back{color:#171717;font-weight:550}
+#folio-nav a:focus-visible{outline:2px solid #151515;outline-offset:-2px}
+#folio-nav .links{display:flex;gap:18px}
+html{scroll-padding-top:42px}
+@media(max-width:760px){#folio-nav .links{display:none}#folio-nav{padding:0 3.5%;font-size:12px}#folio-nav div{gap:12px}}
+@media(max-width:395px){#folio-nav{font-size:11.5px;padding:0 2.5%}#folio-nav div{gap:8px}}
+@media(max-width:365px){#folio-nav{font-size:10.5px;letter-spacing:-.15px}#folio-nav div{gap:6px}}
+@media print{#folio-nav,.case-tools{display:none!important}}
+#portfolioBack{display:none}.wrap>header nav{width:100%;justify-content:space-between}.wrap>header{padding:14px 0}.wrap>header nav a{font-size:13px}.wrap>header nav{gap:8px}@media(max-width:360px){.wrap>header nav a{font-size:12px}}
+    @media screen{
+      :is(.hero .copy h1,#team h2,#decision h2){
+        position:relative;box-sizing:border-box;align-content:center;
+        width:fit-content;max-width:100%;min-height:var(--pose-height,2.66em);
+        padding-right:calc(var(--pose-height,2.66em)*2/3 + .16em);
+      }
+      :is(.hero .copy h1,#team h2,#decision h2)::after{
+        content:"";position:absolute;top:50%;right:0;pointer-events:none;
+        height:var(--pose-height,2.66em);aspect-ratio:2/3;transform:translateY(-50%);
+        background:0 50% / 8000% 100% no-repeat url("../portrait/point.webp");
+      }
+      
+        .hero .copy h1{--pose-height:1.9em;font-size:min(5.35vw,74px)}
+        #team h2,#decision h2{--pose-height:2.05em}
+        @media(max-width:760px){.hero .copy h1{font-size:min(11.8vw,62px)}}
+    
+    }
+    @media screen and (prefers-reduced-motion:no-preference){
+      @keyframes jqGesture{from{background-position-x:0%}to{background-position-x:100%}}
+      :is(.hero .copy h1,#team h2,#decision h2).jq-gesture::after{animation:jqGesture 3.333333s steps(79,end) both}
+    }
+    </style><style media="screen">
+/* Navigation shared by the standalone projects. Keep its height in sync with
+   the native app viewports and respect the contrast of the product themes. */
+html[data-jq-screen] {
+  --sea:#006794;
+  --pen:#f02137;
+  --action:#da1930;
+  --ruler:#aac8d6;
+  --press-face:"DIN Condensed",Impact,"Arial Narrow",sans-serif;
+}
+#folio-nav {
+  z-index:60;
+  border-color:var(--sea);
+  font-family:"Helvetica Neue","PingFang SC",sans-serif;
+  background:#fff;
+}
+#folio-nav .back, #folio-nav a[aria-current], #folio-nav a:hover {
+  color:var(--sea);
+  font-weight:700;
+  box-shadow:none;
+}
+#folio-nav .back {font-weight:650}
+#folio-nav a {position:relative;color:#161a1f}
+#folio-nav a:hover {text-decoration:underline;text-underline-offset:.32em}
+#folio-nav a[aria-current]::after {
+  content:"";
+  position:absolute;
+  height:5px;
+  inset:calc(100% - 10px) -4% auto;
+  background:var(--pen);
+  clip-path:polygon(1% 70%,36% 21%,83% 5%,67% 53%,99% 21%,99% 62%,55% 100%,63% 50%,0 100%);
+}
+#folio-nav a:focus-visible {outline-color:var(--sea)}
+@media(min-width:761px) {
+  #folio-nav {font-size:14px}
+  #folio-nav .back::before {
+    content:"";display:block;width:17px;height:17px;margin-right:12px;background:var(--pen);
+    clip-path:polygon(50% 0,55% 37%,85% 13%,62% 45%,100% 50%,62% 55%,87% 87%,55% 63%,50% 100%,45% 63%,13% 87%,38% 55%,0 50%,38% 45%,13% 13%,45% 37%);
+  }
+}
+@media(max-width:365px) {
+  [data-jq-screen=case] #folio-nav, [data-jq-screen=trial] #folio-nav {margin-inline:calc(50% - 48vw);width:96vw}
+}
+.jq-edition {
+  display:flex;align-items:center;gap:.78em;
+  margin:0 0 clamp(12px,1.8vw,23px);
+  color:var(--sea);font:650 clamp(13px,1.05vw,16px)/1.4 "Helvetica Neue","PingFang SC",sans-serif;
+  letter-spacing:.015em;
+}
+.jq-edition::before {content:"";width:1.7em;height:3px;background:var(--pen);transform:rotate(-4deg)}
+/* Project covers */
+[data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand,.spread .copy small,.reader .counter b,.reader .kicker b,header .identity>a,.brief-end a,.lab-head button) {color:var(--sea)}
+[data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand,[data-jq-screen=case] body>header b){
+  color:var(--sea);
+  font:700 clamp(38px,4.6vw,68px)/1 var(--press-face);
+  text-transform:uppercase;
+  letter-spacing:-.018em;
+  padding-top:.12em;
+}
+[data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand) svg {
+  width:.73em;height:.73em;margin-top:-.14em;flex:none;
+}
+[data-jq-screen] :is(.mast,.case-head,.shell header,body>header,.reader,.cover-end,.credit,.footer,.case-tools,.record,.exercise-grid,.revision-lab,.practice){border-color:var(--sea)}
+[data-jq-screen] :is(.mast,.shell header,body>header) nav a:hover {text-decoration-color:var(--pen);text-decoration-thickness:2px}
+[data-jq-screen] :is(.read,.enter,.start[href],.primary[href],.case-tools a:first-child),
+[data-jq-screen=trial] :is(#intro,#exercise,#between,#results) button.primary{
+  border-radius:0;
+  background:var(--action);
+  color:white;
+  font-weight:620;
+  border-color:var(--action);
+  text-decoration:none;
+}
+[data-jq-screen] :is(.read,.enter,.start[href],.primary[href],.case-tools a:first-child):hover:not(:disabled),
+[data-jq-screen=trial] :is(#intro,#exercise,#between,#results) button.primary:enabled:hover{background:#b3152a;color:white;border-color:#b3152a}
+[data-jq-screen] :is(.watchTour,.text-link,.credit a,.cover-end a,.footer a,.case-links a,.reader h3,.lead p small a,#basis,#compare,#change-story,.controls [aria-selected=true]){color:var(--sea)}
+[data-jq-screen] :is(.text-link,.reader a,#compare,#change-story,.credit a,.cover-end a,.watchTour):hover{text-decoration-color:var(--pen)}
+[data-jq-screen] :is(.watchTour svg,.case-head>a:first-child,.text-link svg,summary>svg){color:var(--sea)}
+@media(max-width:540px) {
+  [data-jq-screen] :is(.mast .brand,.mast .wordmark,header>.brand,[data-jq-screen=case] body>header b){font-size:clamp(28px,8.6vw,38px);letter-spacing:-.02em}
+}
+/* Newsroom. The newspaper itself is still a live, switchable edition. */
+html[data-jq-screen=news] {scroll-padding-top:132px}
+@media(max-width:820px){html[data-jq-screen=news]{scroll-padding-top:118px}}
+[data-jq-screen=news] .cover-figure .underlay {background:#e9f6fb;outline-color:#9cc3d2}
+[data-jq-screen=news] .cover-figure .underlay.leaf {background:var(--sea)}
+[data-jq-screen=news] .cover-figure .underlay.leaf i{opacity:.3;border-color:#fff}
+[data-jq-screen=news] .cover-link .paper{background:#fffef9}
+[data-jq-screen=news] :is(.dateline,.folio,#play-edition,.format-tabs button[aria-pressed=true],.section-line,.experiment[open]>summary strong,#page-index,.case-head>a:first-child,.lab-pair h3){color:var(--sea);border-color:var(--sea)}
+[data-jq-screen=news] #play-edition .elapsed {stroke:var(--pen)}
+[data-jq-screen=news] .active-line{background:var(--pen);height:3px}
+[data-jq-screen=news] .case-head a.read{color:white}
+[data-jq-screen=news] :is(.rounds button[aria-pressed=true],.lab-status.blocked){color:var(--sea);background:#edf7fa}
+[data-jq-screen=news] .rounds button[aria-pressed=true] meter{--fill:var(--sea)}
+[data-jq-screen=news] .lab-title .changed{color:#be1128;text-decoration-color:var(--pen)}
+[data-jq-screen=news] #sign-copy{border:1px solid var(--sea);color:var(--sea);background:#fff}
+[data-jq-screen=news] #sign-copy:hover:not(:disabled){background:var(--sea);color:white}
+[data-jq-screen=news] .lab-status.blocked{padding-inline:13px;border-left:3px solid var(--pen)}
+[data-jq-screen=news] :is(.experiment,.lab-pair,.lab-pair>div+div){border-color:var(--ruler)}
+/* Newsroom practical exercises and desktop. */
+[data-jq-screen=trial] #exercise{min-height:calc(100svh - 42px - var(--header))}
+[data-jq-screen=trial] :is(.eyebrow,.spread b,#clock,.row:has(input:checked) .title){color:var(--sea)}
+[data-jq-screen=trial] input[type=checkbox]{accent-color:var(--sea)}
+[data-jq-screen=trial] .row:has(input:checked){background:#eef7fa}
+[data-jq-screen=trial] :is(.task,.practice,.export,.toolbar){border-color:var(--sea)}
+@media(min-height:560px){[data-jq-screen=trial] .task{top:42px}}
+[data-jq-screen=desk]:not([data-theme=dark]) #root {
+  --accent:var(--sea);--accent-strong:#005075;--focus-edge:var(--sea);--select:#edf6fa;
+}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.newsroom-head .mast-home,.desk-nav button[aria-current],.desk-tabs button[aria-pressed=true],.library-trial,.ink-link,.desk .proof-note h2,.rewrite-fields h1,.write-toolbar h1) {color:var(--sea)}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.desk-nav button[aria-current],.desk-tabs button[aria-pressed=true],.style-switch button[aria-pressed=true]){border-bottom-color:var(--pen)}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.btn.primary,.desk button.solid,.figure-options button[aria-pressed=true]):not(:disabled) {background:var(--action);border-color:var(--action);color:white;border-radius:3px}
+[data-jq-screen=desk]:not([data-theme=dark]) #root :is(.btn.primary,.desk button.solid):enabled:hover {background:#b3152a}
+/* JobAtlas. Current node and its matching line share the correction ink. */
+[data-jq-screen=jobs] .chart .spine{stroke:#669fbb}
+[data-jq-screen=jobs] .chart .thin{stroke:#d0e2e9}
+[data-jq-screen=jobs] .chart .side{stroke:#a4c4d7}
+[data-jq-screen=jobs] .chart .minor {fill:#86acbc}
+[data-jq-screen=jobs] .chart .hub{fill:#558aa7}
+[data-jq-screen=jobs] .chart .axis{stroke:var(--sea)}
+[data-jq-screen=jobs] .chart .spine.active{stroke:var(--pen);stroke-width:2.8}
+[data-jq-screen=jobs] .chart .axis.active{fill:var(--pen);stroke:var(--pen)}
+[data-jq-screen=jobs] .chart .role{background:var(--sea);color:white;border-color:var(--sea)}
+[data-jq-screen=jobs] .chart button em{color:var(--sea);border-color:var(--sea)}
+[data-jq-screen=jobs] .chart button[aria-pressed=true] em{background:var(--action);color:white;border-color:var(--action);box-shadow:0 0 0 5px white,0 0 0 6.5px var(--pen),0 0 0 10px white}
+[data-jq-screen=jobs] .chart button[aria-pressed=true] span{color:var(--action)}
+[data-jq-screen=jobs] .chart button:not([aria-pressed=true]):hover em{color:white;background:var(--sea)}
+[data-jq-screen=jobs] :is(.controls button[aria-selected=true],.arrows button){color:var(--sea);border-color:var(--sea)}
+[data-jq-screen=jobs] .controls button[aria-selected=true]{border-bottom-color:var(--pen)}
+[data-jq-screen=jobs] #name{color:var(--sea);font-family:var(--press-face);text-transform:uppercase;letter-spacing:-.02em}
+html[data-jq-screen=practice]:not([data-theme=dark]){
+  --brand:var(--sea);--tint:#eaf4f8;--line:#d4e2e8;--side:#f8fbfc;--highlight:#cfecf4;--soft:#eff6fa;
+}
+[data-jq-screen=practice]:not([data-theme=dark]) :is(#top .word,#top .steps button[aria-current],#main .roleHeading button,.queueItem strong,.tabs button.selected){color:var(--sea)}
+[data-jq-screen=practice]:not([data-theme=dark]) :is(#top .steps button[aria-current],#main[data-view=practice]>.tabs button.selected){border-bottom-color:var(--pen)}
+[data-jq-screen=practice]:not([data-theme=dark]) button.primary{background:var(--action);color:white;border-color:var(--action);border-radius:3px}
+[data-jq-screen=practice]:not([data-theme=dark]) button.primary:enabled:hover{background:#b3152a}
+/* Radar Pantai. Content and photographs keep their own palette. */
+[data-jq-screen=radar] .hero .copy h1 {
+  color:var(--sea);font:700 clamp(66px,6vw,88px)/1 var(--press-face);letter-spacing:-.02em;text-transform:uppercase;
+  --pose-height:1.54em;
+}
+[data-jq-screen=radar] :is(section,footer,.role,.film-heading,#outline button[aria-current]){border-color:var(--sea)}
+[data-jq-screen=radar] :is(.kicker,.buttons a:not(.primary),.under,.role b,header nav a,#outline [aria-current],.direct,dt,.sprints button[aria-pressed=true],.film-heading h2){color:var(--sea)}
+[data-jq-screen=radar] #outline button[aria-current] span {color:var(--action)}
+[data-jq-screen=radar] .hero .phones {position:relative;isolation:isolate}
+[data-jq-screen=radar] .hero .phones:before {
+  content:"";inset:14% 0;position:absolute;z-index:-1;
+  background:radial-gradient(#98c9dd 1px,transparent 1.1px) 0 0 / 6px 6px #e8f5fa;
+}
+[data-jq-screen=case] :is(.spread small,.spread .pair svg,.proof summary,header strong,summary:after,details[open] summary,.case-tools a:not(:first-child)){color:var(--sea)}
+[data-jq-screen=case] :is(.record,.proof){border-color:var(--sea)}
+[data-jq-screen=case] .case-tools a:first-child{padding:0 13px}
+@media(max-width:960px){[data-jq-screen=radar] .hero .copy h1{font-size:min(6.4vw,65px)}}
+@media(max-width:760px){[data-jq-screen=radar] .hero .copy h1{font-size:min(13.8vw,72px)}}
+
+</style></head>
+<body><div id="folio-nav" role="navigation" aria-label="作品集导航" data-project="radar" data-root="../index.html">
+    <a class="back" href="../index.html#work-radar">← 作品集</a>
+    <div><a href="../newsroom/index.html">Newsroom AI</a><a href="../jobs/index.html">JobAtlas</a><a href="../radar-pantai/index.html" aria-current="true">Radar Pantai</a></div>
+    <div class="links"><a href="../index.html#pm-radar">设计思路</a><a href="../index.html#fde-radar">开发与测试</a></div>
+    </div><script>
+    (()=>{
+      const nav=document.getElementById('folio-nav'),back=nav.querySelector('.back')
+      const key=nav.dataset.project, origin=new URLSearchParams(location.search).get('via')
+      const via=/^(work-|pm[-/]|fde[-/])(news|job|radar)(?::(on|off|morib|context|flow|decide|numbers|test|recover|pilot))?$/.exec(origin)
+      if(via && via[2]===key || (origin==='check' && key==='job')){
+        back.href=nav.dataset.root+'#'+origin
+        if(!origin.startsWith('work-')) back.textContent='← '+(origin==='check'?'匹配题':origin.startsWith('pm')?'设计思路':'开发与测试')
+      }
+      if(origin==='team' && key==='radar'){
+        back.href='index.html#team'
+        back.textContent='← 项目页'
+      }
+    })()
+    </script>
+<div class="wrap">
+<header><a href="../index.html" id="portfolioBack">←　江倩　/　全部产品</a><nav aria-label="项目导航"><a href="#team">团队分工</a><a href="#decision">拍照记录</a><a href="#film">产品视频</a><a href="https://github.com/huangguan-giegie/radar_pantai">团队源码 ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<p class="kicker jq-edition">03　/　03　　马来西亚 · 海滩清洁与海洋保护</p>
+<h1>Radar Pantai</h1>
+<p class="intro">选一片海滩去捡垃圾</p>
+<p>我把两张地图合在一起。志愿者选中一片海滩，就能看到这里有多少垃圾，附近可能有哪些海洋生物。</p>
+<div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/map">打开地图 ↗</a><a href="../index.html#pm-radar" id="mapCase">看地图改版 →</a><a href="#film">看产品视频　02:12 ↓</a></div>
+<p class="role"><b>团队项目</b>　我负责界面设计和产品视频，在 LeanKit 看板上分配任务，带队测试。</p>
+</div>
+<figure>
+<div class="phones"><img width="804" height="1748" src="morib.png" alt="Pantai Morib 附近的生物与栖息地"><img width="804" height="1748" src="fish.png" alt="小丑鱼详情页，提供常见问题和自定义提问框"></div>
+<figcaption>Pantai Morib 海滩　/　点小丑鱼，了解它生活在哪里</figcaption>
+</figure>
+</section>
+<section id="team">
+<div><p class="kicker">项目管理　/　LeanKit</p>
+<h2>我和两位组员怎么分工</h2>
+<p>我设计了地图上的物种按钮。两位组员和我一起检查，点开每个按钮后，图片和介绍是否对应。</p>
+<a class="under" href="case.html?via=team">看改版前后对比 →</a>
+</div>
+<figure>
+<div class="sprints" role="group" aria-label="查看不同迭代的设计稿"><button type="button" data-sprint="1" aria-pressed="true">01　找海滩</button><button type="button" data-sprint="2" aria-pressed="false">02　参加净滩</button><button type="button" data-sprint="3" aria-pressed="false">03　海洋生物</button></div>
+<div class="slice" data-current="1"><img src="iterations-000.jpg" width="3840" height="2160" alt="三轮设计稿，依次展示海滩地图、净滩活动和海洋生物"></div>
+<figcaption aria-live="polite" id="sprintText">第一轮　从首页进入地图，查看各处海滩的垃圾等级。</figcaption>
+</figure>
+</section>
+<section class="decision" id="decision">
+<div>
+<p class="kicker">拍照上报</p>
+<h2>识别结果由志愿者确认</h2>
+<p>我把现场照片放在识别结果上方。志愿者可以对照照片，修改垃圾类别和数量。</p>
+<details><summary>识别出错时怎么办？</summary><dl>
+<dt>识别成功</dt><dd>照片留在上方，下面逐项显示类别和数量。志愿者改完再确认。</dd>
+<dt>识别服务暂时不可用</dt><dd>保留照片、海滩和草稿。可以重试，也可以直接手填。</dd>
+<dt>照片无法读取</dt><dd>海滩和草稿还在，只需重新选照片。</dd>
+</dl></details>
+<a class="under" href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/docs/FIGMA_FRAME_INDEX.json#L1917-L2128">查看团队的设计交付记录 ↗</a>
+</div>
+<figure><a href="#confirm" class="shot"><img width="1920" height="1080" src="./ai.jpg" alt="识别出玻璃和塑料后，志愿者可以分别更改数量等级。跳至视频确认步骤"></a><figcaption>01:15　/　我在这里放大了可以修改的选项。<a href="#confirm">看这一步 →</a></figcaption></figure>
+</section>
+<section id="film">
+<div class="film-heading"><div><p class="kicker">英文产品视频　/　02:12　·　无声版</p><h2>志愿者如何参加清洁活动</h2></div><p>脚本与剪辑　/　江倩</p></div>
+<div class="viewer">
+<video id="radarFilm" controls playsinline muted preload="none" width="1920" height="1080" poster="./poster.jpg" aria-label="Radar Pantai 英文产品视频，无声版，画面内含英文字幕" aria-describedby="outline">
+<source src="film.mp4" type="video/mp4"></video>
+<div class="chapters" id="outline">
+<button data-start="0"><span>00:00</span>为什么要净滩</button>
+<button data-start="31"><span>00:31</span>地图与海洋生物</button>
+<button data-start="53"><span>00:53</span>参加净滩活动</button>
+<button data-start="75"><span>01:15</span>核对 AI 的判断</button>
+<button data-start="85"><span>01:25</span>查看清理记录</button>
+<button data-start="105"><span>01:45</span>组织者和赞助商</button>
+<a class="direct" href="film.mp4">单独打开视频 ↗</a>
+</div></div>
+</section>
+</main>
+<footer><a id="home" href="../index.html">← 全部产品</a><a href="https://www.openstreetmap.org/copyright">地图数据 © OpenStreetMap contributors</a><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/docs/TEAM_INFORMATION.md#L18">团队分工 ↗</a></footer></div>
+<script src="radar.js"></script>
+<script>
+    (()=>{
+      const selector='.hero .copy h1,#team h2,#decision h2'
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+      function play(el){
+        if(!reduced.matches)el.classList.add('jq-gesture')
+      }
+      const watch=new IntersectionObserver(entries=>{
+        for(const e of entries)if(e.isIntersecting)play(e.target)
+      })
+      function register(el){
+        if(el.matches(selector))watch.observe(el)
+        el.querySelectorAll(selector).forEach(item=>watch.observe(item))
+      }
+      register(document.body)
+      new MutationObserver(changes=>{
+        for(const {addedNodes,removedNodes} of changes){
+          for(const el of removedNodes)if(el.nodeType===1){
+            if(el.matches(selector))watch.unobserve(el)
+            el.querySelectorAll(selector).forEach(item=>watch.unobserve(item))
+          }
+          for(const el of addedNodes)if(el.nodeType===1)register(el)
+        }
+      }).observe(document.body,{childList:true,subtree:true})
+      for(const event of ['focusin','pointerover'])document.addEventListener(event,e=>{
+        const el=e.target.closest(selector)
+        if(el&&!el.contains(e.relatedTarget))play(el)
+      })
+      for(const event of ['animationend','animationcancel'])document.addEventListener(event,e=>{
+        if(e.animationName==='jqGesture')e.target.classList.remove('jq-gesture')
+      })
+    })()
+    </script><script>
+(() => {
+  const page = document.documentElement.dataset.jqScreen
+  if (page === 'practice') {
+    // Direct bookmarks should run the same contained app and have the same navigation.
+    if (window.top === window) {
+      const url = new URL('../index.html', location.href)
+      url.search = location.search
+      url.hash = ['#memory', '#preparation', '#workspace'].includes(location.hash) ? location.hash : '#workspace'
+      location.replace(url)
+    }
+    return
+  }
+
+  const nav = document.getElementById('folio-nav')
+  const back = nav.querySelector('.back')
+  const active = nav.querySelector('a[aria-current]')
+  const params = new URLSearchParams(location.search)
+  const project = nav.dataset.project
+  const root = new URL(nav.dataset.root, location.href)
+  const product = new URL('.', active.href)
+  const team = page === 'case' && params.get('via') === 'team'
+  // folio.py validates ordinary landing routes. A map comparison may have
+  // one extra stop, the team section, before returning to the source case.
+  const origin = team ? params.get('origin') : params.get('via')
+  const proof = project === 'news' && origin === 'proof'
+  if (proof) {
+    back.href = new URL('proof.html', root)
+    back.textContent = '← 审稿校样'
+  }
+  const validTeam = /^(work-|pm[-/]|fde[-/])radar(?::(?:on|off|morib))?$/.test(origin)
+  const carries = proof || origin && (team ? validTeam : decodeURIComponent(back.hash.slice(1)) === origin)
+  if (team && carries) {
+    const url = new URL(back.href)
+    url.searchParams.set('via', origin)
+    back.href = url
+  }
+  if (page === 'radar' && params.get('from') === 'try') {
+    // In the portable package the portfolio is a sibling file, not the /try/ URL.
+    for (const id of ['portfolioBack','home']) document.getElementById(id).href = root.href
+    document.getElementById('mapCase').href = root.href + '#pm-radar'
+  }
+  if (!carries) return
+
+  const passOrigin = link => {
+    if (!link.hasAttribute('href') || link === back) return
+    const relative = link.getAttribute('href')
+    if (relative.startsWith('#') || relative.startsWith('data:')) return
+    const url = new URL(link.href)
+    if (url.href.startsWith(product.href) && url.pathname.endsWith('.html')) {
+      const param = url.searchParams.get('via') === 'team' ? 'origin' : 'via'
+      if (url.searchParams.get(param) !== origin) {
+        url.searchParams.set(param, origin)
+        link.href = url
+      }
+    } else if (url.href === root.href + '#work-' + project && !link.closest('#folio-nav')) {
+      link.href = proof ? back.href : root.href + '#' + origin
+    }
+  }
+
+  document.querySelectorAll('a[href]').forEach(passOrigin)
+  if (page === 'desk') {
+    // React creates the library link and the return action after initial render.
+    new MutationObserver(records => {
+      for (const change of records) for (const el of change.addedNodes) {
+        if (el.nodeType !== 1) continue
+        if (el.matches('a[href]')) passOrigin(el)
+        el.querySelectorAll('a[href]').forEach(passOrigin)
+      }
+    }).observe(document.getElementById('root'), {childList: true, subtree: true})
+  }
+})()
+
+</script></body></html>
