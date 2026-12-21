@@ -48,7 +48,7 @@
     Object.assign(shot.style, { width: o.w + 'px', height: o.h + 'px', display: 'block', opacity: '1' });
     viewer.classList.remove('on'); body.innerHTML = '';
     viewer.querySelector('.v-name').textContent = o.title; viewer.querySelector('.v-note').textContent = o.note || '';
-    const ext = viewer.querySelector('.v-ext'); ext.href = o.ext || o.url || '#'; ext.style.display = (o.ext || o.url) ? '' : 'none';
+    const ext = viewer.querySelector('.v-ext'); ext.href = o.ext || o.url || '#'; ext.textContent = o.proto ? '打开团队地图 ↗' : '新窗口打开 ↗'; ext.style.display = (o.ext || o.url) ? '' : 'none';
     const r = layoutViewer(); const q0 = o.quad();
     const q1 = rectQuad(r, o.w, o.h, !!o.proto);
     o.onOpen && o.onOpen();
@@ -84,10 +84,10 @@
     const img = wrap.querySelector('img'), btn = wrap.querySelector('button'), cap = wrap.querySelector('p');
     const S = [
       { src: 'scenes/RadarPantai.png', at: [.575, .71], tip: '1 / 3 · 「海洋生物」已打开。点莫里布海滩（Pantai Morib）。' },
-      { src: 'radar-pantai/morib.png', at: [.33, .545], tip: '2 / 3 · 莫里布海滩的垃圾等级在中间，周围是附近的海洋生物。点小丑鱼。' },
+      { src: 'radar-pantai/morib.png', at: [.33, .545], tip: '2 / 3 · 中间是垃圾等级，周围是可能出现的物种。点小丑鱼。' },
       { src: 'radar-pantai/fish.png', at: [.13, .05], tip: '3 / 3 · 物种介绍和可以问 AI 的问题。点左上角返回地图。' }];
     let i = 0;
-    const show = () => { const s = S[i]; img.src = base + s.src; btn.style.left = s.at[0] * 100 + '%'; btn.style.top = s.at[1] * 100 + '%'; btn.setAttribute('aria-label', s.tip); cap.textContent = s.tip + '　（官网截图演示 · 地图数据 © OpenStreetMap）'; };
+    const show = () => { const s = S[i]; img.src = base + s.src; btn.style.left = s.at[0] * 100 + '%'; btn.style.top = s.at[1] * 100 + '%'; btn.setAttribute('aria-label', s.tip); cap.textContent = s.tip + '　（团队网站截图 · 地图数据 © OpenStreetMap）'; };
     btn.addEventListener('click', () => { i = (i + 1) % S.length; img.style.opacity = '0'; setTimeout(() => { show(); img.style.opacity = '1'; }, 160); });
     show(); return wrap;
   }

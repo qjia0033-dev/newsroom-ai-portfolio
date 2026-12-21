@@ -38,16 +38,17 @@
     <div class="hero-pin">
       <div class="callouts" aria-hidden="true"></div>
       <div class="hero-sub">
-        <span class="kicker"><span class="pm-only">AI 产品经理</span><span class="fde-only">Forward Deployed Engineer</span> <i> / </i> 2027 届</span>
+        <span class="kicker"><span class="pm-only">AI 产品经理</span><span class="fde-only">产品 FDE</span> <i> / </i> 2027 届</span>
         <div class="pm-only">
-          <h2>我帮编辑核对<br>AI 写的新闻。</h2>
-          <p>模拟稿把已经开业的 12 家店写成了明年的计划。我做了一个审稿台，点一下「12」，就能查到商家的原话。</p>
+          <h2>我给新闻编辑<br>做了一个审稿台。</h2>
+          <p>模拟稿里，AI 把「已开 12 家店」写成了「明年再开 12 家」。编辑点一下「12」，就能查到商家的原话。</p>
         </div>
         <div class="fde-only">
-          <h2>稿子改了，<br>旧版还能批准吗？</h2>
-          <p>审稿人读稿时，编辑可能又改了标题。我在审稿台加了版本检查。实测中，旧稿没能通过，新稿留在待审列表。</p>
+          <span class="role-line">和一线用户确认需求，开发工具，再用实际任务验收。</span>
+          <h2>为防误批旧稿，<br>我加了版本检查。</h2>
+          <p>编辑已交第二版，审稿人还在看第一版。此时点「批准」，审稿台会拦下操作，请审稿人重新核对新版。</p>
         </div>
-        <div class="hero-actions"><a class="try-it" href="#tour"><span class="pm-only">试着改对这条新闻</span><span class="fde-only">试着批准旧稿</span> <span aria-hidden="true">↘</span></a><a class="cv-pm pm-only" href="pdf/江倩-AI产品经理-简历.pdf">产品简历 ↓</a><a class="cv-fde fde-only" href="pdf/江倩-FDE-简历.pdf">FDE 简历 ↓</a></div>
+        <div class="hero-actions"><a class="try-it" href="#tour"><span class="pm-only">试着核对这 12 家店</span><span class="fde-only">模拟一次误批</span> <span aria-hidden="true">↘</span></a><a class="cv-pm pm-only" href="pdf/江倩-AI产品经理-简历.pdf">产品简历 ↓</a><a class="cv-fde fde-only" href="pdf/江倩-FDE-简历.pdf">FDE 简历 ↓</a></div>
       </div>
       <h1 class="hero-name" aria-label="Qian Jiang 江倩"><span class="disp">Qian</span><span class="disp">Jiang<em>.</em></span></h1>
       <div class="hero-meta">
@@ -69,8 +70,8 @@
     <div class="pressroom pm-only">
       <div class="lede">
         <h2>数字没错，<br>时间<span>写反了。</span></h2>
-        <p>如果只核对数字，原文和初稿里都有「12」，这处错误就会漏过去。我把数字和来稿原句放在一起，开店时间由编辑确认。</p>
-        <a href="newsroom/demo/index.html#figures" class="u">打开完整审稿台 ↗</a>
+        <p>原文和初稿里都有「12」。要知道店开了没有，得回到原句看时间。这里用预设初稿演示，改动不会发出去。</p>
+        <a href="newsroom/demo/index.html#figures" class="u">试改一篇样稿 ↗</a>
       </div>
       <div class="copydesk" id="press-pm">
         <div class="folio-row"><b>槟城商业通讯</b><span>模拟来稿 / 校样 01</span></div>
@@ -88,15 +89,15 @@
     </div>
     <div class="pressroom fde-only">
       <div class="lede">
-        <h2>旧稿还能<br><span>通过审核吗？</span></h2>
-        <p>编辑和审稿人都打开了第 1 版。试试在编辑端保存一次修改，再用旧窗口批准。看看稿子最终是通过还是留在待审列表里。</p>
+        <h2>编辑改了稿，<br><span>谁来重审？</span></h2>
+        <p>两人都打开了同一篇稿件。先把编辑窗口的数字改成 120，再去审稿窗口批准仍写着 12 的旧版。这里是模拟操作，不会发稿。</p>
         <a href="newsroom/index.html#versions" class="u">打开双窗口演示 ↗</a>
       </div>
       <div class="copydesk" id="press-fde">
         <div class="folio-row"><b>审批记录</b><span>本地模拟 · 不会发稿</span></div>
         <div class="deskline"><div><small>编辑端 · <span id="editor-v">V1</span></small><p>新开 <b id="editor-n">12</b> 家店</p></div><button class="desk-button" type="button" id="revise">保存为 120 家</button></div>
-        <div class="deskline"><div><small>审稿端 · <span id="reader-v">V1</span></small><p>新开 <b id="reader-n">12</b> 家店</p></div><button class="desk-button" type="button" id="approve" disabled>批准我读过的版本</button></div>
-        <p id="revision-status" role="status">先在编辑端保存，审稿端仍然停在原稿。</p>
+        <div class="deskline"><div><small>审稿端 · <span id="reader-v">V1</span></small><p>新开 <b id="reader-n">12</b> 家店</p></div><button class="desk-button" type="button" id="approve" disabled>模拟批准第 1 版</button></div>
+        <p id="revision-status" role="status">先保存修改，看看审稿人读到的是哪一版。</p>
         <button class="again" type="button">重置 ↺</button>
       </div>
     </div>
@@ -110,9 +111,9 @@
       <p>我在本地用两个窗口测试。编辑保存新版后，审稿人点击批准旧稿，系统拒绝了这次操作。新版仍在待审列表，审稿人得重新打开它才能决定是否批准。</p>
       <a class="u" href="newsroom/index.html#versions">看双窗口测试 ↗</a>
     </div>
-    <p class="boundary">课程团队向马来西亚商业媒体 BMI 演示时，编辑希望先挑稿。我在课后独立开发审稿台，让 AI 只写选中的稿件。工作台只在本地测试过，未在编辑部上线，也没测过编辑查错要花多久。</p>
+    <p class="boundary">课程团队向马来西亚商业媒体 BMI 演示时，编辑希望先挑稿。我在课后独立开发审稿台，让 AI 只写选中的稿件。选稿、核对和导出已在本机测试。编辑部实际查错用时尚未测量。</p>
     <nav class="paths" aria-label="按项目浏览">
-      <a href="#news"><small>01 / 独立开发</small><b>Newsroom AI</b><span><span class="pm-only">核对开店时间 ↘</span><span class="fde-only">拦住旧稿审批 ↘</span></span></a>
+      <a href="#news"><small>01 / 独立开发</small><b>Newsroom AI</b><span><span class="pm-only">核对开店时间 ↘</span><span class="fde-only">防止误批旧版 ↘</span></span></a>
       <a href="#job"><small>02 / 个人项目</small><b>JobAtlas</b><span><span class="pm-only">找回投递时的简历 ↘</span><span class="fde-only">恢复答题草稿 ↘</span></span></a>
       <a href="#radar"><small>03 / 团队项目</small><b>Radar Pantai</b><span><span class="pm-only">在同一张图选海滩 ↘</span><span class="fde-only">核对海滩评分 ↘</span></span></a>
     </nav>
@@ -130,38 +131,38 @@
         <h3 class="disp">Newsroom <br>AI</h3>
         <div class="pm-only">
           <h4>12 家店，<br>开了还是要开？</h4>
-          <p class="body">编辑先挑稿，AI 再写。点「12」就能查到开店时间。我改好样稿后，导出的记录里有新标题和来稿原文。还没测过查错能快多少。</p>
+          <p class="body">编辑先挑稿，AI 再写初稿。点「12」就能查到开店时间。改完标题再导出，下一位审稿人也能看到原句。</p>
 
         </div>
         <div class="fde-only">
-          <h4>旧稿没通过，<br>新稿留在待审列表。</h4>
-          <p class="body">我让审批带上审稿人读到的版本号。两个窗口同时打开同一篇稿，编辑改完，系统就会拒绝旧窗口的批准请求。</p>
+          <h4>编辑一改稿，<br>旧版就不能再批。</h4>
+          <p class="body">我让系统在批准前核对版本号。双窗口测试中，编辑保存新版后，另一窗口对旧版的批准被拦下，新版仍待审核。</p>
 
         </div>
         <div class="ctas">
           <a class="btn lime" href="case/newsroom.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <button class="tl" type="button" data-open="news">打开审稿台 ↗</button>
-          <a class="tl" href="newsroom/walkthrough.mp4">产品视频</a>
+          <button class="tl" type="button" data-open="news">试改一篇样稿 ↗</button>
+          <a class="tl" href="engineering/newsroom.html#recording">看本机审稿录屏</a>
         </div>
       </article>
 
       <article class="panel" data-p="job" aria-label="JobAtlas">
-        <span class="kicker"><b>02</b> 独立设计与开发 <span class="g">/</span> 可试用</span>
+        <span class="kicker"><b>02</b> 独立设计与开发 <span class="g">/</span> 模拟资料 · 试用刷新清空</span>
         <h3 class="disp">Job<br>Atlas</h3>
         <div class="pm-only">
-          <h4>投递之后，<br>练习还能接着写吗？</h4>
-          <p class="body">面试前，怎样找到投给这家公司的简历？我按申请保存当时的简历、题目和回答。在本机完整版里，投递后刷新还能接着答第二题。</p>
+          <h4>投给这家公司的<br>简历是哪一版？</h4>
+          <p class="body">我把投出的简历、面试题和回答草稿放在同一次申请里。面试前打开申请，就能找回当时的简历，接着写上次的回答。</p>
 
         </div>
         <div class="fde-only">
           <h4>投完简历，<br>练习写到哪了？</h4>
-          <p class="body">旧版把投出去的简历当成新文件，回答就找不到了。我改成按每次申请保存。在本机完整版里，投递后刷新，还能接着写第二题。</p>
+          <p class="body">我按每次申请保存简历和草稿。本机完整版测试中，第二题写到一半，标记投递再刷新，刚才写的那半句还在。</p>
 
         </div>
         <div class="ctas">
           <a class="btn lime" href="case/jobatlas.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <button class="tl" type="button" data-open="job">试用（刷新清空）↗</button>
-          <a class="tl" href="jobs/docs/恢复草稿.mp4">看恢复过程</a>
+          <button class="tl" type="button" data-open="job">试做一道面试题 ↗</button>
+          <a class="tl" href="jobs/docs/恢复草稿.mp4">看草稿恢复录屏</a>
         </div>
       </article>
 
@@ -169,18 +170,18 @@
         <span class="kicker"><b>03</b> 马来西亚净滩地图 <span class="g">/</span> 团队项目</span>
         <h3 class="disp">Radar <br>Pantai</h3>
         <div class="pm-only">
-          <h4>选一片海滩，<br>原来得找两次。</h4>
-          <p class="body">一位试用者建议把两张图合起来。我设计了物种开关，团队开发上线。志愿者能在同一张图看垃圾分布和附近物种。切图次数还没统计。</p>
+          <h4>同一片海滩，<br>为什么要找两次？</h4>
+          <p class="body">净滩志愿者查完垃圾分布，还得换图找附近物种。我设计了「海洋生物」开关，团队开发上线。现在打开开关就能在原图查看。</p>
         </div>
         <div class="fde-only">
-          <h4>垃圾清走了，<br>旧报告还影响评分。</h4>
-          <p class="body">我带队核对 67 条验收标准。团队修订评分规则后，我们用模拟数据确认，清理前的报告保留在历史里，不再影响海滩评分。</p>
+          <h4>清走垃圾后，<br>海滩评分怎么算？</h4>
+          <p class="body">我带队核对 67 条验收标准，发现志愿者清理垃圾后，旧报告仍影响评分。团队修订规则后，模拟复测确认旧报告可查，评分只考虑有效报告。</p>
         </div>
 
         <div class="ctas">
           <a class="btn lime" href="case/radar-pantai.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <button class="tl" type="button" data-open="radar">体验地图原型 ↗</button>
-          <a class="tl" href="radar-pantai/index.html#film">产品视频</a>
+          <button class="tl" type="button" data-open="radar">看地图操作示例 ↗</button>
+          <a class="tl" href="https://team04-marine-observation-frontend.onrender.com/map" target="_blank" rel="noopener">打开团队地图 ↗</a>
         </div>
       </article>
 
@@ -190,7 +191,7 @@
     </div>
   </section>
 
-  <section class="solid work-index" id="engineering" aria-label="技术栈与演示"><h2><span>ENGINEERING　/　01 — 03</span>技术栈与交付</h2><a href="engineering/newsroom.html"><i>01</i><b>Newsroom AI</b><span>核对来稿，再批准定稿</span><small>React · FastAPI · LangGraph · PostgreSQL</small><em>↗</em></a><a href="engineering/jobatlas.html"><i>02</i><b>JobAtlas</b><span>从简历原句生成追问</span><small>Node.js · LangGraph.js · PostgreSQL · BM25 · D3.js</small><em>↗</em></a><a href="case/radar-pantai.html#fde-stack"><i>03</i><b>Radar Pantai</b><span>地图交互与团队验收</span><small>React · TypeScript · Leaflet · Flask · PostgreSQL · YOLO11m</small><em>↗</em></a></section>
+  <section class="solid work-index" id="engineering" aria-label="技术栈与演示"><h2><span>ENGINEERING　/　01 — 03</span>技术栈与交付</h2><a href="engineering/newsroom.html"><i>01</i><b>Newsroom AI</b><span>防止误批，处理生成中断</span><small>React · FastAPI · LangGraph · PostgreSQL</small><em>↗</em></a><a href="engineering/jobatlas.html"><i>02</i><b>JobAtlas</b><span>从简历原句生成追问</span><small>Node.js · LangGraph.js · PostgreSQL · BM25 · D3.js</small><em>↗</em></a><a href="case/radar-pantai.html#fde-stack"><i>03</i><b>Radar Pantai</b><span>地图交互与团队验收</span><small>React · TypeScript · Leaflet · Flask · PostgreSQL · YOLO11m</small><em>↗</em></a></section>
 
   <!-- 05 EXPERIENCE -->
   <section class="paper sec" id="experience" aria-label="工作经历">
@@ -208,7 +209,7 @@
       <div class="about-copy rv">
         <h2 class="disp">Hello,<br>I'm Qian.</h2>
         <p class="pm-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找 AI 产品经理岗位。做产品时，我会先看使用者在哪一步需要自己做决定。</p>
-        <p class="fde-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找产品 FDE 岗位，想和一线团队一起梳理需求、开发工具，再用实际任务验收。</p>
+        <p class="fde-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找产品 FDE（Forward Deployed Engineer）岗位，想和一线团队一起梳理需求、开发工具，再用实际任务验收。</p>
         <div class="about-links"><a href="pdf/江倩-AI产品经理-简历.pdf"><span>AI 产品经理简历</span><span>PDF ↓</span></a>
           <a href="pdf/江倩-FDE-简历.pdf"><span>FDE 简历</span><span>PDF ↓</span></a>
           <a href="https://github.com/qjia0033-dev"><span>GitHub · qjia0033-dev</span><span>↗</span></a>
@@ -222,7 +223,7 @@
 
 <div class="cursor" aria-hidden="true"><i></i><span>点屏幕体验</span></div>
 <div class="zoom" aria-hidden="true"><div class="veil"></div><div class="shot"></div>
-  <div class="viewer" role="dialog" aria-modal="true" aria-label="产品演示"><header><b class="v-name">Newsroom AI</b><span class="v-note">本地真实演示</span><span class="sp"></span><a class="v-ext u" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a><button class="v-close u" type="button">关闭 ESC</button></header><div class="v-body"></div></div>
+  <div class="viewer" role="dialog" aria-modal="true" aria-label="产品演示"><header><b class="v-name">Newsroom AI</b><span class="v-note">操作示例</span><span class="sp"></span><a class="v-ext u" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a><button class="v-close u" type="button">关闭 ESC</button></header><div class="v-body"></div></div>
 </div>
 
 

@@ -40,9 +40,9 @@
 
   /* ---- characters ---- */
   const DEMO = {
-    news: { title: 'Newsroom AI · 审稿台', note: '模拟来稿 · 不会发稿', url: '../newsroom/demo/index.html#figures' },
-    job: { title: 'JobAtlas · 求职工作区', note: '试用示例 · 刷新后清空', url: '../jobs/demo/JobAtlas.html' },
-    radar: { title: 'Radar Pantai · 海滩地图', note: '团队上线产品的截图演示', ext: 'https://team04-marine-observation-frontend.onrender.com/map', proto: true }
+    news: { title: 'Newsroom AI · 样稿', note: '预设初稿 · 试改不会发稿', url: '../newsroom/demo/index.html#figures' },
+    job: { title: 'JobAtlas · 试用', note: '模拟资料 · 刷新后清空', url: '../jobs/demo/JobAtlas.html#preparation' },
+    radar: { title: 'Radar Pantai · 截图示例', note: '按提示点选，右侧可打开团队网站', ext: 'https://team04-marine-observation-frontend.onrender.com/map', proto: true }
   };
   const ptr = { x: innerWidth / 2, y: innerHeight / 3, t: -9 };
   addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now() / 1000; }, { passive: true });
@@ -118,7 +118,7 @@
   const rl = $('#lab-layers');
   if (rl) {
     const imgs = rl.querySelectorAll('.ph img'), btns = rl.querySelectorAll('[data-step]'), cap = rl.querySelector('.cap');
-    const CAP = ['海滩地图，已打开「海洋生物」开关：垃圾等级和沿岸生物在同一张图上。', '选中莫里布海滩：中间是这片海滩的垃圾等级，周围是附近的海洋生物。', '点一种生物，读到它的介绍，还可以问 AI。'];
+    const CAP = ['海滩地图，已打开「海洋生物」开关：垃圾等级和沿岸生物在同一张图上。', '选中莫里布海滩：中间是垃圾等级，周围是附近可能出现的物种。', '点一种生物，读到它的介绍，还可以问 AI。'];
     const go = i => { imgs.forEach((im, k) => im.style.opacity = k === i ? 1 : 0); btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); cap.textContent = CAP[i]; };
     btns.forEach((b, i) => b.addEventListener('click', () => go(i))); go(0);
   }

@@ -31,7 +31,14 @@
   const requested=new URLSearchParams(location.search).get('role');
   if(['pm','fde'].includes(requested))lens=requested;
   setLens(lens);
-  $$('[data-lens-set]').forEach(b => b.addEventListener('click', () => setLens(b.dataset.lensSet)));
+  $$('[data-lens-set]').forEach(b => b.addEventListener('click', () => {
+    const next = b.dataset.lensSet;
+    setLens(next);
+    const address = new URL(location.href);
+    if (location.protocol !== 'file:') address.searchParams.set('role', next);
+    if (address.hash === '#pm' || address.hash === '#fde') address.hash = next;
+    if (address.href !== location.href) history.replaceState(history.state, '', address);
+  }));
 
   const key=$('.menu-key'), contents=$('#contents');
   function setMenu(open){
@@ -102,9 +109,9 @@
   const panels = $$('.panel'), idxLinks = $$('.index a'), hot = $('.hot'), frame = $('.screen-frame'), tapme = $('.tapme'), cursor = $('.cursor');
   const NAMES = ['news', 'job', 'radar'];
   const DEMO = {
-    news: { title: 'Newsroom AI · 审稿台', note: '模拟来稿 · 不会发稿 · 点数字看原文', url: 'newsroom/demo/index.html#figures' },
-    job: { title: 'JobAtlas · 求职工作区', note: '试用示例 · 刷新后清空', url: 'jobs/demo/JobAtlas.html' },
-    radar: { title: 'Radar Pantai · 海滩地图', note: '团队上线产品的截图演示', ext: 'https://team04-marine-observation-frontend.onrender.com/map', proto: true }
+    news: { title: 'Newsroom AI · 样稿', note: '预设初稿 · 试改不会发稿', url: 'newsroom/demo/index.html#figures' },
+    job: { title: 'JobAtlas · 试用', note: '模拟资料 · 刷新后清空', url: 'jobs/demo/JobAtlas.html#preparation' },
+    radar: { title: 'Radar Pantai · 截图示例', note: '按提示点选，右侧可打开团队网站', ext: 'https://team04-marine-observation-frontend.onrender.com/map', proto: true }
   };
   let current = 'hero', hovering = false;
   function openDemo(name) {

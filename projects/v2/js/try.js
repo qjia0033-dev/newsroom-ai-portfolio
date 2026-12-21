@@ -34,12 +34,12 @@
    $('#reader-n').textContent=review.n
    edit.disabled=phase!=='ready'
    approve.disabled=phase==='ready'||phase==='done'
-   approve.textContent=phase==='conflict'?'重新载入新版':phase==='done'?'已批准':'批准我读过的版本'
+   approve.textContent=phase==='conflict'?'重新载入新版':phase==='done'?'已模拟批准':('模拟批准第 '+review.v+' 版')
    msg.dataset.state=phase
  }
  function reset(){
    current={v:1,n:12};review={...current};phase='ready'
-   msg.textContent='先在编辑端保存，审稿端仍然停在原稿。'
+   msg.textContent='先保存修改，看看审稿人读到的是哪一版。'
    render()
  }
  edit.onclick=()=>{
@@ -50,10 +50,10 @@
  approve.onclick=()=>{
    if(phase==='conflict'){
      review={...current};phase='refresh'
-     msg.textContent='已载入第 2 版。两个窗口的数字一致，可以再次批准。'
+     msg.textContent='已载入第 2 版。两个窗口现在都显示 120 家。核对新版后可模拟批准。'
    }else if(review.v!==current.v){
      phase='conflict'
-     msg.textContent='旧稿未获批准。第 2 版仍在待审，请先读新版。'
+     msg.textContent='你读的是第 1 版，系统已拦下这次批准。第 2 版仍在待审，请先读新版。'
    }else{
      phase='done';msg.textContent='第 2 版已通过模拟审核。只验证版本一致性，稿件事实仍需编辑核对。'
    }

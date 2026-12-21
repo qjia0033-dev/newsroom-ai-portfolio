@@ -102,7 +102,6 @@
  .hero-sub{width:auto;top:auto;bottom:calc(min(42vw,33svh) + 12.5svh);max-width:none;right:var(--m)}
  .hero-name{bottom:8svh}.hero-name .disp{font-size:min(25vw,20svh)}
  .hero-meta{bottom:8svh}
- .hero-sub p{display:none}
  .hero-sub h2{font-size:clamp(24px,5.6vw,40px)}
  .hero-sub .kicker{font-size:12px;margin-bottom:10px}
  .hero-actions{margin-top:18px;gap:18px;font-size:13px}
@@ -183,3 +182,55 @@
 .test-film{margin:22px 0}
 .test-film video{width:100%;height:auto;aspect-ratio:1280/860;background:#151515;display:block}
 .test-film figcaption{font-size:14px;color:#515248;margin-top:10px}
+
+.hero-sub .role-line{display:block;margin:-.4svh 0 1.4svh;color:#e6e6df;font:450 clamp(12px,1vw,15px)/1.5 var(--cn);letter-spacing:0}
+.hero-sub p{display:block}
+@media(max-width:900px){
+ .hero-sub p{font-size:clamp(13px,1.94vw,16px);line-height:1.55;margin-top:10px;max-width:26em}
+ .hero-sub .role-line{font-size:12px;margin-bottom:10px}
+ .hero-actions{margin-top:14px}
+ .viewer header{display:grid;grid-template-columns:1fr auto auto;gap:5px 12px;line-height:1.2;padding-block:7px}
+ .viewer header .v-note{display:block;grid-area:2/1/3/4;font:12px/1.4 var(--cn);color:#e2dfd7}
+ .viewer header .sp{display:none}
+ .viewer header a,.viewer header button{padding:4px 0}
+ .panel .ctas{column-gap:12px}
+ .c-back{line-height:1.4}
+}
+@media(max-width:570px){
+ .hero-sub .role-line{font-size:11.5px}
+ .hero-sub h2 br{display:none}
+ .hero-sub h2{font-size:clamp(20px,5.4vw,28px);text-wrap:pretty}
+ .panel .ctas{column-gap:9px}
+ .panel .tl,.panel .btn{font-size:clamp(11px,3.18vw,13px)}
+ .panel .btn{padding-inline:10px}
+}
+@media(max-height:670px){
+ .hero-sub .role-line{font-size:11px;margin-bottom:5px}
+ .hero-sub .kicker{margin-bottom:6px}
+ .hero-sub p{margin-top:6px;font-size:12px;line-height:1.48}
+ .hero-actions{margin-top:9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .hero-sub{max-width:51vw;top:58px}
+ .hero-sub h2 br{display:none}
+ .hero-sub h2{font-size:clamp(18px,3vw,25px)}
+ .hero-name{bottom:3svh}
+ .hero-name .disp{font-size:14svh}
+ .hero-actions .try-it{padding:7px}
+ .hero-actions a:not(.try-it){padding:5px 0}
+}
+@media(max-width:355px){
+ .hero-sub h2{font-size:5.65vw}
+ .hero-sub .role-line{letter-spacing:-.02em}
+}
+/* Keep the three-step map and its current instruction in view together. */
+.viewer{grid-template-rows:auto minmax(0,1fr)}
+.viewer .v-body{min-height:0;container-type:size}
+.proto{padding:12px;align-content:center;grid-template-rows:auto auto}
+.proto .ph{width:min(360px,84cqw,calc((100cqh - 96px)*.46));border-width:4px}
+.proto .ph button{min-width:35px}
+.proto p{font:12px/1.5 var(--cn);letter-spacing:0;text-wrap:balance;color:#f0f0ec;margin-top:9px}
+@media (max-height:500px) and (orientation:landscape){
+ .proto{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+ .proto .ph{width:min(42cqw,calc((100cqh - 28px)*.46))}
+}
