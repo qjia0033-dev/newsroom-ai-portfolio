@@ -57,13 +57,34 @@
     rigs.push(r); return r;
   }
   const LIVE = { news: 'newsroom', job: 'jobatlas', radar: 'radar' };
+  const trigger = $('.c-back [data-open]');
+  const label = trigger.textContent;
+  let openPreview;
+  trigger.addEventListener('click', () => {
+    if (openPreview) return openPreview();
+    trigger.setAttribute('aria-busy', 'true');
+    trigger.textContent = '正在打开…';
+  });
+  trigger.disabled = false;
   mount('.c-hero', CASE, { live: LIVE[CASE], hero: true, mobileCrop: .58 }).then(r => {
-    if (!r || !r.ch.d.screen) return;
-    const hot = $('.c-hero .hot'); if (!hot) return;
+    if (!r || !r.ch.d.screen) throw new Error('演示画面未就绪');
+    const hot = $('.c-hero .hot');
     const open = () => { const d = DEMO[CASE]; QJZoom.open({ name: CASE, title: d.title, note: d.note, url: d.url, ext: d.ext || d.url, w: r.live.w, h: r.live.h, source: r.live.canvas, proto: d.proto ? () => QJZoom.radarProto('../') : null, quad: () => { const b = r.wrap.getBoundingClientRect(); return r.ch.screenQuad().map(p => { const c = r.st.toCss(CASE, p); return [c[0] + b.left, c[1] + b.top]; }); } }); };
     hot.addEventListener('click', open); hot.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();open()} });
-    $$('[data-open]').forEach(b => b.addEventListener('click', open));
     r.hot = hot;
+    // The first frame supplies the screen geometry for the zoom transition.
+    r.onFirstFrame = () => {
+      openPreview = open;
+      if (trigger.getAttribute('aria-busy') !== 'true') return;
+      trigger.removeAttribute('aria-busy');
+      trigger.textContent = label;
+      open();
+    };
+  }).catch(error => {
+    trigger.removeAttribute('aria-busy');
+    trigger.textContent = '演示加载失败';
+    trigger.disabled = true;
+    console.error(error);
   });
   if (LOOK) mount('.c-break', LOOK);
 
@@ -88,6 +109,10 @@
       ch.update(dt, ctl);
       if (r.live && (r.lt = (r.lt || 0) + dt) > 1 / 30) { r.lt = 0; r.live.draw(st.time); st.setUI(name, r.live.canvas); }
       st.render(name);
+      if (r.onFirstFrame) {
+        r.onFirstFrame();
+        r.onFirstFrame = null;
+      }
       if (r.hot) {
         const show = !QJZoom.busy; r.hot.hidden = !show;
         if (show) { const q = ch.screenQuad().map(p => st.toCss(name, p)); r.hot.style.clipPath = `polygon(${q.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`; }
