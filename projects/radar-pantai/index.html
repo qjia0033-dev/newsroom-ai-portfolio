@@ -30,13 +30,13 @@ html{scroll-padding-top:42px}
       :is(.hero .copy h1,#team h2,#decision h2)::after{
         content:"";position:absolute;top:50%;right:0;pointer-events:none;
         height:var(--pose-height,2.66em);aspect-ratio:2/3;transform:translateY(-50%);
-        background:0 50% / 8000% 100% no-repeat url("../portrait/point.webp");
+        background:0 50% / 8000% 100% no-repeat url("../portrait-3d/point.webp");
       }
-      
+
         .hero .copy h1{--pose-height:1.9em;font-size:min(5.35vw,74px)}
         #team h2,#decision h2{--pose-height:2.05em}
         @media(max-width:760px){.hero .copy h1{font-size:min(11.8vw,62px)}}
-    
+
     }
     @media screen and (prefers-reduced-motion:no-preference){
       @keyframes jqGesture{from{background-position-x:0%}to{background-position-x:100%}}
@@ -226,20 +226,22 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 <p class="kicker jq-edition">03　/　03　　马来西亚 · 海滩清洁与海洋保护</p>
 <h1>Radar Pantai</h1>
 <p class="intro">选一片海滩去捡垃圾</p>
-<p>我把两张地图合在一起。志愿者选中一片海滩，就能看到这里有多少垃圾，附近可能有哪些海洋生物。</p>
-<div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/map">打开地图 ↗</a><a href="../index.html#pm-radar" id="mapCase">看地图改版 →</a><a href="#film">看产品视频　02:12 ↓</a></div>
-<p class="role"><b>团队项目</b>　我负责界面设计和产品视频，在 LeanKit 看板上分配任务，带队测试。</p>
+<p>以前，志愿者查完垃圾量，还得换一张地图找附近的海洋生物。根据试用反馈，我设计了「海洋生物」开关，团队把两类信息放在同一张地图上。上线后未统计切图次数和选点用时。</p>
+<div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/map">打开地图 ↗</a><a href="../case/radar-pantai.html#pm-q3" id="mapCase">看地图改版 →</a><a href="#film">看产品视频　02:12 ↓</a></div>
+<p class="role"><b>团队项目</b>　我负责界面设计和产品视频，分配任务并带队验收。</p>
 </div>
 <figure>
-<div class="phones"><img width="804" height="1748" src="morib.png" alt="Pantai Morib 附近的生物与栖息地"><img width="804" height="1748" src="fish.png" alt="小丑鱼详情页，提供常见问题和自定义提问框"></div>
-<figcaption>Pantai Morib 海滩　/　点小丑鱼，了解它生活在哪里</figcaption>
+<div class="phones"><img width="804" height="1748" src="morib.png" alt="莫里布海滩附近的生物与栖息地"><img width="804" height="1748" src="fish.png" alt="小丑鱼详情页，提供常见问题和自定义提问框"></div>
+<figcaption>莫里布海滩（Pantai Morib）　/　点小丑鱼，了解它生活在哪里</figcaption>
 </figure>
 </section>
 <section id="team">
-<div><p class="kicker">项目管理　/　LeanKit</p>
+<div><p class="kicker">第三轮　/　地图检查</p>
 <h2>我和两位组员怎么分工</h2>
-<p>我设计了地图上的物种按钮。两位组员和我一起检查，点开每个按钮后，图片和介绍是否对应。</p>
+<p>我设计了物种按钮，把检查任务分给自己和两位组员。我们逐个点开按钮，核对名称、图片、介绍和资料来源。</p>
 <a class="under" href="case.html?via=team">看改版前后对比 →</a>
+<p>在此之前，我带队核对了第二轮的 67 条验收标准，发现清理前的报告仍影响海滩评分。团队调整规则后，用模拟数据复测通过。</p>
+<a class="under" href="case.html?via=team#acceptance">看海滩评分复测 →</a>
 </div>
 <figure>
 <div class="sprints" role="group" aria-label="查看不同迭代的设计稿"><button type="button" data-sprint="1" aria-pressed="true">01　找海滩</button><button type="button" data-sprint="2" aria-pressed="false">02　参加净滩</button><button type="button" data-sprint="3" aria-pressed="false">03　海洋生物</button></div>
@@ -277,7 +279,7 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 </div></div>
 </section>
 </main>
-<footer><a id="home" href="../index.html">← 全部产品</a><a href="https://www.openstreetmap.org/copyright">地图数据 © OpenStreetMap contributors</a><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/docs/TEAM_INFORMATION.md#L18">团队分工 ↗</a></footer></div>
+<div style="display:block;text-align:center;padding:32px 16px"><a style="display:inline-block;background:#171916;color:#f5f5ed;padding:12px 18px;font:600 16px/1.6 sans-serif" href="../case/radar-pantai.html#fde-stack">Radar Pantai　/　技术栈与验收 ↗</a></div><footer><a id="home" href="../index.html">← 全部产品</a><a href="https://www.openstreetmap.org/copyright">地图数据 © OpenStreetMap contributors</a><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/docs/TEAM_INFORMATION.md#L18">团队分工 ↗</a></footer></div>
 <script src="radar.js"></script>
 <script>
     (()=>{
@@ -351,7 +353,6 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
   if (page === 'radar' && params.get('from') === 'try') {
     // In the portable package the portfolio is a sibling file, not the /try/ URL.
     for (const id of ['portfolioBack','home']) document.getElementById(id).href = root.href
-    document.getElementById('mapCase').href = root.href + '#pm-radar'
   }
   if (!carries) return
 

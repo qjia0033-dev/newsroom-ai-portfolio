@@ -1,0 +1,58 @@
+name: qj-desk
+services:
+  store:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: field
+      POSTGRES_DB: field
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?请先运行初始化}
+    volumes:
+      - state:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U field -d field"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  retrieval:
+    build:
+      context: .
+      dockerfile: retrieval/Dockerfile
+    image: qj-desk-search:local
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: qj-desk-api:local
+    depends_on:
+      store: {condition: service_healthy}
+      retrieval: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://field:${DB_PASSWORD}@store:5432/field
+      SEARCH_URL: http://retrieval:8001
+      LEAD_PASSWORD: ${LEAD_PASSWORD:?请生成登录密码}
+      EDITOR_PASSWORD: ${EDITOR_PASSWORD:?请生成登录密码}
+      REVIEWER_PASSWORD: ${REVIEWER_PASSWORD:?请生成登录密码}
+      MODE: ${MODE:?设置 fixture 或 live}
+      OUTPUT_FORMAT: ${OUTPUT_FORMAT:-json_object}
+      MODEL: ${MODEL}
+      MODEL_URL: ${MODEL_URL}
+      MODEL_KEY: ${MODEL_KEY:-}
+      INPUT_USD_M: ${INPUT_USD_M:-}
+      OUTPUT_USD_M: ${OUTPUT_USD_M:-}
+      HTTPS_ONLY: ${HTTPS_ONLY:-0}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  web:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+    image: qj-desk-web:local
+    depends_on:
+      api: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${PORT:-18741}:80"
+volumes:
+  state: {}

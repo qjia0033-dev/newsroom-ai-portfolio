@@ -8,7 +8,7 @@
       name="description"
       content="根据岗位要求和简历准备面试题，沿着题图练习回答与追问。无需登录，刷新后重置。"
     />
-    <title>JobAtlas · 面试官会怎么追问你的简历？</title>
+    <title>JobAtlas · 这家公司收到的是哪版简历？</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -1088,13 +1088,13 @@ html{scroll-padding-top:42px}
       :is(#headline,#name)::after{
         content:"";position:absolute;top:50%;right:0;pointer-events:none;
         height:var(--pose-height,2.66em);aspect-ratio:2/3;transform:translateY(-50%);
-        background:0 50% / 8000% 100% no-repeat url("../portrait/nod.webp");
+        background:0 50% / 8000% 100% no-repeat url("../portrait-3d/nod.webp");
       }
-      
+
         #headline{font-size:min(4.16vw,60px);line-height:1.17}
         #name{--pose-height:1.75em}
         @media(max-width:900px){#headline{font-size:min(9.8vw,55px)}}
-    
+
     }
     @media screen and (prefers-reduced-motion:no-preference){
       @keyframes jqGesture{from{background-position-x:0%}to{background-position-x:100%}}
@@ -1307,8 +1307,8 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
       <main class="product">
         <section class="hero" aria-labelledby="headline">
           <div class="lead"><small class="jq-edition">02　/　03　　求职工作区</small>
-            <h1 id="headline">面试官会怎么<br />追问你的简历？</h1>
-            <p>对照岗位要求，把简历里的经历变成面试题。</p>
+            <h1 id="headline">投给这家公司的<br />是哪版简历？</h1>
+            <p>按申请看投出去的简历，接着练上次没答完的题。试用版刷新后清空。</p>
             <div class="actions">
               <a id="enter" href="#preparation" aria-controls="demo" class="enter"
                 >进入试用
@@ -1493,7 +1493,7 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
           </div>
         </section>
       </main>
-      <footer class="credit">
+      <div style="display:block;text-align:center;padding:32px 16px"><a style="display:inline-block;background:#171916;color:#f5f5ed;padding:12px 18px;font:600 16px/1.6 sans-serif" href="../engineering/jobatlas.html">JobAtlas　/　技术栈与录屏 ↗</a></div><footer class="credit">
         <a href="../index.html">江倩　/　全部作品</a>
         <div>
           <span class="disclaimer">AI 产品经理 · 示例</span>
@@ -1646,30 +1646,26 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
           </figure>
         </section>
       </main>
-      <section class="engineering" aria-label="独立开发内容">
-        <h2>我做了什么</h2>
+      <section class="engineering" aria-label="开发与验证" id="implementation">
+        <h2>JobAtlas 的两条工作流</h2>
         <div>
-          <h3>每次投了哪一版</h3>
-          <p>同一份简历常常要改好几版。我在记录投递时存一份副本，让面试题始终对应发给这家公司的那份简历。</p>
+          <h3>先追问，再改简历</h3>
+          <p>我用 Node.js 和 LangGraph 编排简历诊断与岗位准备。缺少事实时先暂停，等本人补充，再逐条确认改写。<a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">查看流程图 ↗</a></p>
         </div>
         <div>
-          <h3>题目怎么来</h3>
-          <p>
-            浏览器在本机读简历，标出与招聘要求相同的字词。选中一段经历，就能围绕它练习回答和追问。
-          </p>
+          <h3>投递副本和练习放在一起</h3>
+          <p>JobAtlas 在浏览器里用 BM25 搜经历、D3.js 画题图。投递副本和草稿保存在同一次申请里。标记投递再刷新，第二题仍能接着写。</p>
         </div>
         <div>
-          <h3>换个说法再查</h3>
-          <p>
-            我试过要求两个字连续相同才推荐。结果，简历里有相关经历却没找到的情况从 3 次增到 9 次。我保留了搜索框，求职者可以换个词自己找。
-          </p>
+          <h3>每道追问，都有原句可查</h3>
+          <p>我另做了本机出题工具。选岗位要求，查对应的简历原句，再审核问题和引用。<a href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/engineering/jobatlas.html">看审核与导出 ↗</a></p>
         </div>
       </section>
       <footer>
         <span>仅供试用，刷新后重置。</span
         ><a
           data-repository
-          href="https://github.com/qjia0033-dev/JobAtlas/blob/main/ENGINEERING.md"
+          href="../case/jobatlas.html#pm-q5"
           target="_blank"
           rel="noopener"
           >查看测试记录</a

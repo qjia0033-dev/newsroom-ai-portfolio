@@ -1,0 +1,470 @@
+{
+  "newsroom": [
+    {
+      "payload": {
+        "project": "newsroom",
+        "query": "数据中心获批投资额和电力条件怎么写",
+        "context": "本季度，园区数据中心项目获批投资 12 亿元，投运前仍需完成供电接入评估。",
+        "group": "行业报道"
+      },
+      "ms": 998,
+      "target": [
+        "n01"
+      ],
+      "trace": {
+        "model": "qwen2.5:1.5b",
+        "mode": "live",
+        "output_format": "json_schema",
+        "prompt_version": "2026.12.22-1",
+        "status": "review",
+        "reason": "格式及来源编号已核对，请复核原意",
+        "generation_valid": true,
+        "citations": [
+          "n01"
+        ],
+        "input_tokens": 257,
+        "output_tokens": 34,
+        "cost_usd": null,
+        "draft": "本季度，园区数据中心项目获批投资12亿元，投运前仍需完成供电接入评估。",
+        "hits": [
+          {
+            "id": "n01",
+            "group": "行业报道",
+            "title": "数据中心投资与供电条件",
+            "text": "行业报道先用获批投资额说明数据中心需求，再引述银行研究解释电力和网络条件。数字交代规模，具名来源解释前景。",
+            "score": 0.368614,
+            "source": "https://fliphtml5.com/ywtev/wjhm/Issue_81/"
+          }
+        ],
+        "events": [
+          {
+            "node": "ingest",
+            "at": "2026-12-21T18:51:34.349923+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "已核对输入并隐去联系方式"
+          },
+          {
+            "node": "dedup",
+            "at": "2026-12-21T18:51:34.351348+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "未提供上一份内容，跳过相似比对"
+          },
+          {
+            "node": "retrieve",
+            "at": "2026-12-21T18:51:34.374450+00:00",
+            "ms": 22,
+            "ok": true,
+            "detail": "已保存候选、分数和入选依据"
+          },
+          {
+            "node": "generate",
+            "at": "2026-12-21T18:51:35.327191+00:00",
+            "ms": 952,
+            "ok": true,
+            "detail": "已收到生成结果，等待校验"
+          },
+          {
+            "node": "validate",
+            "at": "2026-12-21T18:51:35.331389+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "格式及来源编号已核对，请复核原意"
+          }
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "payload": {
+        "project": "newsroom",
+        "query": "列举银行支持中小企业的五项做法",
+        "context": "园区银行推出小企业顾问热线。周五起在两个网点提供免费咨询，未公布贷款额度。",
+        "group": "经营指南"
+      },
+      "ms": 851,
+      "target": [
+        "n02"
+      ],
+      "trace": {
+        "model": "qwen2.5:1.5b",
+        "mode": "live",
+        "output_format": "json_schema",
+        "prompt_version": "2026.12.22-1",
+        "status": "review",
+        "reason": "格式及来源编号已核对，请复核原意",
+        "generation_valid": true,
+        "citations": [
+          "n02"
+        ],
+        "input_tokens": 258,
+        "output_tokens": 33,
+        "cost_usd": null,
+        "draft": "园区银行推出小企业顾问热线，提供免费咨询，未公布贷款额度。",
+        "hits": [
+          {
+            "id": "n02",
+            "group": "经营指南",
+            "title": "银行支持中小企业的五个步骤",
+            "text": "先引用安永调查说明企业遇到的困难，再用五个编号小标题展开银行可以采取的做法。读者能从问题直接找到对应行动。",
+            "score": 0.3419919,
+            "source": "https://fliphtml5.com/ywtev/wjhm/Issue_81/"
+          }
+        ],
+        "events": [
+          {
+            "node": "ingest",
+            "at": "2026-12-21T18:51:35.354526+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "已核对输入并隐去联系方式"
+          },
+          {
+            "node": "dedup",
+            "at": "2026-12-21T18:51:35.356408+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "未提供上一份内容，跳过相似比对"
+          },
+          {
+            "node": "retrieve",
+            "at": "2026-12-21T18:51:35.366863+00:00",
+            "ms": 9,
+            "ok": true,
+            "detail": "已保存候选、分数和入选依据"
+          },
+          {
+            "node": "generate",
+            "at": "2026-12-21T18:51:36.183180+00:00",
+            "ms": 815,
+            "ok": true,
+            "detail": "已收到生成结果，等待校验"
+          },
+          {
+            "node": "validate",
+            "at": "2026-12-21T18:51:36.185251+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "格式及来源编号已核对，请复核原意"
+          }
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "payload": {
+        "project": "newsroom",
+        "query": "转型专访中怎么说清税前利润所属年份",
+        "context": "金融集团负责人表示，2025 年税前利润为 420 万元，去年同期为 400 万元。",
+        "group": "人物专访"
+      },
+      "ms": 968,
+      "target": [
+        "n03"
+      ],
+      "trace": {
+        "model": "qwen2.5:1.5b",
+        "mode": "live",
+        "output_format": "json_schema",
+        "prompt_version": "2026.12.22-1",
+        "status": "manual",
+        "reason": "出现没有依据的数字，需人工校对",
+        "generation_valid": true,
+        "citations": [
+          "n03"
+        ],
+        "input_tokens": 282,
+        "output_tokens": 35,
+        "cost_usd": null,
+        "draft": "专访中，金融集团负责人明确指出税前利润的所属年份是2024年。",
+        "hits": [
+          {
+            "id": "n03",
+            "group": "人物专访",
+            "title": "银行转型专访中的利润口径",
+            "text": "这篇专访先交代 AFFIN 的转型背景，再让总裁直接回答问题。谈到盈利时，具体指明指标是税前利润，并写出所属年份。",
+            "score": 0.3839839,
+            "source": "https://fliphtml5.com/ywtev/eyws/.SME_Magazine_Issue_76/26/"
+          }
+        ],
+        "events": [
+          {
+            "node": "ingest",
+            "at": "2026-12-21T18:51:36.196847+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "已核对输入并隐去联系方式"
+          },
+          {
+            "node": "dedup",
+            "at": "2026-12-21T18:51:36.197584+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "未提供上一份内容，跳过相似比对"
+          },
+          {
+            "node": "retrieve",
+            "at": "2026-12-21T18:51:36.203048+00:00",
+            "ms": 5,
+            "ok": true,
+            "detail": "已保存候选、分数和入选依据"
+          },
+          {
+            "node": "generate",
+            "at": "2026-12-21T18:51:37.143672+00:00",
+            "ms": 940,
+            "ok": true,
+            "detail": "已收到生成结果，等待校验"
+          },
+          {
+            "node": "validate",
+            "at": "2026-12-21T18:51:37.150806+00:00",
+            "ms": 0,
+            "ok": false,
+            "detail": "出现没有依据的数字，需人工校对"
+          }
+        ],
+        "attempts": 1
+      }
+    }
+  ],
+  "jobatlas": [
+    {
+      "payload": {
+        "project": "jobatlas",
+        "query": "掌握 SQL 并能统计各渠道成交金额",
+        "context": "请结合对账经验设计面试问题。",
+        "group": "数据分析师"
+      },
+      "ms": 951,
+      "target": [
+        "j01"
+      ],
+      "trace": {
+        "model": "qwen2.5:1.5b",
+        "mode": "live",
+        "output_format": "json_schema",
+        "prompt_version": "2026.12.22-1",
+        "status": "review",
+        "reason": "格式及来源编号已核对，请复核原意",
+        "generation_valid": true,
+        "citations": [
+          "j01"
+        ],
+        "input_tokens": 370,
+        "output_tokens": 28,
+        "cost_usd": null,
+        "draft": "请编写 SQL 查询，按周计算不同渠道的成交金额。",
+        "hits": [
+          {
+            "id": "j01",
+            "group": "数据分析师",
+            "title": "订单统计",
+            "text": "编写 SQL，按周计算不同渠道的成交金额。",
+            "score": 0.385006,
+            "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L5"
+          },
+          {
+            "id": "j05",
+            "group": "数据分析师",
+            "title": "客户反馈",
+            "text": "把售后问卷的开放题归类，统计各类投诉占比。",
+            "score": 0.1000571,
+            "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L9"
+          }
+        ],
+        "events": [
+          {
+            "node": "ingest",
+            "at": "2026-12-21T18:51:37.202420+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "已核对输入并隐去联系方式"
+          },
+          {
+            "node": "dedup",
+            "at": "2026-12-21T18:51:37.204432+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "未提供上一份内容，跳过相似比对"
+          },
+          {
+            "node": "retrieve",
+            "at": "2026-12-21T18:51:37.212887+00:00",
+            "ms": 7,
+            "ok": true,
+            "detail": "已保存候选、分数和入选依据"
+          },
+          {
+            "node": "generate",
+            "at": "2026-12-21T18:51:38.102949+00:00",
+            "ms": 888,
+            "ok": true,
+            "detail": "已收到生成结果，等待校验"
+          },
+          {
+            "node": "validate",
+            "at": "2026-12-21T18:51:38.105163+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "格式及来源编号已核对，请复核原意"
+          }
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "payload": {
+        "project": "jobatlas",
+        "query": "使用 Power BI 搭建经营看板",
+        "context": "准备讲解区域销售看板。",
+        "group": "数据分析师"
+      },
+      "ms": 809,
+      "target": [
+        "j02"
+      ],
+      "trace": {
+        "model": "qwen2.5:1.5b",
+        "mode": "live",
+        "output_format": "json_schema",
+        "prompt_version": "2026.12.22-1",
+        "status": "review",
+        "reason": "格式及来源编号已核对，请复核原意",
+        "generation_valid": true,
+        "citations": [
+          "j02"
+        ],
+        "input_tokens": 253,
+        "output_tokens": 31,
+        "cost_usd": null,
+        "draft": "请详细描述你在 Power BI 中制作区域销售趋势图的过程和使用的技术。",
+        "hits": [
+          {
+            "id": "j02",
+            "group": "数据分析师",
+            "title": "经营看板",
+            "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+            "score": 0.4001443,
+            "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L6"
+          }
+        ],
+        "events": [
+          {
+            "node": "ingest",
+            "at": "2026-12-21T18:51:38.120591+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "已核对输入并隐去联系方式"
+          },
+          {
+            "node": "dedup",
+            "at": "2026-12-21T18:51:38.122191+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "未提供上一份内容，跳过相似比对"
+          },
+          {
+            "node": "retrieve",
+            "at": "2026-12-21T18:51:38.131317+00:00",
+            "ms": 8,
+            "ok": true,
+            "detail": "已保存候选、分数和入选依据"
+          },
+          {
+            "node": "generate",
+            "at": "2026-12-21T18:51:38.905809+00:00",
+            "ms": 773,
+            "ok": true,
+            "detail": "已收到生成结果，等待校验"
+          },
+          {
+            "node": "validate",
+            "at": "2026-12-21T18:51:38.909886+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "格式及来源编号已核对，请复核原意"
+          }
+        ],
+        "attempts": 1
+      }
+    },
+    {
+      "payload": {
+        "project": "jobatlas",
+        "query": "分析注册漏斗中的用户流失",
+        "context": "面试需要说明如何定位注册流失的原因。",
+        "group": "数据分析师"
+      },
+      "ms": 827,
+      "target": [
+        "j04"
+      ],
+      "trace": {
+        "model": "qwen2.5:1.5b",
+        "mode": "live",
+        "output_format": "json_schema",
+        "prompt_version": "2026.12.22-1",
+        "status": "review",
+        "reason": "格式及来源编号已核对，请复核原意",
+        "generation_valid": true,
+        "citations": [
+          "j04"
+        ],
+        "input_tokens": 254,
+        "output_tokens": 33,
+        "cost_usd": null,
+        "draft": "注册漏斗中的用户流失主要集中在哪个环节？请详细说明原因和建议的改进措施。",
+        "hits": [
+          {
+            "id": "j04",
+            "group": "数据分析师",
+            "title": "注册漏斗",
+            "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+            "score": 0.3038599,
+            "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L8"
+          }
+        ],
+        "events": [
+          {
+            "node": "ingest",
+            "at": "2026-12-21T18:51:38.949562+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "已核对输入并隐去联系方式"
+          },
+          {
+            "node": "dedup",
+            "at": "2026-12-21T18:51:38.953833+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "未提供上一份内容，跳过相似比对"
+          },
+          {
+            "node": "retrieve",
+            "at": "2026-12-21T18:51:38.963441+00:00",
+            "ms": 8,
+            "ok": true,
+            "detail": "已保存候选、分数和入选依据"
+          },
+          {
+            "node": "generate",
+            "at": "2026-12-21T18:51:39.740111+00:00",
+            "ms": 775,
+            "ok": true,
+            "detail": "已收到生成结果，等待校验"
+          },
+          {
+            "node": "validate",
+            "at": "2026-12-21T18:51:39.741839+00:00",
+            "ms": 0,
+            "ok": true,
+            "detail": "格式及来源编号已核对，请复核原意"
+          }
+        ],
+        "attempts": 1
+      }
+    }
+  ]
+}

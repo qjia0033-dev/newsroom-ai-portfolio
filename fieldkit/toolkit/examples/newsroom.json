@@ -1,0 +1,14 @@
+{
+  "documents": [
+    {"id":"n01","group":"编辑示例","title":"工厂投产报道","text":"区分签约与正式投产，导语写明投产时间和产品。","source":"虚构写作手册 N01"},
+    {"id":"n02","group":"编辑示例","title":"门店快讯","text":"开店消息先写已经开业的店数，再交代扩张计划。","source":"虚构写作手册 N02"}
+  ],
+  "queries": [
+    {"query":"工厂投产报道怎么写","group":"编辑示例","expected":["n01"]},
+    {"query":"如何办理图书借阅证","group":"","expected":[]}
+  ],
+  "pairs": [
+    {"a":"甲厂周一投产","b":"周一甲厂正式投产","duplicate":true},
+    {"a":"甲厂周一投产","b":"乙厂周一投产","duplicate":false}
+  ]
+}

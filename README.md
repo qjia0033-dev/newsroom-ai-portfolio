@@ -1,5 +1,7 @@
 # Newsroom AI
 
+**[江倩的作品集](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)**　·　[新闻审稿与面试出题的工程实现](fieldkit/README.md)　·　[JobAtlas 的两条工作流](https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md)
+
 这家老书店周五恢复夜读。写成快讯，这一句就够了。可我要是想去，还得知道**几点能去，座位怎么约**。
 
 [看两分钟操作](https://qjia0033-dev.github.io/newsroom-ai-portfolio/walkthrough.mp4) · [点数字查原文](https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#figures) · [看全部产品](https://qjia0033-dev.github.io/newsroom-ai-portfolio/projects/)

@@ -1,0 +1,677 @@
+{
+  "documents": [
+    {
+      "id": "j01",
+      "group": "数据分析师",
+      "title": "订单统计",
+      "text": "编写 SQL，按周计算不同渠道的成交金额。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L5"
+    },
+    {
+      "id": "j02",
+      "group": "数据分析师",
+      "title": "经营看板",
+      "text": "用 Power BI 制作区域销售趋势图，并配置自动刷新。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L6"
+    },
+    {
+      "id": "j03",
+      "group": "数据分析师",
+      "title": "数据质检",
+      "text": "逐条比对流水号，找出同一笔交易被重复录入的情况。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L7"
+    },
+    {
+      "id": "j04",
+      "group": "数据分析师",
+      "title": "注册漏斗",
+      "text": "拆分手机注册各步骤，查出新用户主要在验证码环节流失。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L8"
+    },
+    {
+      "id": "j05",
+      "group": "数据分析师",
+      "title": "客户反馈",
+      "text": "把售后问卷的开放题归类，统计各类投诉占比。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L9"
+    },
+    {
+      "id": "j06",
+      "group": "产品设计师",
+      "title": "搜索页面原型",
+      "text": "通过 Figma 串联搜索、筛选与清空条件的交互流程。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L25"
+    },
+    {
+      "id": "j07",
+      "group": "产品设计师",
+      "title": "可用性测试",
+      "text": "观察六位顾客自助结账，记录每一次操作失败的位置。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L26"
+    },
+    {
+      "id": "j08",
+      "group": "产品设计师",
+      "title": "组件库",
+      "text": "统一各端按钮尺寸，整理默认、禁用和悬停三种状态。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L27"
+    },
+    {
+      "id": "j09",
+      "group": "产品设计师",
+      "title": "无障碍检查",
+      "text": "检测正文与底色之间的对比度，调深灰色文字。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L28"
+    },
+    {
+      "id": "j10",
+      "group": "产品设计师",
+      "title": "图标交付",
+      "text": "绘制购物车及收银台图标，并按规格导出 SVG 文件。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L29"
+    },
+    {
+      "id": "j11",
+      "group": "供应链运营",
+      "title": "库存盘点",
+      "text": "每月核对系统记录与仓库实物数量，并登记差异。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L45"
+    },
+    {
+      "id": "j12",
+      "group": "供应链运营",
+      "title": "物流跟进",
+      "text": "联系承运商追查迟到的包裹，并主动通知收货人。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L46"
+    },
+    {
+      "id": "j13",
+      "group": "供应链运营",
+      "title": "采购比价",
+      "text": "按最小起订量、单价与交期对比三家包装材料供应商的报价。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L47"
+    },
+    {
+      "id": "j14",
+      "group": "供应链运营",
+      "title": "退货处理",
+      "text": "对门店退回的商品进行外观检查，分开存放有破损的货品。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L48"
+    },
+    {
+      "id": "j15",
+      "group": "供应链运营",
+      "title": "发货流程",
+      "text": "编写打包操作手册，并组织仓库新员工实操培训。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L49"
+    },
+    {
+      "id": "j16",
+      "group": "解决方案工程师",
+      "title": "需求访谈",
+      "text": "与一线客服座谈，画出工单从受理到关闭的流程图。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L65"
+    },
+    {
+      "id": "j17",
+      "group": "解决方案工程师",
+      "title": "接口集成",
+      "text": "使用 REST API 将工单系统接入内部通知服务。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L66"
+    },
+    {
+      "id": "j18",
+      "group": "解决方案工程师",
+      "title": "历史数据迁移",
+      "text": "用 Python 转换旧表字段，导入新平台后逐行核对记录。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L67"
+    },
+    {
+      "id": "j19",
+      "group": "解决方案工程师",
+      "title": "试点验收",
+      "text": "邀请两个业务小组按真实场景试用系统，整理反馈交由研发修复。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L68"
+    },
+    {
+      "id": "j20",
+      "group": "解决方案工程师",
+      "title": "上线交接",
+      "text": "为客服组长录制操作演示，编写常见问题手册。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/cases.json#L69"
+    },
+    {
+      "id": "j21",
+      "group": "AI 产品经理",
+      "title": "坐席访谈",
+      "text": "跟班观察夜班坐席，记录他们在哪些退款问题上经常要找主管。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L5"
+    },
+    {
+      "id": "j22",
+      "group": "AI 产品经理",
+      "title": "人工接管",
+      "text": "为找不到退款政策的提问设计转人工入口，保留对话记录和工单号。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L6"
+    },
+    {
+      "id": "j23",
+      "group": "AI 产品经理",
+      "title": "问答评测",
+      "text": "抽取历史退款工单，逐条标注正确的政策条款，复查答案引用是否准确。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L7"
+    },
+    {
+      "id": "j24",
+      "group": "AI 产品经理",
+      "title": "反馈分析",
+      "text": "把用户点踩的原因分成答非所问、政策过期和缺少出处三类。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L8"
+    },
+    {
+      "id": "j25",
+      "group": "AI 产品经理",
+      "title": "灰度试用",
+      "text": "先在夜班小组开放新入口，按日统计坐席使用次数。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L9"
+    },
+    {
+      "id": "j26",
+      "group": "客户现场开发工程师",
+      "title": "接入订单系统",
+      "text": "使用 Python 从 REST API 按游标拉取订单，按订单号去重。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L25"
+    },
+    {
+      "id": "j27",
+      "group": "客户现场开发工程师",
+      "title": "权限验收",
+      "text": "按门店与区域经理两种身份核对各自可见的客户记录。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L26"
+    },
+    {
+      "id": "j28",
+      "group": "客户现场开发工程师",
+      "title": "客户机房部署",
+      "text": "编写 Docker Compose 文件，在客户机房启动服务并核对健康检查结果。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L27"
+    },
+    {
+      "id": "j29",
+      "group": "客户现场开发工程师",
+      "title": "超时排查",
+      "text": "按请求编号关联接口日志和数据库查询记录，定位慢查询。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L28"
+    },
+    {
+      "id": "j30",
+      "group": "客户现场开发工程师",
+      "title": "系统交接",
+      "text": "给区域经理演示订单导出，留下操作手册和故障处理清单。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L29"
+    },
+    {
+      "id": "j31",
+      "group": "连锁门店运营",
+      "title": "排班",
+      "text": "根据午晚高峰的订单量，为两家分店安排班次和轮休。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L45"
+    },
+    {
+      "id": "j32",
+      "group": "连锁门店运营",
+      "title": "补货计划",
+      "text": "盘点当日余量，结合次日预订人数下单采购鲜奶和面包。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L46"
+    },
+    {
+      "id": "j33",
+      "group": "连锁门店运营",
+      "title": "闭店交接",
+      "text": "打烊后对照收银流水清点现金，记录差额并由下一班签字。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L47"
+    },
+    {
+      "id": "j34",
+      "group": "连锁门店运营",
+      "title": "周末促销",
+      "text": "在店内发放早餐优惠券，按周回收并统计实际使用张数。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L48"
+    },
+    {
+      "id": "j35",
+      "group": "连锁门店运营",
+      "title": "投诉处理",
+      "text": "接听顾客来电，核实漏送的商品，协调骑手补送。",
+      "source": "https://github.com/qjia0033-dev/JobAtlas/blob/8531c15485c3a9a54ff1ece1d488b24ea08ac081/eval/transfer.json#L49"
+    }
+  ],
+  "queries": [
+    {
+      "query": "掌握 SQL 并能统计各渠道成交金额",
+      "group": "数据分析师",
+      "expected": [
+        "j01"
+      ]
+    },
+    {
+      "query": "使用 Power BI 搭建经营看板",
+      "group": "数据分析师",
+      "expected": [
+        "j02"
+      ]
+    },
+    {
+      "query": "分析注册漏斗中的用户流失",
+      "group": "数据分析师",
+      "expected": [
+        "j04"
+      ]
+    },
+    {
+      "query": "排查账目中多记的款项",
+      "group": "数据分析师",
+      "expected": [
+        "j03"
+      ]
+    },
+    {
+      "query": "将顾客的文字意见按问题类型汇总",
+      "group": "数据分析师",
+      "expected": [
+        "j05"
+      ]
+    },
+    {
+      "query": "找出新访客在哪一步放弃创建账号",
+      "group": "数据分析师",
+      "expected": [
+        "j04"
+      ]
+    },
+    {
+      "query": "预测下一季度的区域销售金额",
+      "group": "数据分析师",
+      "expected": []
+    },
+    {
+      "query": "熟悉 Kubernetes 集群运维",
+      "group": "数据分析师",
+      "expected": []
+    },
+    {
+      "query": "使用 Figma 绘制交互原型",
+      "group": "产品设计师",
+      "expected": [
+        "j06"
+      ]
+    },
+    {
+      "query": "维护组件库和按钮状态规范",
+      "group": "产品设计师",
+      "expected": [
+        "j08"
+      ]
+    },
+    {
+      "query": "执行可用性测试",
+      "group": "产品设计师",
+      "expected": [
+        "j07"
+      ]
+    },
+    {
+      "query": "改善浅色背景上小字难以看清的问题",
+      "group": "产品设计师",
+      "expected": [
+        "j09"
+      ]
+    },
+    {
+      "query": "跟踪用户付款时卡在哪一步",
+      "group": "产品设计师",
+      "expected": [
+        "j07"
+      ]
+    },
+    {
+      "query": "让不同平台的操作控件保持相同大小",
+      "group": "产品设计师",
+      "expected": [
+        "j08"
+      ]
+    },
+    {
+      "query": "负责搜索页面的前端开发",
+      "group": "产品设计师",
+      "expected": []
+    },
+    {
+      "query": "制作三维角色动画",
+      "group": "产品设计师",
+      "expected": []
+    },
+    {
+      "query": "管理库存盘点与差异登记",
+      "group": "供应链运营",
+      "expected": [
+        "j11"
+      ]
+    },
+    {
+      "query": "完成供应商报价对比和采购比价",
+      "group": "供应链运营",
+      "expected": [
+        "j13"
+      ]
+    },
+    {
+      "query": "组织仓库新员工培训",
+      "group": "供应链运营",
+      "expected": [
+        "j15"
+      ]
+    },
+    {
+      "query": "跟催未按期送达的快件",
+      "group": "供应链运营",
+      "expected": [
+        "j12"
+      ]
+    },
+    {
+      "query": "检查账面结存是否和现场清点结果一致",
+      "group": "供应链运营",
+      "expected": [
+        "j11"
+      ]
+    },
+    {
+      "query": "将逆向入库时发现的残次品隔离",
+      "group": "供应链运营",
+      "expected": [
+        "j14"
+      ]
+    },
+    {
+      "query": "与供应商谈判并签订采购合同",
+      "group": "供应链运营",
+      "expected": []
+    },
+    {
+      "query": "独立办理出口报关",
+      "group": "供应链运营",
+      "expected": []
+    },
+    {
+      "query": "通过 REST API 完成接口集成",
+      "group": "解决方案工程师",
+      "expected": [
+        "j17"
+      ]
+    },
+    {
+      "query": "用 Python 迁移历史数据",
+      "group": "解决方案工程师",
+      "expected": [
+        "j18"
+      ]
+    },
+    {
+      "query": "开展需求访谈并绘制流程图",
+      "group": "解决方案工程师",
+      "expected": [
+        "j16"
+      ]
+    },
+    {
+      "query": "交付视频教程和答疑文档",
+      "group": "解决方案工程师",
+      "expected": [
+        "j20"
+      ]
+    },
+    {
+      "query": "组织小范围用户验证并向开发团队报告问题",
+      "group": "解决方案工程师",
+      "expected": [
+        "j19"
+      ]
+    },
+    {
+      "query": "检查换库前后每条信息是否一致",
+      "group": "解决方案工程师",
+      "expected": [
+        "j18"
+      ]
+    },
+    {
+      "query": "负责工单系统上线后的全天候故障值守",
+      "group": "解决方案工程师",
+      "expected": []
+    },
+    {
+      "query": "训练大语言模型",
+      "group": "解决方案工程师",
+      "expected": []
+    },
+    {
+      "query": "组织一线坐席访谈",
+      "group": "AI 产品经理",
+      "expected": [
+        "j21"
+      ]
+    },
+    {
+      "query": "设计转人工入口和对话记录交接流程",
+      "group": "AI 产品经理",
+      "expected": [
+        "j22"
+      ]
+    },
+    {
+      "query": "为问答评测标注政策条款",
+      "group": "AI 产品经理",
+      "expected": [
+        "j23"
+      ]
+    },
+    {
+      "query": "解释为什么用户会给回答差评",
+      "group": "AI 产品经理",
+      "expected": [
+        "j24"
+      ]
+    },
+    {
+      "query": "先向一组同事开放功能并追踪使用情况",
+      "group": "AI 产品经理",
+      "expected": [
+        "j25"
+      ]
+    },
+    {
+      "query": "核查回答里引用的退费规定对不对",
+      "group": "AI 产品经理",
+      "expected": [
+        "j23"
+      ]
+    },
+    {
+      "query": "对退款时效做随机对照实验",
+      "group": "AI 产品经理",
+      "expected": []
+    },
+    {
+      "query": "能独立完成模型训练与量化",
+      "group": "AI 产品经理",
+      "expected": []
+    },
+    {
+      "query": "使用 Python 对接 REST API",
+      "group": "客户现场开发工程师",
+      "expected": [
+        "j26"
+      ]
+    },
+    {
+      "query": "使用 Docker Compose 完成服务部署",
+      "group": "客户现场开发工程师",
+      "expected": [
+        "j28"
+      ]
+    },
+    {
+      "query": "利用接口日志定位慢查询",
+      "group": "客户现场开发工程师",
+      "expected": [
+        "j29"
+      ]
+    },
+    {
+      "query": "验证门店员工只能查看权限内的资料",
+      "group": "客户现场开发工程师",
+      "expected": [
+        "j27"
+      ]
+    },
+    {
+      "query": "避免同一笔订单被反复导入",
+      "group": "客户现场开发工程师",
+      "expected": [
+        "j26"
+      ]
+    },
+    {
+      "query": "教客户导出明细并提供书面指引",
+      "group": "客户现场开发工程师",
+      "expected": [
+        "j30"
+      ]
+    },
+    {
+      "query": "精通 C++ 图形编程",
+      "group": "客户现场开发工程师",
+      "expected": []
+    },
+    {
+      "query": "维护客户机房的物理服务器",
+      "group": "客户现场开发工程师",
+      "expected": []
+    },
+    {
+      "query": "负责分店排班和轮休",
+      "group": "连锁门店运营",
+      "expected": [
+        "j31"
+      ]
+    },
+    {
+      "query": "根据预订人数做补货计划",
+      "group": "连锁门店运营",
+      "expected": [
+        "j32"
+      ]
+    },
+    {
+      "query": "闭店后清点现金并登记差额",
+      "group": "连锁门店运营",
+      "expected": [
+        "j33"
+      ]
+    },
+    {
+      "query": "统计顾客实际用了几张券",
+      "group": "连锁门店运营",
+      "expected": [
+        "j34"
+      ]
+    },
+    {
+      "query": "解决外卖少送东西的客诉",
+      "group": "连锁门店运营",
+      "expected": [
+        "j35"
+      ]
+    },
+    {
+      "query": "交班前核实钱箱里的钱和账面是否一致",
+      "group": "连锁门店运营",
+      "expected": [
+        "j33"
+      ]
+    },
+    {
+      "query": "签订新店的租赁合同",
+      "group": "连锁门店运营",
+      "expected": []
+    },
+    {
+      "query": "负责优惠券系统的开发",
+      "group": "连锁门店运营",
+      "expected": []
+    }
+  ],
+  "pairs": [
+    {
+      "a": "八月申请甲公司数据分析师，职位编号 A10",
+      "b": "甲公司八月数据分析师申请，岗位 A10",
+      "duplicate": true
+    },
+    {
+      "a": "甲公司八月应聘数据分析师，岗位编号 A10",
+      "b": "甲公司八月应聘数据分析师，岗位编号 A11",
+      "duplicate": false
+    },
+    {
+      "a": "乙公司产品设计实习生，秋招 P20",
+      "b": "秋招投递乙公司 P20 产品设计实习生",
+      "duplicate": true
+    },
+    {
+      "a": "乙公司产品设计实习生，秋招 P20",
+      "b": "丙公司产品设计实习生，秋招 P20",
+      "duplicate": false
+    },
+    {
+      "a": "三月投递甲公司深圳仓储运营 W01",
+      "b": "甲公司深圳仓储运营 W01，三月已投",
+      "duplicate": true
+    },
+    {
+      "a": "甲公司春招数据分析师 A10",
+      "b": "甲公司秋招数据分析师 A10",
+      "duplicate": false
+    },
+    {
+      "a": "丙公司客服主管 C08 秋招，简历第一版",
+      "b": "丙公司客服主管 C08 秋招，简历第二版",
+      "duplicate": true
+    },
+    {
+      "a": "丙公司客服主管 C08 秋招，简历第一版",
+      "b": "丙公司客服专员 C09 秋招，简历第一版",
+      "duplicate": false
+    },
+    {
+      "a": "丁公司秋招 R04 供应链运营，待投递",
+      "b": "丁公司供应链运营 R04 秋招，已投递",
+      "duplicate": true
+    },
+    {
+      "a": "丁公司秋招 R04 供应链运营，待投递",
+      "b": "丁公司秋招 R05 供应链运营，待投递",
+      "duplicate": false
+    },
+    {
+      "a": "乙公司暑期实习，岗位 B09，交互设计",
+      "b": "暑期实习申请，乙公司交互设计职位 B09",
+      "duplicate": true
+    },
+    {
+      "a": "乙公司暑期实习，岗位 B09，交互设计",
+      "b": "乙公司暑期实习，岗位 B08，交互设计",
+      "duplicate": false
+    }
+  ]
+}

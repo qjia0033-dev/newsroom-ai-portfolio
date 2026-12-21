@@ -1,0 +1,313 @@
+{
+  "documents": [
+    {
+      "id": "n01",
+      "group": "行业报道",
+      "title": "数据中心投资与供电条件",
+      "text": "行业报道先用获批投资额说明数据中心需求，再引述银行研究解释电力和网络条件。数字交代规模，具名来源解释前景。",
+      "source": "https://fliphtml5.com/ywtev/wjhm/Issue_81/"
+    },
+    {
+      "id": "n02",
+      "group": "经营指南",
+      "title": "银行支持中小企业的五个步骤",
+      "text": "先引用安永调查说明企业遇到的困难，再用五个编号小标题展开银行可以采取的做法。读者能从问题直接找到对应行动。",
+      "source": "https://fliphtml5.com/ywtev/wjhm/Issue_81/"
+    },
+    {
+      "id": "n03",
+      "group": "人物专访",
+      "title": "银行转型专访中的利润口径",
+      "text": "这篇专访先交代 AFFIN 的转型背景，再让总裁直接回答问题。谈到盈利时，具体指明指标是税前利润，并写出所属年份。",
+      "source": "https://fliphtml5.com/ywtev/eyws/.SME_Magazine_Issue_76/26/"
+    },
+    {
+      "id": "n04",
+      "group": "署名评论",
+      "title": "企业主的公共责任",
+      "text": "总编手记借肯尼迪演说引出标题的问题，再转到马来西亚企业主的公共责任。这是署名评论，适合参考观点文章的开篇。",
+      "source": "https://fliphtml5.com/ywtev/cqob/Issue_72_%282023%29/5/"
+    },
+    {
+      "id": "n05",
+      "group": "经营指南",
+      "title": "远程经营的利弊",
+      "text": "用分布在不同城市的开发团队说明什么是远程经营，再并排比较成本、人才和沟通上的得失，最后给出开线上会议时能照做的细节。",
+      "source": "https://sme.asia/en/wp-content/uploads/1612/51/SME-MY-SEP20.pdf"
+    },
+    {
+      "id": "n06",
+      "group": "行业报道",
+      "title": "进入餐饮业的时机",
+      "text": "标题先问餐饮业值不值得进入。文章从封控对餐厅的影响写起，再分别讨论外卖、自动化和顾客体验，让经营者自己衡量机会。",
+      "source": "https://sme.asia/en/wp-content/uploads/1612/51/SME-MY-SEP20.pdf"
+    },
+    {
+      "id": "n07",
+      "group": "编辑操作",
+      "title": "RSS 来源与默认写法",
+      "text": "给 RSS 来源绑定风格库和默认写作要求。采集后可以在单篇改写时另选写法。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L64-L71"
+    },
+    {
+      "id": "n08",
+      "group": "编辑操作",
+      "title": "编辑手动挑稿",
+      "text": "在文章库筛选和预览来稿。只有编辑选择文章并发起生成，才会开始改写。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L72-L80"
+    },
+    {
+      "id": "n09",
+      "group": "编辑操作",
+      "title": "粘贴正文长度",
+      "text": "直接粘贴来稿时标题选填，正文至少 40 个字符。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L92-L96"
+    },
+    {
+      "id": "n10",
+      "group": "编辑操作",
+      "title": "判断相似报道",
+      "text": "疑似重复时，编辑可以继续改写或停止。日更汇率简讯用词相似，要先核对报道日期。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L111-L118"
+    },
+    {
+      "id": "n11",
+      "group": "编辑操作",
+      "title": "核对数字与原文",
+      "text": "审稿台标出数字。核对建议要回到原文检查时间、单位和数字对应的对象。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L120-L122"
+    },
+    {
+      "id": "n12",
+      "group": "编辑操作",
+      "title": "谁可以审核",
+      "text": "多人登录模式下，编辑能修改稿件，通过或退回稿件需要审稿人或管理员权限。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L25-L39"
+    },
+    {
+      "id": "n13",
+      "group": "编辑操作",
+      "title": "追溯稿件进度",
+      "text": "生成初稿后展开处理记录，可查看查重、范文匹配、改写、核对及人工审核的时间。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L99"
+    },
+    {
+      "id": "n14",
+      "group": "编辑操作",
+      "title": "导出审核结果",
+      "text": "示例中稿件审核通过后，进入导出页，生成 CSV 或 JSON 下载文件。",
+      "source": "https://github.com/qjia0033-dev/editer/blob/731b3588181f4a1119d7e6cade7c81f992471152/docs/bmi/user-manual.md#L8-L18"
+    }
+  ],
+  "queries": [
+    {
+      "query": "数据中心获批投资额和电力条件怎么写",
+      "group": "行业报道",
+      "expected": [
+        "n01"
+      ]
+    },
+    {
+      "query": "列举银行支持中小企业的五项做法",
+      "group": "经营指南",
+      "expected": [
+        "n02"
+      ]
+    },
+    {
+      "query": "火车票如何退票",
+      "group": "",
+      "expected": []
+    },
+    {
+      "query": "转型专访中怎么说清税前利润所属年份",
+      "group": "人物专访",
+      "expected": [
+        "n03"
+      ]
+    },
+    {
+      "query": "想用演说带出企业主的公共责任",
+      "group": "署名评论",
+      "expected": [
+        "n04"
+      ]
+    },
+    {
+      "query": "远程经营怎样比较成本和沟通利弊",
+      "group": "经营指南",
+      "expected": [
+        "n05"
+      ]
+    },
+    {
+      "query": "想写餐饮业和外卖自动化前景",
+      "group": "行业报道",
+      "expected": [
+        "n06"
+      ]
+    },
+    {
+      "query": "如何给 RSS 来源设置默认写作要求",
+      "group": "编辑操作",
+      "expected": [
+        "n07"
+      ]
+    },
+    {
+      "query": "编辑在文章库筛选来稿会触发改写吗",
+      "group": "编辑操作",
+      "expected": [
+        "n08"
+      ]
+    },
+    {
+      "query": "粘贴正文至少要几个字符",
+      "group": "编辑操作",
+      "expected": [
+        "n09"
+      ]
+    },
+    {
+      "query": "每天的汇率简讯都很像，如何判断重复",
+      "group": "编辑操作",
+      "expected": [
+        "n10"
+      ]
+    },
+    {
+      "query": "稿件数字和原文里的时间单位如何核对",
+      "group": "编辑操作",
+      "expected": [
+        "n11"
+      ]
+    },
+    {
+      "query": "谁有退回稿件的权限",
+      "group": "编辑操作",
+      "expected": [
+        "n12"
+      ]
+    },
+    {
+      "query": "哪里能看范文匹配和查重的处理时间",
+      "group": "编辑操作",
+      "expected": [
+        "n13"
+      ]
+    },
+    {
+      "query": "审核后如何导出 CSV 下载文件",
+      "group": "编辑操作",
+      "expected": [
+        "n14"
+      ]
+    },
+    {
+      "query": "异地协作如何招聘和开会",
+      "group": "",
+      "expected": [
+        "n05"
+      ]
+    },
+    {
+      "query": "外送能不能救活餐厅",
+      "group": "",
+      "expected": [
+        "n06"
+      ]
+    },
+    {
+      "query": "银行转型时的税前利润具体是多少",
+      "group": "人物专访",
+      "expected": []
+    },
+    {
+      "query": "数据中心实际耗电量是多少度",
+      "group": "行业报道",
+      "expected": []
+    },
+    {
+      "query": "编辑部的员工工资单在哪里",
+      "group": "编辑操作",
+      "expected": []
+    },
+    {
+      "query": "剧院演出如何选座",
+      "group": "",
+      "expected": []
+    }
+  ],
+  "pairs": [
+    {
+      "a": "周一早盘令吉兑美元走高，开盘报 4.10，油价上涨推动汇价。",
+      "b": "油价走高带动令吉周一兑美元升值，开盘价 4.10。",
+      "duplicate": true
+    },
+    {
+      "a": "周一早盘令吉兑美元走高，开盘报 4.10，油价上涨推动汇价。",
+      "b": "周一令吉兑美元报 4.10 开盘，受油价提振走高。",
+      "duplicate": true
+    },
+    {
+      "a": "油价走高带动令吉周一兑美元升值，开盘价 4.10。",
+      "b": "周一令吉兑美元报 4.10 开盘，受油价提振走高。",
+      "duplicate": true
+    },
+    {
+      "a": "周一早盘令吉兑美元走高，开盘报 4.10，油价上涨推动汇价。",
+      "b": "周五令吉兑美元走低，油价下跌，收盘报 4.25。",
+      "duplicate": false
+    },
+    {
+      "a": "周一令吉兑美元报 4.10 开盘，受油价提振走高。",
+      "b": "周五令吉兑美元走低，油价下跌，收盘报 4.25。",
+      "duplicate": false
+    },
+    {
+      "a": "Acme 季度净利润增长 20%，达到一千万令吉。",
+      "b": "Acme 周二在槟城开设电缆工厂，计划招聘三百人。",
+      "duplicate": false
+    },
+    {
+      "a": "Acme 季度净利润增长 20%，达到一千万令吉。",
+      "b": "Acme 季度净利增两成，达到一千万令吉。",
+      "duplicate": true
+    },
+    {
+      "a": "Acme 周二在槟城开设电缆工厂，计划招聘三百人。",
+      "b": "Acme 季度净利增两成，达到一千万令吉。",
+      "duplicate": false
+    },
+    {
+      "a": "给初次创业者的五项建议，包括每周和客户交谈。",
+      "b": "创业者的七种习惯，包括每天阅读和记录现金。",
+      "duplicate": false
+    },
+    {
+      "a": "央行周四维持基准利率不变，通胀放缓。",
+      "b": "通胀降温，央行周四宣布基准利率维持不变。",
+      "duplicate": true
+    },
+    {
+      "a": "柔佛州数据中心项目签约。",
+      "b": "企业承诺在柔佛投资十亿令吉建设数据中心，协议于周三签署。",
+      "duplicate": true
+    },
+    {
+      "a": "评论认为央行应耐心等待，避免过快调整利率。",
+      "b": "央行周四维持基准利率不变，通胀放缓。",
+      "duplicate": false
+    },
+    {
+      "a": "评论认为央行应耐心等待，避免过快调整利率。",
+      "b": "评论认为创业者应看客户反应，少追逐媒体热度。",
+      "duplicate": false
+    },
+    {
+      "a": "周一早盘令吉兑美元走高，开盘报 4.10。",
+      "b": "周二早盘令吉兑美元走高，开盘报 4.10。",
+      "duplicate": false
+    }
+  ]
+}

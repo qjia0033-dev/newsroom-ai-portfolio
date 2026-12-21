@@ -1,0 +1,14 @@
+{
+  "documents": [
+    {"id":"j01","group":"模拟简历A","title":"核对到货单","text":"入库时核对到货单和实收数量。","source":"虚构经历 J01"},
+    {"id":"j02","group":"模拟简历A","title":"库存周报","text":"制作库存周报，分区汇总库存。","source":"虚构经历 J02"}
+  ],
+  "queries": [
+    {"query":"制作库存周报","group":"模拟简历A","expected":["j02"]},
+    {"query":"熟练使用三维建模软件","group":"","expected":[]}
+  ],
+  "pairs": [
+    {"a":"甲厂春招岗位 W05","b":"春招甲厂岗位 W05","duplicate":true},
+    {"a":"甲厂春招岗位 W05","b":"甲厂春招岗位 W06","duplicate":false}
+  ]
+}

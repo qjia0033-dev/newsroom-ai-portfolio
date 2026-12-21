@@ -1,0 +1,97 @@
+{
+  "schema": "newsroom.figures.v1",
+  "draft_id": "retail",
+  "article_id": "retail",
+  "revision": 1,
+  "saved_at": "2026-12-20T16:28:51.745Z",
+  "title": "槟城家具商第三季度新开 12 家店",
+  "text": {
+    "headline": "槟城家具商第三季度新开 12 家店",
+    "body": "这家家具商第三季度营收同比增长 18%，同期原材料成本上涨 9%。\n\n管理层表示，公司明年计划继续扩张。",
+    "source": "槟城家具商公布第三季度业绩\n第三季度，槟城一家家具商新开了 12 家门店。营收同比增长 18%，原材料成本上涨 9%。\n\n管理层表示，公司明年计划继续扩张，具体开店数量尚未确定。"
+  },
+  "new": [],
+  "title_new": [],
+  "body_new": [],
+  "dropped": [],
+  "offsets": "UTF-16 [start,end)",
+  "groups": [
+    {
+      "label": "第三季度",
+      "kind": "quarter",
+      "headline": [
+        [
+          5,
+          9
+        ]
+      ],
+      "body": [
+        [
+          5,
+          9
+        ]
+      ],
+      "source": [
+        [
+          7,
+          11
+        ],
+        [
+          14,
+          18
+        ]
+      ]
+    },
+    {
+      "label": "12",
+      "kind": "num",
+      "headline": [
+        [
+          12,
+          14
+        ]
+      ],
+      "body": [],
+      "source": [
+        [
+          30,
+          32
+        ]
+      ]
+    },
+    {
+      "label": "18%",
+      "kind": "pct",
+      "headline": [],
+      "body": [
+        [
+          16,
+          19
+        ]
+      ],
+      "source": [
+        [
+          44,
+          47
+        ]
+      ]
+    },
+    {
+      "label": "9%",
+      "kind": "pct",
+      "headline": [],
+      "body": [
+        [
+          30,
+          32
+        ]
+      ],
+      "source": [
+        [
+          56,
+          58
+        ]
+      ]
+    }
+  ]
+}
