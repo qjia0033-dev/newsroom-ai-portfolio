@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://qjia0033-dev.github.io/newsroom-ai-portfolio/preview.png">
   <meta property="og:url" content="https://qjia0033-dev.github.io/newsroom-ai-portfolio/">
   <meta name="description" content="江倩的 FDE 作品集。RSS 收稿，按来源匹配范文，再按编辑要求起草。">
-  <title>江倩 · FDE 作品集 | Newsroom AI · BMI 编辑部工作台</title>
+  <title>江倩 · FDE 作品集 | Newsroom AI · 新闻审稿台</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22%23101010%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M1%2027%207%205h6l7%2013%202.6-9H29l-5%2018h-6L11%2014%207.5%2027Z%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%224%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E">
   <style>
 :root{
@@ -625,7 +625,7 @@ body>:not(.print-case){display:none!important}
       <div class="brief-grid">
         <h1>先让编辑挑稿，<br>再交给 AI。</h1>
         <div class="brief-body">
-          <p>在 Monash 答辩时，我向马来西亚商业媒体 Business Media International 演示了用 Make.com 搭的原型。客户希望编辑先筛一遍来稿。</p>
+          <p>我用 Make.com 搭了一个自动改写原型。课程团队向马来西亚商业媒体 BMI 演示时，编辑提出想先挑稿，再让 AI 写。</p>
           <p>课后，我独立写了这套工作台。除了筛稿，我还让每个 RSS 来源记住编辑选的风格。临时换个写法，也可以只改这一篇。</p>
           <div class="case-links"><a class="text-link" href="https://github.com/qjia0033-dev/editer">工程源码 <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">架构说明 <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="text-link" href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/Newsroom-AI.pdf">5 页 PDF <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
         </div>
@@ -678,19 +678,19 @@ body>:not(.print-case){display:none!important}
         <div class="results-intro">
           <h2 id="results-title">5 篇稿子<br>卡在了日期上</h2>
           <p>来稿把发布日期和正文分开存。程序只查正文，把正确的日期当成了新编的数字。</p>
-          <p>我让程序只在初稿写出日期时核对发布日期。第四轮，30 篇都不用重写。再跑一轮，有 29 篇不用重写。</p>
+          <p>我让程序只在初稿写出日期时核对发布日期。第五轮 30 篇中有 29 篇无需重写。图里只统计程序检查结果，内容仍由编辑审核。</p>
           <p><a class="text-link" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/evaluation-report.md">查看评测记录 ↗</a></p>
         </div>
         <div class="results-data">
-          <figure class="chart"><figcaption>每轮 30 篇，有多少篇初稿不用重写？</figcaption>
+          <figure class="chart"><figcaption>每轮 30 篇，程序没有要求重写的有几篇？</figcaption>
             <div class="rounds">
-              <button type="button" aria-pressed="false" aria-label="第 1 轮，首次通过 25 篇" data-p50="7.0" data-p95="14.6" data-info="第 1 轮每篇估算 0.00308 美元，1 篇收到漏写提示。5 篇需要再次改写。"><span>01　初测</span><meter min="0" max="30" value="25">25</meter><b>25</b></button>
-              <button type="button" aria-pressed="false" aria-label="第 2 轮，首次通过 25 篇" data-p50="8.0" data-p95="20.2" data-info="第 2 轮每篇估算 0.00215 美元，1 篇收到漏写提示。5 篇因日期被退回，另有一次模型请求超时。"><span>02　记录原因</span><meter min="0" max="30" value="25">25</meter><b>25</b></button>
-              <button type="button" aria-pressed="false" aria-label="第 3 轮，首次通过 30 篇" data-p50="7.0" data-p95="9.5" data-info="第 3 轮每篇估算 0.00185 美元，28 篇收到漏写提示。首次全部通过，但漏写提示过多。"><span>03　加入日期</span><meter min="0" max="30" value="30">30</meter><b>30</b></button>
-              <button type="button" aria-pressed="true" aria-label="第 4 轮，首次通过 30 篇" data-p50="6.5" data-p95="9.0" data-info="第 4 轮每篇估算 0.0018 美元，1 篇收到漏写提示。拆分日期规则后，漏写提示回落。"><span>04　拆分规则</span><meter min="0" max="30" value="30">30</meter><b>30</b></button>
-              <button type="button" aria-pressed="false" aria-label="第 5 轮，首次通过 29 篇" data-p50="7.0" data-p95="9.5" data-info="第 5 轮每篇估算 0.0019 美元，2 篇收到漏写提示。一篇出现摘要式措辞，重写后通过。"><span>05　后续运行</span><meter min="0" max="30" value="29">29</meter><b>29</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 1 轮，程序未要求重写 25 篇" data-p50="7.0" data-p95="14.6" data-info="第 1 轮每篇估算 0.00308 美元，1 篇触发核对提醒。5 篇需要再次改写。"><span>01　初测</span><meter min="0" max="30" value="25">25</meter><b>25</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 2 轮，程序未要求重写 25 篇" data-p50="8.0" data-p95="20.2" data-info="第 2 轮每篇估算 0.00215 美元，1 篇触发核对提醒。5 篇因日期被退回，另有一次模型请求超时。"><span>02　记录原因</span><meter min="0" max="30" value="25">25</meter><b>25</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 3 轮，程序未要求重写 30 篇" data-p50="7.0" data-p95="9.5" data-info="第 3 轮每篇估算 0.00185 美元，28 篇触发核对提醒。程序没有要求重写，但省略日期也会提醒。"><span>03　加入日期</span><meter min="0" max="30" value="30">30</meter><b>30</b></button>
+              <button type="button" aria-pressed="true" aria-label="第 4 轮，程序未要求重写 30 篇" data-p50="6.5" data-p95="9.0" data-info="第 4 轮每篇估算 0.0018 美元，1 篇触发核对提醒。拆分日期规则后，核对提醒减少。"><span>04　拆分规则</span><meter min="0" max="30" value="30">30</meter><b>30</b></button>
+              <button type="button" aria-pressed="false" aria-label="第 5 轮，程序未要求重写 29 篇" data-p50="7.0" data-p95="9.5" data-info="第 5 轮每篇估算 0.0019 美元，2 篇触发核对提醒。一篇出现摘要式措辞，重写后通过。"><span>05　后续运行</span><meter min="0" max="30" value="29">29</meter><b>29</b></button>
             </div>
-            <p>点选轮次，查看耗时和退回原因。</p>
+            <p>点选轮次查看记录。五轮分别有 1、1、28、1、2 篇稿件触发核对提醒。第三轮连省略发布日期也会提醒，我在第四轮将日期单独处理。触发提醒的稿件仍可送交编辑核对。</p>
           </figure>
           <div class="measurement" aria-live="polite"><div class="metrics"><div><span class="value"><b id="p50">6.5</b><small> 秒</small></span><p>送审耗时中位数</p></div><div><span class="value"><b id="p95">9.0</b><small> 秒</small></span><p>送审耗时的第 95 百分位</p></div></div><p id="info"></p></div>
         </div>
@@ -785,11 +785,11 @@ body>:not(.print-case){display:none!important}
   </article>
   <article class="print-only print-case" aria-label="Newsroom AI 项目介绍">
     <section class="sheet">
-      <header><a class="wordmark" href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>客户需求　 /　 01　/　05</span></header>
+      <header><a class="wordmark" href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/" aria-label="浏览 Newsroom AI 作品集"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M1 27 7 5h6l7 13 2.6-9H29l-5 18h-6L11 14 7.5 27Z"/><circle cx="27" cy="4" r="3"/></svg>Newsroom AI</a><span>编辑反馈　 /　 01　/　05</span></header>
       <div class="spread">
         <div class="print-copy">
           <h2>先让编辑挑稿，<br>再交给 AI。</h2>
-          <p>马来西亚媒体 BMI 在答辩时<br>提了这个要求。课后，我独立<br>开发了这套工作台。</p>
+          <p>课程演示时，马来西亚媒体<br>BMI 的编辑希望先挑稿。课后，<br>我独立开发了这套工作台。</p>
           <a class="jump" href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/demo/#filter">试用筛选器<span aria-hidden="true">↗</span></a>
         </div>
         <div class="print-art">
@@ -861,12 +861,12 @@ body>:not(.print-case){display:none!important}
       <div class="spread">
         <div class="print-copy">
           <h2>5 篇稿子，<br>都卡在日期上。</h2>
-          <p>程序只查正文，漏了发布日期。<br>我把日期单独核对，复测时<br>30 篇里有 29 篇一次送审。</p>
+          <p>我把日期单独核对。第五轮<br>30 篇中有 29 篇无需重写，<br>内容仍由编辑审核。</p>
           <a class="jump" href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/evaluation-report.md">查看实测记录<span aria-hidden="true">↗</span></a>
         </div>
         <div class="print-art">
           <a class="print-data" href="https://qjia0033-dev.github.io/newsroom-ai-portfolio/#results">
-            <div class="print-band"><b>一次改写就能送审的篇数</b><span>每轮 30 篇</span></div>
+            <div class="print-band"><b>程序未要求重写的稿件数</b><span>每轮 30 篇</span></div>
             <div class="bars"><div><b>25</b><i style="height:150px"></i><span>第 1 轮</span></div><div><b>25</b><i style="height:150px"></i><span>第 2 轮</span></div><div><b>30</b><i style="height:180px"></i><span>第 3 轮</span></div><div><b>30</b><i style="height:180px"></i><span>第 4 轮</span></div><div><b>29</b><i style="height:174px"></i><span>第 5 轮</span></div></div>
             <div class="print-legend"><span>只查正文</span><span>同时核对发布日期</span></div>
           </a>

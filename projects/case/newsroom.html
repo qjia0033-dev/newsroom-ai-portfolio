@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="../v2/css/fonts.css">
 <link rel="stylesheet" href="../v2/css/site.css">
-<link rel="stylesheet" href="../v2/css/detail.css">
+<link rel="stylesheet" href="../v2/css/detail.css?v=20261222b">
 <link rel="stylesheet" href="../v2/css/hiring.css">
-<link rel="stylesheet" href="../v2/css/stack.css"></head>
+<link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"></head>
 <body data-case="news" data-look="look_news" class="paper" style="background:var(--bone)">
 <header class="bar">
   <a class="mark" href="../index.html#news" aria-label="返回作品集"><b>QJ</b><span>← 作品集</span></a>
@@ -20,30 +20,30 @@
   <canvas aria-hidden="true"></canvas>
   <div class="hot" hidden role="button" tabindex="0" aria-label="试改一篇预设样稿，不会对外发稿"></div>
   <div class="c-title">
-    <span class="kicker"><b>01 / 03</b> 新闻审稿台 <span>课后独立开发</span><span>网页试用提供预设初稿</span></span>
+    <span class="kicker"><b>01 / 03</b> 新闻审稿台 <span>课后独立开发</span><span>模拟审稿 · 未在 BMI 上线</span></span>
     <span class="disp">Newsroom AI</span>
-    <h1 class="pm-only">这 12 家店，<br>已经开了还是明年开？</h1><h1 class="fde-only">编辑改了稿，<br>旧窗口还能批准吗？</h1><p><span class="pm-only">我给新闻编辑做了一个审稿台。模拟稿里，AI 把「已开 12 家店」写成「明年再开 12 家」。点一下「12」，就能查到商家的原话。</span><span class="fde-only">审稿人还在看第一版，编辑已交了第二版。我让系统在批准时核对版本号，拦住对旧版的批准。第二版仍要重新审。</span></p>
+    <h1 class="pm-only">12 家店已开业，<br>AI 却写成明年再开。</h1><h1 class="fde-only">编辑交了新版，<br>旧稿还能获批吗？</h1><p><span class="pm-only">商家说第三季度新开了 12 家店。AI 初稿里的数字没变，时间却写错了。我让编辑点一下「12」就能看到商家的原话，对照着改标题。</span><span class="fde-only">我在两个窗口里模拟编辑和审稿人同时工作。编辑一保存新版，系统就能拦住另一个窗口对旧稿的批准，新稿仍要重新审。</span></p>
   </div>
-  <div class="c-back"><button class="u" type="button" data-open disabled>试改一篇样稿 ↗</button><a class="u" href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a class="u" href="https://github.com/qjia0033-dev/editer">源码 ↗</a></div>
+  <div class="c-back"><a class="u fde-only" href="../proof.html">模拟一次误批 ↗</a><button class="u" type="button" data-open disabled>试改一篇样稿 ↗</button><a class="u pm-only" href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a class="u" href="https://github.com/qjia0033-dev/editer">源码 ↗</a></div>
 </section>
 
 <div class="c-lensbar" role="group" aria-label="阅读视角">
-  <button type="button" data-lens-set="pm" aria-pressed="true"><b>AI 产品经理</b><span>看我为什么这样改</span></button>
-  <button type="button" data-lens-set="fde" aria-pressed="false"><b>产品 FDE · 实现与验证</b><span>看系统怎样拦住对旧版的批准</span></button>
+  <button type="button" data-lens-set="pm" aria-pressed="true"><b>AI 产品经理</b><span>看编辑怎么核对开店时间</span></button>
+  <button type="button" data-lens-set="fde" aria-pressed="false"><b>产品 FDE · 实现与验证</b><span>看两个窗口如何防止误批</span></button>
 </div>
 
 <section class="c-body">
 <nav class="c-toc" aria-label="案例目录">
-  <a href="#q1"><span>01</span>哪里会出错</a><a href="#q2"><span>02</span>我的决定</a><a href="#q3"><span>03</span>实际验证</a><a href="#q4"><span>04</span>先挑稿再改写</a><a href="#q5"><span>05</span>改写中断</a><a href="#q6"><span>06</span>数字核对提醒</a><a href="#q7"><span>07</span>操作与交付</a>
+  <a href="#q1"><span>01</span>哪里会出错</a><a href="#q2"><span>02</span>我的决定</a><a href="#q3"><span>03</span>实际验证</a><a href="#q4"><span>04</span>先挑稿再改写</a><a href="#q5"><span>05</span>改写中断</a><a href="#q6"><span>06</span>数字核对提醒</a><a href="#q7"><span>07</span>操作与交付</a><a href="#stack"><span>08</span>技术栈与分工</a>
 </nav>
 <div class="c-main">
   <div class="c-meta story-facts">
     <div><b>为谁做</b>商业新闻编辑和审稿人</div>
     <div><b>课程团队项目</b>我搭建自动改写原型，团队向马来西亚商业媒体 BMI 演示</div>
-    <div><b>课后个人项目</b>我独立设计、开发并测试了审稿台</div>
+    <div><b>课后个人项目</b>我独立设计、开发并测试了审稿台<br><a class="u" href="#stack">看技术栈与分工 ↓</a></div>
     <div><b>验证范围</b>本机测试，模拟发布。未在 BMI 上线</div>
   </div>
-<div class="qj-stack" id="stack"><strong>Newsroom AI　/　技术栈与分工</strong><dl><div><dt>课程原型</dt><dd>我用 Make.com 串联新闻采集、Pinecone 查重和范文检索、Kimi 改写与 Google Sheets 交稿。团队向马来西亚商业媒体 BMI 演示时，编辑提出想先挑稿，再让 AI 写。</dd></div><div><dt>独立开发</dt><dd>React 和 Vite 构建审稿界面，FastAPI 和 Pydantic 核对请求。原工作台用 JSON 保存稿件，SQLite 或 PostgreSQL 保存流程状态。系统在收到批准请求和保存审核结果前各核对一次版本号。</dd></div><div><dt>本地扩展</dt><dd>我用 LangGraph 串联查重、范文检索、写稿、数字核对、人工审核和归档。PostgreSQL 保存每步进度。用 Docker Compose 启动界面、接口、数据库和检索服务。</dd></div></dl><a href="../engineering/newsroom.html">看本机审稿录屏和实现 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">审稿台架构 ↗</a></div><article class="q" id="q1"><span id="context"></span><div class="q-n"><span class="kicker">01　/　哪里会出错</span></div>
+<article class="q" id="q1"><span id="context"></span><div class="q-n"><span class="kicker">01　/　哪里会出错</span></div>
   <div class="pm-only">
     <h2>把已经开的店，写成了明年的计划。</h2>
     <p class="lead">一条模拟来稿说，槟城一家家具商第三季度新开了 12 家店。AI 初稿却把「12 家」放到了明年。商家根本没说明年要开几家。</p>
@@ -64,7 +64,8 @@
     <h2>每次批准都带上读稿时的版本号。</h2>
     <p>每次保存修改，系统都会更新版本号。审稿人点批准时，浏览器会把当前窗口里的版本号发给服务器。服务器收到请求时核对一次，保存决定前再核对一次。即使编辑在两次核对之间改稿，旧版批准也不会写到新稿上。</p>
   </div>
-  <div class="lab">
+  <div class="links fde-only"><a href="../proof.html">试试在两个窗口审批同一篇稿件 ↗</a></div>
+  <div class="lab pm-only">
     <span class="kicker">模拟初稿 · 点开 12 核对原句</span>
     <details id="numbers-check">
       <summary style="padding:12px 0;cursor:pointer;font-size:1.15em">槟城家具商明年再开 <span class="num">12</span> 家店</summary>
@@ -107,13 +108,13 @@
 </article>
 <article class="q" id="q6"><span id="test"></span><span id="pilot"></span><div class="q-n"><span class="kicker">06　/　数字核对提醒</span></div>
   <h2>没写发布日期，也要提醒编辑吗？</h2>
-  <p class="lead">来稿里有个数字，初稿里却没有，工作台就请编辑确认是否有意删掉。我用同一批 30 篇英文财经稿做了五轮 AI 改写测试，检查这条规则会不会让编辑白忙。</p>
-  <p>第三轮中，初稿省略发布日期也会触发提醒，30 篇稿件里有 28 篇触发了提醒。我把发布日期和正文数字分开处理，初稿写了日期才核对日期。第四轮触发提醒的稿件降到 1 篇，第五轮复测是 2 篇。</p>
+  <p class="lead">如果 AI 漏写了来稿中的数字，系统会提醒编辑核对。我用同一批 30 篇英文财经稿做了五轮改写测试。前两轮各有 1 篇触发提醒。</p>
+  <p>第三轮，我把发布日期也纳入核对。初稿只要省略发布日期，系统就会提醒编辑。这一轮有 28 篇触发提醒。之后我把日期与正文数字分开处理，初稿写了日期才核对日期。第四轮有 1 篇触发提醒，第五轮复测为 2 篇。</p>
   <p>最后两轮各标出 4 个需要核对的数字。第四轮集中在 1 篇稿里，第五轮分布在 2 篇稿里，一篇 3 个，另一篇 1 个。</p>
   <p class="scope-note">这里统计的是触发核对提醒的稿件数。我没有逐条判断提醒是否准确，不能据此推算错稿率、误报率或编辑节省的时间。</p>
   <details class="test-data" id="rounds">
     <summary>查看五轮测试数据和原始记录</summary>
-    <p>第二轮有 5 篇初稿写了正确的发布日期，程序只查正文，找不到日期就要求重写。第三轮我把发布日期也加入核对，解决了误退，却带来了多余的数字核对提醒。</p>
+    <p>为什么第三轮要加查日期？第二轮有 5 篇初稿写对了发布日期，但程序只查来稿正文，找不到日期就要求重写。下表统计有多少篇稿件需要编辑核对数字。另一个图表统计有多少篇初稿无需重写就能交给编辑。是否发稿仍由编辑决定。</p>
     <table class="tbl">
       <thead><tr><th scope="col">每轮 30 篇</th><th scope="col">触发提醒的稿件</th><th scope="col">原始记录</th></tr></thead>
       <tbody>
@@ -124,20 +125,21 @@
         <tr><td>第5轮</td><td>2 篇</td><td><a class="u" href="https://github.com/qjia0033-dev/editer/blob/main/evaluation/results/experiments_live_20261113-151542.md">第5轮 ↗</a></td></tr>
       </tbody>
     </table>
-    <div class="links"><a href="../newsroom/index.html#results">看改写测试图表 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/evaluation-report.md">阅读测试报告 ↗</a></div>
+    <div class="links"><a href="../newsroom/index.html#results">看程序未要求重写的篇数 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/evaluation-report.md">阅读测试报告 ↗</a></div>
   </details>
 </article>
 <article class="q" id="q7"><div class="q-n"><span class="kicker">07　/　操作与交付</span></div>
 <h2>从来稿到交稿，编辑看到了什么？</h2><p>网页试用提供预设初稿，可以核对原句、改标题并导出记录。下方的本机审稿录屏展示从查重到审核归档的过程。</p>
-      <figure class="fig"><img src="../v2/img/ev/news-review.webp" alt="审稿台：右侧显示原文，方便编辑核对" loading="lazy"><figcaption><span>审稿台 · 点数字看原文</span><a href="../newsroom/demo/index.html#figures">试改一篇样稿 ↗</a></figcaption></figure>
+      <figure class="fig"><img src="../v2/img/ev/news-review.webp" width="1586" height="992" alt="审稿台：右侧显示原文，方便编辑核对" loading="lazy"><figcaption><span>审稿台 · 点数字看原文</span><a href="../newsroom/demo/index.html#figures">试改一篇样稿 ↗</a></figcaption></figure>
       <div class="figs">
-        <figure class="fig"><img src="../v2/img/ev/news-filter.webp" alt="文章库筛选" loading="lazy"><figcaption><span>文章库 · 按来源挑稿</span><a href="../newsroom/demo/index.html#filter">打开 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/news-writing.webp" alt="同一篇来稿，三种写法" loading="lazy"><figcaption><span>看同一篇新闻的三种写法</span><a href="../newsroom/demo/index.html#write/compare">打开 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/news-style.webp" alt="风格库" loading="lazy"><figcaption><span>风格库 · 选一篇范文</span><a href="../newsroom/demo/index.html#voice">打开 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/news-selection.webp" alt="选稿计时" loading="lazy"><figcaption><span>选稿计时 · 试用计划的小任务</span><a href="../newsroom/trial/index.html">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/news-filter.webp" width="1440" height="900" alt="文章库筛选" loading="lazy"><figcaption><span>文章库 · 按来源挑稿</span><a href="../newsroom/demo/index.html#filter">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/news-writing.webp" width="1440" height="960" alt="同一篇来稿，三种写法" loading="lazy"><figcaption><span>看同一篇新闻的三种写法</span><a href="../newsroom/demo/index.html#write/compare">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/news-style.webp" width="1440" height="970" alt="风格库" loading="lazy"><figcaption><span>风格库 · 选一篇范文</span><a href="../newsroom/demo/index.html#voice">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/news-selection.webp" width="1440" height="900" alt="选稿计时" loading="lazy"><figcaption><span>选稿计时 · 试用计划的小任务</span><a href="../newsroom/trial/index.html">打开 ↗</a></figcaption></figure>
       </div>
     <div class="links"><a href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a href="../newsroom/walkthrough.mp4">看审稿台操作演示 ↗</a><a href="../proof.html">模拟一次误批 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/user-manual.md">查看编辑手册 ↗</a></div>
 </article>
+<div class="qj-stack q" id="stack"><strong>Newsroom AI　/　技术栈与分工</strong><dl><div><dt>课程原型</dt><dd>我用 Make.com 串联新闻采集、Pinecone 查重和范文检索、Kimi 改写与 Google Sheets 交稿。团队向马来西亚商业媒体 BMI 演示时，编辑提出想先挑稿，再让 AI 写。</dd></div><div><dt>独立开发</dt><dd>React 和 Vite 构建审稿界面，FastAPI 和 Pydantic 核对请求。原工作台用 JSON 保存稿件，SQLite 或 PostgreSQL 保存流程状态。系统在收到批准请求和保存审核结果前各核对一次版本号。</dd></div><div><dt>本地扩展</dt><dd>我用 LangGraph 串联查重、范文检索、写稿、数字核对、人工审核和归档。PostgreSQL 保存每步进度。用 Docker Compose 启动界面、接口、数据库和检索服务。</dd></div></dl><a href="../engineering/newsroom.html">看本机审稿录屏和实现 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">审稿台架构 ↗</a></div>
   </div>
 </section>
 

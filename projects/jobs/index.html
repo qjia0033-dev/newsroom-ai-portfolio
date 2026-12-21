@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="根据岗位要求和简历准备面试题，沿着题图练习回答与追问。无需登录，刷新后重置。"
+      content="面试前找回投给这家公司的简历，接着写未完成的回答。网页试用提供模拟资料，刷新后清空。"
     />
     <title>JobAtlas · 这家公司收到的是哪版简历？</title>
     <link
@@ -1308,10 +1308,10 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
         <section class="hero" aria-labelledby="headline">
           <div class="lead"><small class="jq-edition">02　/　03　　求职工作区</small>
             <h1 id="headline">投给这家公司的<br />是哪版简历？</h1>
-            <p>面试前打开这次申请，找回当时的简历，接着写上次的回答。网页试用只提供模拟资料，刷新后清空。</p>
+            <p>本机完整版会把投出的简历和回答草稿一起保存。<a href="docs/恢复草稿.mp4" style="display:inline-block;text-decoration:underline;text-underline-offset:3px">看录屏 · 刷新后继续写第二题 ↗</a></p>
             <div class="actions">
               <a id="enter" href="#preparation" aria-controls="demo" class="enter"
-                >进入试用
+                >试答 · 刷新后清空
                 <svg
                   aria-hidden="true"
                   width="20"
@@ -1563,7 +1563,7 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
           <h1 id="name">JobAtlas</h1>
           <h2>按岗位准备面试</h2>
           <p class="summary">选一家公司，查看投给它的那份简历，再用当时写过的经历练习。</p>
-          <a href="#preparation" class="start" aria-controls="demo">进入试用</a>
+          <a href="#preparation" class="start" aria-controls="demo">试答 · 刷新后清空</a>
           <div class="meta">
             <p><span>江倩独立完成</span>产品设计、交互、开发与测试</p>
             <p><span>技术实现</span>JavaScript、BM25、D3</p>
@@ -1886,7 +1886,7 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
           openWorkspace(hash)
         } else if (!shell.hidden) {
           document.title = '江倩 · JobAtlas 项目介绍'
-          launch.textContent = mounted !== null ? '返回工作区' : '进入试用'
+          launch.textContent = mounted !== null ? '返回工作区' : '试答 · 刷新后清空'
           launch.href = requested ?? '#preparation'
         } else {
           document.title = homeTitle

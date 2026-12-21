@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>江倩 Qian Jiang · AI 产品经理 / FDE 作品集</title>
-<meta name="description" content="江倩 Qian Jiang，Monash 商业信息系统。三个项目：Newsroom AI、JobAtlas、Radar Pantai。AI 产品经理与 Forward Deployed Engineer 作品集。">
+<meta name="description" content="江倩，蒙纳士大学商业信息系统硕士，2027 届。独立开发新闻审稿台和求职工具，参与马来西亚净滩地图的设计与验收。查看 AI 产品经理与产品 FDE 项目。">
 <meta name="theme-color" content="#0a0a0a">
 <script src="v2/js/routes.js"></script>
 <link rel="stylesheet" href="v2/css/fonts.css">
 <link rel="stylesheet" href="v2/css/site.css">
-<link rel="stylesheet" href="v2/css/detail.css">
+<link rel="stylesheet" href="v2/css/detail.css?v=20261222b">
 <link rel="stylesheet" href="v2/css/hiring.css">
-<link rel="stylesheet" href="v2/css/stack.css"></head>
+<link rel="stylesheet" href="v2/css/stack.css?v=20261222b"></head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
 
@@ -40,13 +40,13 @@
       <div class="hero-sub">
         <span class="kicker"><span class="pm-only">AI 产品经理</span><span class="fde-only">产品 FDE</span> <i> / </i> 2027 届</span>
         <div class="pm-only">
-          <h2>我给新闻编辑<br>做了一个审稿台。</h2>
-          <p>模拟稿里，AI 把「已开 12 家店」写成了「明年再开 12 家」。编辑点一下「12」，就能查到商家的原话。</p>
+          <h2>我做了个审稿台，<br>帮编辑查错。</h2>
+          <p>模拟新闻里，商家说已开了 12 家店，AI 初稿却写成明年再开。编辑点一下「12」，就能对照原话改标题。</p>
         </div>
         <div class="fde-only">
-          <span class="role-line">和一线用户确认需求，开发工具，再用实际任务验收。</span>
-          <h2>为防误批旧稿，<br>我加了版本检查。</h2>
-          <p>编辑已交第二版，审稿人还在看第一版。此时点「批准」，审稿台会拦下操作，请审稿人重新核对新版。</p>
+          <span class="role-line">到一线看用户怎么工作，写代码解决问题，再验证效果。</span>
+          <h2>编辑交了新稿，<br>旧稿还能批吗？</h2>
+          <p>我给审稿台加了版本检查。在本机用两个窗口模拟协作，编辑保存第二版后，审稿人就无法批准第一版。</p>
         </div>
         <div class="hero-actions"><a class="try-it" href="#tour"><span class="pm-only">试着核对这 12 家店</span><span class="fde-only">模拟一次误批</span> <span aria-hidden="true">↘</span></a><a class="cv-pm pm-only" href="pdf/江倩-AI产品经理-简历.pdf">产品简历 ↓</a><a class="cv-fde fde-only" href="pdf/江倩-FDE-简历.pdf">FDE 简历 ↓</a></div>
       </div>
@@ -89,8 +89,8 @@
     </div>
     <div class="pressroom fde-only">
       <div class="lede">
-        <h2>编辑改了稿，<br><span>谁来重审？</span></h2>
-        <p>两人都打开了同一篇稿件。先把编辑窗口的数字改成 120，再去审稿窗口批准仍写着 12 的旧版。这里是模拟操作，不会发稿。</p>
+        <h2>两个窗口，<br><span>两版稿件。</span></h2>
+        <p>先在编辑窗口把 12 改成 120，再到审稿窗口批准第一版。试试看，系统会让哪一版通过？这里不会真的发稿。</p>
         <a href="newsroom/index.html#versions" class="u">打开双窗口演示 ↗</a>
       </div>
       <div class="copydesk" id="press-fde">
@@ -111,7 +111,7 @@
       <p>我在本地用两个窗口测试。编辑保存新版后，审稿人点击批准旧稿，系统拒绝了这次操作。新版仍在待审列表，审稿人得重新打开它才能决定是否批准。</p>
       <a class="u" href="newsroom/index.html#versions">看双窗口测试 ↗</a>
     </div>
-    <p class="boundary">课程团队向马来西亚商业媒体 BMI 演示时，编辑希望先挑稿。我在课后独立开发审稿台，让 AI 只写选中的稿件。选稿、核对和导出已在本机测试。编辑部实际查错用时尚未测量。</p>
+    <p class="boundary">课程团队向马来西亚商业媒体 BMI 演示原型时，编辑希望先挑稿，再让 AI 写。我课后独立开发了这套审稿台，在本机测试了选稿、核对和导出。工具尚未在 BMI 上线。</p>
     <nav class="paths" aria-label="按项目浏览">
       <a href="#news"><small>01 / 独立开发</small><b>Newsroom AI</b><span><span class="pm-only">核对开店时间 ↘</span><span class="fde-only">防止误批旧版 ↘</span></span></a>
       <a href="#job"><small>02 / 个人项目</small><b>JobAtlas</b><span><span class="pm-only">找回投递时的简历 ↘</span><span class="fde-only">恢复答题草稿 ↘</span></span></a>
@@ -147,22 +147,22 @@
       </article>
 
       <article class="panel" data-p="job" aria-label="JobAtlas">
-        <span class="kicker"><b>02</b> 独立设计与开发 <span class="g">/</span> 模拟资料 · 试用刷新清空</span>
+        <span class="kicker"><b>02</b> 独立设计与开发 <span class="g">/</span> 模拟资料</span>
         <h3 class="disp">Job<br>Atlas</h3>
         <div class="pm-only">
           <h4>投给这家公司的<br>简历是哪一版？</h4>
-          <p class="body">我把投出的简历、面试题和回答草稿放在同一次申请里。面试前打开申请，就能找回当时的简历，接着写上次的回答。</p>
+          <p class="body">我把简历和面试练习按公司、岗位一起保存。面试前打开那次申请，就能找回投出的版本，继续写上次的回答。</p>
 
         </div>
         <div class="fde-only">
           <h4>投完简历，<br>练习写到哪了？</h4>
-          <p class="body">我按每次申请保存简历和草稿。本机完整版测试中，第二题写到一半，标记投递再刷新，刚才写的那半句还在。</p>
+          <p class="body">我把草稿和投出的简历关联到同一次申请。本机完整版测试中，第二题写到一半，标记投递再刷新，仍能接着写。</p>
 
         </div>
         <div class="ctas">
           <a class="btn lime" href="case/jobatlas.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <button class="tl" type="button" data-open="job">试做一道面试题 ↗</button>
-          <a class="tl" href="jobs/docs/恢复草稿.mp4">看草稿恢复录屏</a>
+          <a class="tl" href="jobs/docs/恢复草稿.mp4" aria-label="看本机完整版录屏，刷新后继续写第二题">看续写录屏 ↗</a>
+          <button class="tl" type="button" data-open="job">试答 · 刷新清空 ↗</button>
         </div>
       </article>
 
@@ -171,11 +171,11 @@
         <h3 class="disp">Radar <br>Pantai</h3>
         <div class="pm-only">
           <h4>同一片海滩，<br>为什么要找两次？</h4>
-          <p class="body">净滩志愿者查完垃圾分布，还得换图找附近物种。我设计了「海洋生物」开关，团队开发上线。现在打开开关就能在原图查看。</p>
+          <p class="body">志愿者选净滩地点时，要在两张地图上找同一片海滩。我设计了「海洋生物」开关，团队开发上线后，垃圾分布和附近物种可以同图查看。</p>
         </div>
         <div class="fde-only">
           <h4>清走垃圾后，<br>海滩评分怎么算？</h4>
-          <p class="body">我带队核对 67 条验收标准，发现志愿者清理垃圾后，旧报告仍影响评分。团队修订规则后，模拟复测确认旧报告可查，评分只考虑有效报告。</p>
+          <p class="body">志愿者靠评分选净滩地点。我带队验收时发现，清理前上报的垃圾还在影响评分。团队修正规则后，模拟复测确认旧报告可查，但不再计分。</p>
         </div>
 
         <div class="ctas">
@@ -197,7 +197,7 @@
   <section class="paper sec" id="experience" aria-label="工作经历">
     <div class="sec-head rv"><span class="kicker g">工作经历与教育</span><h2 class="disp">Work <span class="ital">history</span></h2></div>
     <div class="xp">
-<div class="xp-row rv"><div><h3>京东京造</h3><span class="kicker">数据分析实习生 · 2026.06–08</span></div><h4>老顾客回购减少，<br>给每个人同样的折扣划算吗？</h4><div><p>我用 SQL 跟踪经营指标，按品类重合度分析老顾客的复购变化，找出受竞品促销影响更大的客群。</p><p>结合消费频次、客单价和品类偏好，我用逻辑回归预测不同折扣下的购买概率，再按预期订单收入推荐折扣。</p><p>A/B 实验中，按人推荐组的触达人均订单收入高于统一折扣组，复购率也高于常规折扣组。</p></div></div>
+<div class="xp-row rv"><div><h3>京东京造</h3><span class="kicker">数据分析实习生 · 2026.06–08</span></div><h4>老顾客回购减少，<br>给每个人同样的折扣划算吗？</h4><div><p>我用 SQL 跟踪经营指标，按品类重合度分析老顾客的复购变化，找出受竞品促销影响更大的客群。</p><p>结合消费频次、客单价和品类偏好，我用逻辑回归预测不同折扣下的购买概率，再按预期订单收入推荐折扣。</p><p>A/B 实验中，按收到优惠的人数计算，个性化推荐组的人均订单收入高于两个统一折扣组，30 日复购率高于其中的常规折扣组。</p></div></div>
 <div class="xp-row rv"><div><h3>汇捷通展览</h3><span class="kicker">数据分析 · 2022.08–2024.03</span></div><h4>从报名到进场，<br>哪个渠道带来了观众？</h4><div><p>我把广告线索、邀约、登记、购票和签到串起来，按实际到场人数重新比较渠道成本。</p><p>朋友圈带来的线索多，但带来一位到场观众的成本远高于抖音。我推动预算向抖音倾斜，并定向邀约高意向观众。</p><p>调整后，预登记到场率上升，单个到场观众的获取成本下降。</p></div></div>
       <div class="xp-row rv"><div><h3>蒙纳士大学</h3><span class="kicker">马来西亚校区 · 2024.10–2027.04</span></div><h4>商业信息系统硕士</h4><div><p>课程涵盖数据库与 SQL、商业智能、系统分析与设计。课程项目中，我与团队向马来西亚商业媒体 BMI 演示了原型。</p><small>英语 · IELTS 7.0</small></div></div>
       <div class="xp-row rv"><div><h3>上海外国语大学贤达经济人文学院</h3><span class="kicker">2020.09–2022.06</span></div><h4>管理学学士</h4><p>本科</p></div>
@@ -208,8 +208,8 @@
     <div class="about-pin">
       <div class="about-copy rv">
         <h2 class="disp">Hello,<br>I'm Qian.</h2>
-        <p class="pm-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找 AI 产品经理岗位。做产品时，我会先看使用者在哪一步需要自己做决定。</p>
-        <p class="fde-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找产品 FDE（Forward Deployed Engineer）岗位，想和一线团队一起梳理需求、开发工具，再用实际任务验收。</p>
+        <p class="pm-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找 AI 产品经理岗位。做新闻工具时，编辑告诉我们，多家媒体常常报道同一件事。于是我把自动改写改成了编辑先选稿，AI 再写。</p>
+        <p class="fde-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我在找产品 FDE（Forward Deployed Engineer）岗位。编辑想先选稿，我就把自动改写改成了勾选后再生成。开发完，我用模拟稿测试了两个人同时改稿、审稿的情况。</p>
         <div class="about-links"><a href="pdf/江倩-AI产品经理-简历.pdf"><span>AI 产品经理简历</span><span>PDF ↓</span></a>
           <a href="pdf/江倩-FDE-简历.pdf"><span>FDE 简历</span><span>PDF ↓</span></a>
           <a href="https://github.com/qjia0033-dev"><span>GitHub · qjia0033-dev</span><span>↗</span></a>
@@ -232,6 +232,6 @@
 <script src="v2/js/ui-live.js"></script>
 <script src="v2/js/zoom.js"></script>
 <script src="v2/js/try.js"></script>
-<script src="v2/js/site.js"></script>
+<script src="v2/js/site.js?v=20261222b"></script>
 </body>
 </html>

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="../v2/css/fonts.css">
 <link rel="stylesheet" href="../v2/css/site.css">
-<link rel="stylesheet" href="../v2/css/detail.css">
+<link rel="stylesheet" href="../v2/css/detail.css?v=20261222b">
 <link rel="stylesheet" href="../v2/css/hiring.css">
-<link rel="stylesheet" href="../v2/css/stack.css"></head>
+<link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"></head>
 <body data-case="radar" data-look="look_radar" class="paper" style="background:var(--bone)">
 <header class="bar">
   <a class="mark" href="../index.html#radar" aria-label="返回作品集"><b>QJ</b><span>← 作品集</span></a>
@@ -22,10 +22,10 @@
   <div class="c-title">
     <span class="kicker"><b>03 / 03</b> 马来西亚净滩地图 <span>团队项目</span><span>操作示例含三张截图</span></span>
     <span class="disp">Radar Pantai</span>
-    <h1 class="pm-only">同一片海滩，<br>志愿者只用找一次。</h1><h1 class="fde-only">垃圾清走后，<br>旧报告还影响评分吗？</h1>
-    <p><span class="pm-only">净滩志愿者原本要在两张地图上找同一片海滩。我设计了「海洋生物」开关，方便他们在垃圾分布图上查看附近可能出现的物种。团队负责开发和上线。</span><span class="fde-only">净滩志愿者清走垃圾后，旧报告仍影响海滩评分。我带队核对了 67 条验收标准，推动团队修订评分规则，并用模拟数据复测这项改动。</span></p>
+    <h1 class="pm-only">哪片海滩垃圾多？<br>附近有哪些海洋生物？</h1><h1 class="fde-only">海滩清理后，<br>还按原来的垃圾量评分？</h1>
+    <p><span class="pm-only">志愿者根据垃圾分布选清理地点。我设计了「海洋生物」开关，点一下就能在同一张图上查看附近可能出现的物种。团队负责开发和上线。</span><span class="fde-only">志愿者按地图上的垃圾等级选清理地点。我带队验收时发现，志愿者清理前上报的垃圾量仍算进海滩评分。团队修正规则后，我们用模拟数据复测，旧记录已不再计分。</span></p>
   </div>
-  <div class="c-back"><button class="u" type="button" data-open disabled>看地图操作示例 ↗</button><a class="u" href="https://team04-marine-observation-frontend.onrender.com/map">打开团队地图 ↗</a><a class="u" href="../radar-pantai/index.html#film">产品视频 ↗</a></div>
+  <div class="c-back"><a class="u fde-only" href="../radar-pantai/case.html#acceptance">看评分复测 ↗</a><button class="u" type="button" data-open disabled>看地图操作示例 ↗</button><a class="u" href="https://team04-marine-observation-frontend.onrender.com/map">打开团队地图 ↗</a><a class="u pm-only" href="../radar-pantai/index.html#film">产品视频 ↗</a></div>
 </section>
 
 <div class="c-lensbar" role="group" aria-label="阅读视角">
@@ -34,11 +34,11 @@
 </div>
 
 <section class="c-body">
-<nav class="c-toc" aria-label="案例目录"><a href="#q1"><span>01</span>遇到的问题</a><a href="#q2"><span>02</span>改动与理由</a><a href="#q3"><span>03</span>验证结果</a><a href="#q4"><span>04</span>我和团队的分工</a><a href="#q5"><span>05</span>验收记录</a><a href="#q6"><span>06</span>照片识别失败</a><a href="#q7"><span>07</span>地图与视频</a></nav>
-<div class="c-main"><div class="c-meta story-facts"><div><b>使用者</b>在马来西亚参加净滩的志愿者</div><div><b>我负责</b>界面、任务分工、验收与产品视频</div><div><b>团队负责</b>开发、照片识别和上线</div><div><b>交付情况</b>地图已上线，页内为截图演示</div></div>
-<div class="qj-stack" id="stack"><strong>Radar Pantai　/　技术栈与分工</strong><dl><div><dt>地图界面</dt><dd>团队用 React、TypeScript 和 Leaflet 展示垃圾分布和附近物种。我设计物种图层开关与详情入口，和两位组员核对图标、物种介绍。</dd></div><div><dt>数据与识别</dt><dd>团队用 Flask 提供接口，SQLAlchemy 读写 PostgreSQL。后端用 ONNX Runtime 运行 YOLO11m，给出六类垃圾的识别建议，志愿者确认类别和数量后提交。</dd></div><div><dt>我的验收</dt><dd>第二轮我带队核对 67 条验收标准，推动团队修订评分规则。我们用模拟数据复测了评分规则，确认清理前的报告仍可查询，当前评分只考虑有效报告。</dd></div></dl><a href="../radar-pantai/case.html#acceptance">看验收记录 ↗</a><a href="https://github.com/huangguan-giegie/radar_pantai/tree/main/actual-project">团队源码 ↗</a></div><article class="q" id="q1"><div class="q-n"><span class="kicker">01　/　遇到的问题</span></div>
+<nav class="c-toc" aria-label="案例目录"><a href="#q1"><span>01</span>遇到的问题</a><a href="#q2"><span>02</span>改动与理由</a><a href="#q3"><span>03</span>验证结果</a><a href="#q4"><span>04</span>我和团队的分工</a><a href="#q5"><span>05</span>验收记录</a><a href="#q6"><span>06</span>照片识别失败</a><a href="#q7"><span>07</span>地图与视频</a><a href="#stack"><span>08</span>技术栈与分工</a></nav>
+<div class="c-main"><div class="c-meta story-facts"><div><b>使用者</b>在马来西亚参加净滩的志愿者</div><div><b>我负责</b>界面、分工、验收与视频<br><a class="u" href="#stack">看技术栈与分工 ↓</a></div><div><b>团队负责</b>开发、照片识别和上线</div><div><b>交付情况</b>地图已上线，页内为截图演示</div></div>
+<article class="q" id="q1"><div class="q-n"><span class="kicker">01　/　遇到的问题</span></div>
 <div class="pm-only"><h2>同一片海滩，为什么要找两次？</h2><p class="lead">志愿者想先看哪片海滩垃圾多，再了解附近有哪些海洋生物。原来这两类信息分在两张图上。刚选好一片海滩，换张图又得找一遍。</p><p>试用时，有人建议把两张图合起来。我的目标是让志愿者只选一次地点，就能对照两类信息。</p></div>
-<div class="fde-only"><h2>下一批志愿者看到的，是清理前的情况吗？</h2><p class="lead">志愿者会参考地图上的垃圾等级决定去哪儿清理。平台根据多份有效报告计算每片海滩的评分，再显示垃圾等级。</p><p>我带队做第二轮验收时发现，志愿者确认各类剩余垃圾都降到最低档后，页面提示「已移除原报告」，系统却仍用它计算海滩评分。这样一来，旧情况还会影响下一批人的判断。</p></div>
+<div class="fde-only"><h2>下一批志愿者看到的，是清理前的情况吗？</h2><p class="lead">志愿者在海滩上报垃圾的种类和数量，每次上报都会生成一份报告。平台用有效报告计算海滩评分，在地图上显示垃圾等级。下一批志愿者据此决定去哪儿清理。</p><p>我带队做第二轮验收时发现，志愿者确认各类剩余垃圾都降到最低档后，页面提示「已移除原报告」，系统却仍用它计算海滩评分。这样一来，旧情况还会影响下一批人的判断。</p></div>
 </article>
 <article class="q" id="q2"><div class="q-n"><span class="kicker">02　/　改动与理由</span></div>
 <div class="pm-only"><h2>先看垃圾等级，需要时再打开物种资料。</h2><p class="lead">我把「海洋生物」做成地图上的开关。只想比较垃圾量时，志愿者可以关掉物种图标。想了解附近的生物时，打开开关，刚才选的海滩和垃圾等级仍在原处。</p><p>我设计了物种按钮，组员把按钮接到已有的介绍页。这样点开一条鱼的图标就能查资料。</p></div>
@@ -68,7 +68,7 @@
 <article class="q" id="q5"><div class="q-n"><span class="kicker">05　/　验收记录</span></div>
 <h2>第二轮核对了 67 条标准，哪一项影响选点？</h2>
 <p class="lead">9 月，我带队检查志愿者签到、上报垃圾、确认清理结果等功能。第二轮共核对 67 条验收标准，包括本轮 60 条和上轮回查的 7 条。其中 39 条通过、24 条部分通过、4 条未通过。</p>
-<p class="pm-only">其中一项未通过的检查涉及海滩评分。志愿者确认各类剩余垃圾都降至最低档后，清理前的报告仍影响评分。团队修改规则后，用模拟数据复测。原报告在历史里仍能查到，但已不参与评分。有效报告只剩两条，按现版规则不足以给出评分。</p>
+<p class="pm-only">志愿者上报垃圾种类和数量，平台据此计算海滩评分。我们发现，即使志愿者已确认各类剩余垃圾都降到最低档，清理前的报告仍影响评分。团队修改规则后，用模拟数据复测。原报告在历史里仍能查到，但已不参与评分。有效报告只剩两条，按现版规则不足以给出评分。</p>
 <p class="fde-only">旧报告影响评分是 4 条未通过项之一。团队修改了评分规则，清理前的报告仍可查询，评分只考虑有效报告。</p><p class="scope-note">9 月 25 日，我们用模拟数据复测了海滩评分规则。其余项目的最终状态不能从这次复测推断。</p>
 <p>10 月，我又跟进了第三轮的地图设计和检查。比如，切换物种显示时要保留垃圾等级，点开物种图标要进入对应的介绍页。</p>
 <div class="links"><a href="../radar-pantai/case.html#acceptance">看第二轮验收记录 ↗</a><a href="../radar-pantai/case.html#map-checks">看第三轮的 6 项地图检查 ↗</a></div>
@@ -80,19 +80,20 @@
           <div><span class="kicker">照片打不开</span><p>页面会请志愿者重新选一张。之前选好的海滩和填过的内容都还在。</p></div>
           <div><span class="kicker">AI 只给建议</span><p>识别结果是建议，志愿者确认后才提交。</p></div>
         </div>
-        <figure class="fig"><img src="../v2/img/ev/radar-ai.webp" alt="AI suggests. You decide." loading="lazy"><figcaption><span>拍照报送 · AI 建议，志愿者确认</span><a href="../radar-pantai/index.html#decision">看交互设计 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/radar-ai.webp" width="1600" height="900" alt="AI suggests. You decide." loading="lazy"><figcaption><span>拍照报送 · AI 建议，志愿者确认</span><a href="../radar-pantai/index.html#decision">看交互设计 ↗</a></figcaption></figure>
         <div class="links"><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/docs/FIGMA_FRAME_INDEX.json#L2065-L2105">设计记录 <span>↗</span></a><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/src/screens/AiSuggestionScreen.tsx#L226-L250">团队实现 <span>↗</span></a></div>
 
 </article>
 <article class="q" id="q7"><div class="q-n"><span class="kicker">07　/　地图与视频</span></div>
 <h2>志愿者选点和提交报告的全过程。</h2>
       <div class="figs">
-        <figure class="fig"><img src="../v2/img/ev/radar-poster.webp" alt="Radar Pantai 产品视频封面" loading="lazy"><figcaption><span>产品视频 · 我写脚本并剪辑</span><a href="../radar-pantai/index.html#film">播放 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/radar-morib.webp" alt="莫里布海滩" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;object-position:50% 30%"><figcaption><span>海滩详情 · 垃圾等级与附近生物</span><a href="https://team04-marine-observation-frontend.onrender.com/map">打开团队地图 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/radar-poster.webp" width="1600" height="900" alt="Radar Pantai 产品视频封面" loading="lazy"><figcaption><span>产品视频 · 我写脚本并剪辑</span><a href="../radar-pantai/index.html#film">播放 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/radar-morib.webp" width="804" height="1748" alt="莫里布海滩" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;object-position:50% 30%"><figcaption><span>海滩详情 · 垃圾等级与附近生物</span><a href="https://team04-marine-observation-frontend.onrender.com/map">打开团队地图 ↗</a></figcaption></figure>
       </div>
     <div class="links"><a href="../radar-pantai/index.html#team">团队分工 <span>↗</span></a><a href="../radar-pantai/case.html">设计过程 <span>↗</span></a><a href="../pdf/江倩-Radar-Pantai.pdf">单页 PDF <span>↓</span></a></div>
 
 </article>
+<div class="qj-stack q" id="stack"><strong>Radar Pantai　/　技术栈与分工</strong><dl><div><dt>地图界面</dt><dd>团队用 React、TypeScript 和 Leaflet 展示垃圾分布和附近物种。我设计物种图层开关与详情入口，和两位组员核对图标、物种介绍。</dd></div><div><dt>数据与识别</dt><dd>团队用 Flask 提供接口，SQLAlchemy 读写 PostgreSQL。后端用 ONNX Runtime 运行 YOLO11m，给出六类垃圾的识别建议，志愿者确认类别和数量后提交。</dd></div><div><dt>我的验收</dt><dd>第二轮我带队核对 67 条验收标准，推动团队修订评分规则。我们用模拟数据复测了评分规则，确认清理前的报告仍可查询，当前评分只考虑有效报告。</dd></div></dl><a href="../radar-pantai/case.html#acceptance">看验收记录 ↗</a><a href="https://github.com/huangguan-giegie/radar_pantai/tree/main/actual-project">团队源码 ↗</a></div>
   </div>
 </section>
 

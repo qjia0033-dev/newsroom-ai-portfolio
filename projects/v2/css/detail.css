@@ -229,6 +229,7 @@ html[data-lens=pm] .proof[data-l=fde],html[data-lens=fde] .proof[data-l=pm]{opac
 }
 .bar{mix-blend-mode:normal;color:var(--bone);text-shadow:0 1px 5px #0009}
 .bar button{text-shadow:inherit}
+.bar.is-reading{background:var(--ink);pointer-events:auto}
 .bar.is-paper{background:var(--bone);color:var(--ink);text-shadow:none;box-shadow:0 1px #0002}
 html[data-menu] .bar{color:var(--bone);background:var(--ink)}
 .bar:not(.is-paper) .lens button[aria-pressed=true]::after{background:var(--lime)}

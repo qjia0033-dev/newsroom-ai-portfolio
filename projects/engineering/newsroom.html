@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newsroom AI · 技术与交付 · 江倩</title>
-<link rel="stylesheet" href="../v2/css/fonts.css"><link rel="stylesheet" href="../v2/css/stack.css"><link rel="stylesheet" href="engine.css"></head><body>
+<link rel="stylesheet" href="../v2/css/fonts.css"><link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"><link rel="stylesheet" href="engine.css"></head><body>
 <header><a href="../index.html?role=fde#engineering"><b>QJ</b> 江倩　/　工程实践</a><a href="../case/newsroom.html#fde">← Newsroom AI 案例</a></header>
 <main><div class="lead"><div><div class="eyebrow">01　/　Newsroom AI　·　核对来稿与审批版本</div><h1>编辑改了稿，<br>旧窗口还能批准吗？</h1></div>
-<div><p>审稿人还在看第一版，编辑已经交了第二版。我让审稿台在批准时核对版本号。双窗口测试中，系统拦住了对旧版的批准，新版仍待审。</p><a href="../proof.html">模拟一次误批 ↗</a><a href="#stack">查看技术栈 ↓</a><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/newsroom.md">架构与数据流 ↗</a></div></div>
+<div><p>我在两个窗口里模拟审稿。编辑保存第二版后，另一窗口还停在第一版。审稿人点「批准」时，系统核对版本号，拦住了这次操作。第二版仍要重新审。</p><a href="../proof.html">模拟一次误批 ↗</a><a href="#stack">查看技术栈 ↓</a><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/newsroom.md">架构与数据流 ↗</a></div></div>
 <figure id="recording"><video controls playsinline preload="metadata" aria-label="本机审稿录屏，演示查重、审稿与归档" src="newsroom.mp4" poster="newsroom-task.png"></video><figcaption><b>本机审稿录屏　/　从查重到人工审核、归档</b><a href="newsroom.mp4">单独看录屏 ↗</a></figcaption></figure>
 <ol><li><b>01</b>选一篇来稿</li><li><b>02</b>查重与找范文</li><li><b>03</b>生成标题和导语</li><li><b>04</b>核对数字及原意</li><li><b>05</b>确认后归档</li></ol>
 <div class="spread"><div>
 <section class="entry"><small>01　／　编辑需求</small><h2>编辑先挑稿，AI 再起草。</h2>
 <p>课程原型收到来稿就自动改写。团队向马来西亚商业媒体 BMI 演示时，编辑希望先挑出值得写的稿子。</p>
-<p>我课后独立开发审稿台。编辑先看来源和相似旧稿，AI 只为选中的来稿写初稿。编辑点数字就能核对原句。</p>
+<p>我课后独立开发了审稿台，AI 只为编辑勾选的来稿写初稿。比如模拟稿把第三季度新开的 12 家店写成了明年的计划，编辑点「12」就能核对原句。审稿台在本机测试，未在 BMI 上线。</p>
 <p><a href="../newsroom/demo/index.html#figures">试改一篇样稿 ↗</a>　网页试用提供预设初稿。</p>
 </section>
 <section class="entry"><small>02　／　核对事实</small><h2>「投资获批」能写成「资金到账」吗？</h2>

@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="../v2/css/fonts.css">
 <link rel="stylesheet" href="../v2/css/site.css">
-<link rel="stylesheet" href="../v2/css/detail.css">
+<link rel="stylesheet" href="../v2/css/detail.css?v=20261222b">
 <link rel="stylesheet" href="../v2/css/hiring.css">
-<link rel="stylesheet" href="../v2/css/stack.css"></head>
+<link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"></head>
 <body data-case="job" data-look="look_job" class="paper" style="background:var(--bone)">
 <header class="bar">
   <a class="mark" href="../index.html#job" aria-label="返回作品集"><b>QJ</b><span>← 作品集</span></a>
@@ -20,11 +20,11 @@
   <canvas aria-hidden="true"></canvas>
   <div class="hot" hidden role="button" tabindex="0" aria-label="试做一道面试题，模拟资料刷新后清空"></div>
   <div class="c-title">
-    <span class="kicker"><b>02 / 03</b> 求职工具 <span>独立设计与开发</span><span>试用提供模拟资料，刷新后清空</span></span>
+    <span class="kicker"><b>02 / 03</b> 求职工具 <span>独立设计与开发</span><span>完整版保留草稿</span></span>
     <span class="disp">JobAtlas</span>
-    <h1 class="pm-only">面试前，怎么找回<br>投给这家公司的简历？</h1><h1 class="fde-only">标为「已投递」后，<br>怎么接着写第二题？</h1><p>我按申请保存投出的简历、面试题和回答草稿。录屏展示本机完整版怎样在标记投递、刷新页面后恢复第二题的草稿。</p>
+    <h1 class="pm-only">面试前，怎么找回<br>投给这家公司的简历？</h1><h1 class="fde-only">投出简历后，<br>面试回答还能接着写吗？</h1><p><span class="pm-only">我让求职者按岗位保存投出的简历和没写完的面试回答。接到面试通知，打开这次申请就能对照原来的简历接着练。</span><span class="fde-only">我把简历、面试题和回答放在同一次申请里。本机测试时，第二题写到一半，我把申请标为「已投递」。刷新后，刚写的半句还在。</span></p>
   </div>
-  <div class="c-back"><button class="u" type="button" data-open disabled>试做一道面试题 ↗</button><a class="u" href="#q3">看草稿恢复录屏 ↓</a><a class="u" href="https://github.com/qjia0033-dev/JobAtlas">源码 ↗</a></div>
+  <div class="c-back"><a class="u" href="#q3">看续写录屏 ↓</a><button class="u" type="button" data-open disabled>试答 · 刷新清空 ↗</button><a class="u" href="https://github.com/qjia0033-dev/JobAtlas">源码 ↗</a></div>
 </section>
 
 <div class="c-lensbar" role="group" aria-label="阅读视角">
@@ -33,9 +33,9 @@
 </div>
 
 <section class="c-body">
-<nav class="c-toc" aria-label="案例目录"><a href="#q1"><span>01</span>面试前的困扰</a><a href="#q2"><span>02</span>保存哪一版</a><a href="#q3"><span>03</span>草稿恢复测试</a><a href="#q4"><span>04</span>推荐为什么错</a><a href="#q5"><span>05</span>手动搜索原句</a><a href="#q6"><span>06</span>关键词匹配测试</a><a href="#q7"><span>07</span>产品界面</a></nav>
-<div class="c-main"><div class="c-meta story-facts"><div><b>为谁设计</b>同时应聘多个岗位的求职者</div><div><b>我负责</b>产品设计、开发和测试</div><div><b>本机完整版</b>简历和练习保存在当前浏览器</div><div><b>网页试用</b>使用模拟资料，刷新后清空</div></div>
-<div class="qj-stack" id="stack"><strong>JobAtlas　/　技术栈与分工</strong><dl><div><dt>简历助手</dt><dd>Node.js 和 LangGraph.js 编排简历诊断和岗位准备。用户补充事实后重新分析，改写建议逐条确认。PostgreSQL 的 PostgresSaver 保存流程进度。</dd></div><div><dt>浏览器端</dt><dd>JavaScript 和 PDF.js 读取简历，BM25 检索经历，D3.js 画出问题与原句的关系。用 localStorage 按申请保留投递副本和答案，Playwright 验证刷新后可以续写。</dd></div><div><dt>本地扩展</dt><dd>我用 FastAPI 接收岗位要求，在一份模拟简历里查找经历。Python 版 LangGraph 串联出题、核对引用和导出。审核人可更换引用，导出文件保留修改前后的内容。这个扩展和原工作区分开运行。</dd></div></dl><a href="../engineering/jobatlas.html">看出题与导出录屏 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">简历工作流 ↗</a></div><article class="q" id="q1"><div class="q-n"><span class="kicker">01　/　面试前的困扰</span></div>
+<nav class="c-toc" aria-label="案例目录"><a href="#q1"><span>01</span>面试前的困扰</a><a href="#q2"><span>02</span>保存哪一版</a><a href="#q3"><span>03</span>草稿恢复测试</a><a href="#q4"><span>04</span>推荐为什么错</a><a href="#q5"><span>05</span>手动搜索原句</a><a href="#q6"><span>06</span>关键词匹配测试</a><a href="#q7"><span>07</span>产品界面</a><a href="#stack"><span>08</span>技术栈与分工</a></nav>
+<div class="c-main"><div class="c-meta story-facts"><div><b>为谁设计</b>同时应聘多个岗位的求职者</div><div><b>我负责</b>产品设计、开发和测试<br><a class="u" href="#stack">看技术栈与分工 ↓</a></div><div><b>本机完整版</b>简历和练习保存在当前浏览器</div><div><b>网页试用</b>使用模拟资料，刷新后清空</div></div>
+<article class="q" id="q1"><div class="q-n"><span class="kicker">01　/　面试前的困扰</span></div>
 <h2>简历改了三遍，哪一版发给了面试官？</h2><p class="lead">假设你投了两家公司。给第一家的简历重点写仓库对账，给第二家时又换成退货分析。第一家来约面试，手边最新的文件已经改了，之前练到一半的回答也要另找。</p><p>我让求职者按公司和岗位找回那次申请。面试前点开它，就能对照投出的简历，继续写上次没答完的题。</p>
 </article>
 <article class="q" id="q2"><div class="q-n"><span class="kicker">02　/　保存哪一版</span></div>
@@ -46,7 +46,7 @@
 </article>
 <article class="q" id="q4"><div class="q-n"><span class="kicker">04　/　推荐为什么错</span></div>
 <h2>关键词匹配更严格后，哪些经历会漏掉？</h2><p class="lead">准备面试时，网页版会按关键词从简历里找符合岗位要求的经历。岗位写「排查账目中多记的款项」，旧版却推荐了「订单统计」，只因为两句话里都有一个「的」字。</p>
-<p>我把中文匹配条件收紧到至少连续两个字相同。在模拟简历里有对应经历的 42 条岗位要求中，第一条推荐选错的从 7 条降到 5 条，完全没给推荐的却从 3 条增到 9 条。</p><p>如果照单接受，求职者就可能错过能讲的经历。我给每道题附上引用的简历原句，求职者可以手动搜索，也能直接从简历里选另一句替换。</p>
+<p>我改成至少连续两个字相同才推荐。用 42 条能在模拟简历里找到依据的岗位要求对照测试，第一条就推荐对的从 32 条降到 28 条。虽然选错的从 7 条减到 5 条，但没有推荐的从 3 条增到 9 条。</p><p>求职者可能因此漏掉能在面试里讲的经历。我给每道题附上引用的简历原句，求职者可以手动搜索，也能直接从简历里选另一句替换。</p>
 </article>
 <article class="q" id="q5"><div class="q-n"><span class="kicker">05　/　手动搜索原句</span></div>
 <h2>9 条岗位要求没有推荐，手动搜到 7 条对应原句。</h2><p class="lead">我给每条未获推荐的岗位要求预先选了一个关键词，再到模拟简历里逐条搜索。比如岗位说「多记的款项」，搜「重复录入」就能找到那段对账经历。</p><p>有两条没找到。搜「支付」，简历写的是「自助结账」。搜「漏餐」，简历写的是「漏送的商品」。这时还得自己浏览原文。</p><p class="scope-note">补测沿用了同一批模拟简历，选词时已经知道目标经历。这 7 条只能说明用这组词能找回原文，真实用户能否想到这些词还没测。</p><details class="test-data"><summary>展开 9 条搜索记录</summary><table class="eval-table"><thead><tr><th>岗位要求</th><th>搜索词</th><th>找到原句</th></tr></thead><tbody><tr><td>排查账目中多记的款项</td><td>重复录入</td><td>是</td></tr><tr><td>将顾客的文字意见按问题类型汇总</td><td>反馈</td><td>是</td></tr><tr><td>改善浅色背景上小字难以看清的问题</td><td>对比度</td><td>是</td></tr><tr><td>跟踪用户付款时卡在哪一步</td><td>支付</td><td>否</td></tr><tr><td>跟催未按期送达的快件</td><td>物流</td><td>是</td></tr><tr><td>将逆向入库时发现的残次品隔离</td><td>退货</td><td>是</td></tr><tr><td>交付视频教程和答疑文档</td><td>操作演示</td><td>是</td></tr><tr><td>检查换库前后每条信息是否一致</td><td>迁移</td><td>是</td></tr><tr><td>解决外卖少送东西的客诉</td><td>漏餐</td><td>否</td></tr></tbody></table></details><div class="lab" id="lab-match"><span id="lab"></span>
@@ -76,16 +76,17 @@
       <div class="links"><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/eval/README.md">看关键词测试记录 ↗</a><a href="../engineering/jobatlas.html#ranking">看单独测试的模型排序结果 ↗</a></div>
 </article>
 <article class="q" id="q7"><div class="q-n"><span class="kicker">07　/　产品界面</span></div>
-<h2>从申请记录回到一道面试题。</h2><p>网页试用提供模拟资料，刷新后清空。想看本机完整版怎样接着写，请看草稿恢复录屏。</p><div class="links"><a href="../jobs/demo/JobAtlas.html#preparation">试做一道面试题 ↗</a><a href="#q3">看草稿恢复录屏 ↑</a><a href="../jobs/docs/walkthrough.mp4">看求职工具演示 ↗</a></div>
-      <figure class="fig"><img src="../v2/img/ev/job-workspace.webp" alt="JobAtlas 工作区" loading="lazy"><figcaption><span>岗位要求和面试题</span><a href="../jobs/demo/JobAtlas.html#preparation">打开试用 ↗</a></figcaption></figure>
+<h2>从申请记录回到一道面试题。</h2><p>录屏里用的是本机完整版，草稿保存在当前浏览器。网页试用可以用模拟简历答题，刷新就会清空答案。</p><div class="links"><a href="#q3">看录屏 · 刷新后接着写 ↑</a><a href="../jobs/demo/JobAtlas.html#preparation">试答一道题 · 刷新清空 ↗</a><a href="../jobs/docs/walkthrough.mp4">看求职工具演示 ↗</a></div>
+      <figure class="fig"><img src="../v2/img/ev/job-workspace.webp" width="1600" height="962" alt="JobAtlas 工作区" loading="lazy"><figcaption><span>岗位要求和面试题</span><a href="../jobs/demo/JobAtlas.html#preparation">试答 · 刷新清空 ↗</a></figcaption></figure>
       <div class="figs">
-        <figure class="fig"><img src="../v2/img/ev/job-recall.webp" alt="记忆图谱" loading="lazy"><figcaption><span>先看记忆点，再看自己的回答</span><a href="../jobs/index.html#memory">看练习记录 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/job-evidence.webp" alt="简历证据" loading="lazy"><figcaption><span>岗位要求对照简历原文</span></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/job-submissions.webp" alt="投递看板" loading="lazy"><figcaption><span>投递看板 · 每次投递一份简历</span></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/job-matching.webp" alt="核对经历" loading="lazy"><figcaption><span>核对经历 · 换词查找</span></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/job-recall.webp" width="1440" height="980" alt="记忆图谱" loading="lazy"><figcaption><span>先看记忆点，再看自己的回答</span><a href="../jobs/index.html#memory">看练习记录 ↗</a></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/job-evidence.webp" width="1440" height="980" alt="简历证据" loading="lazy"><figcaption><span>岗位要求对照简历原文</span></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/job-submissions.webp" width="1600" height="936" alt="投递看板" loading="lazy"><figcaption><span>投递看板 · 每次投递一份简历</span></figcaption></figure>
+        <figure class="fig"><img src="../v2/img/ev/job-matching.webp" width="660" height="490" alt="核对经历" loading="lazy"><figcaption><span>核对经历 · 换词查找</span></figcaption></figure>
       </div>
 
 </article>
+<div class="qj-stack q" id="stack"><strong>JobAtlas　/　技术栈与分工</strong><dl><div><dt>简历助手</dt><dd>Node.js 和 LangGraph.js 编排简历诊断和岗位准备。用户补充事实后重新分析，改写建议逐条确认。PostgreSQL 的 PostgresSaver 保存流程进度。</dd></div><div><dt>浏览器端</dt><dd>JavaScript 和 PDF.js 读取简历，BM25 检索经历，D3.js 画出问题与原句的关系。用 localStorage 按申请保留投递副本和答案，Playwright 验证刷新后可以续写。</dd></div><div><dt>本地扩展</dt><dd>我用 FastAPI 接收岗位要求，在一份模拟简历里查找经历。Python 版 LangGraph 串联出题、核对引用和导出。审核人可更换引用，导出文件保留修改前后的内容。这个扩展和原工作区分开运行。</dd></div></dl><a href="../engineering/jobatlas.html">看出题与导出录屏 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">简历工作流 ↗</a></div>
   </div>
 </section>
 

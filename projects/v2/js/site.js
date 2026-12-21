@@ -10,10 +10,14 @@
 
   /* ---------- reading lens: AI PM / FDE ---------- */
   const mast = $('.bar');
-  const lightBand = $('#experience');
+  const lightBand = $('#experience'), tour = $('#tour'), pin = $('.work-pin');
   function matchMast(){
     const edge=lightBand.getBoundingClientRect();
+    const demo=tour.getBoundingClientRect();
     const at=mast.offsetHeight/2;
+    // Keep the header transparent on pinned scenes, solid as their text scrolls underneath.
+    const leavingProjects=pin.getBoundingClientRect().top<0 && edge.top>at;
+    mast.classList.toggle('is-reading',leavingProjects || (demo.top<=mast.offsetHeight && demo.bottom>0));
     mast.classList.toggle('is-paper',edge.top<=at && edge.bottom>at);
   }
   matchMast();
@@ -161,9 +165,9 @@
   })
   addEventListener('hashchange',route)
   if (document.readyState==='complete') route(); else window.addEventListener('load',route,{once:true})
-  new ResizeObserver(measure).observe($('main'))
+  new ResizeObserver(()=>{measure();matchMast()}).observe($('main'))
   // phone: swipe across the stage to change project
-  let sx0 = null; const pin = $('.work-pin');
+  let sx0 = null;
   pin.addEventListener('touchstart', e => { sx0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   pin.addEventListener('touchend', e => { if (!sx0) return; const t = e.changedTouches[0]; const dx = t.clientX - sx0[0], dy = t.clientY - sx0[1]; sx0 = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { const i = clamp(Math.floor(workX()), 0, 2); go(clamp(i + (dx < 0 ? 1 : -1), 0, 2),true); } }, { passive: true });
