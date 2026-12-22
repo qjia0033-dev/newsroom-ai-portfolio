@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="../v2/css/fonts.css">
 <link rel="stylesheet" href="../v2/css/site.css">
-<link rel="stylesheet" href="../v2/css/detail.css?v=20261222b">
+<link rel="stylesheet" href="../v2/css/detail.css?v=story03">
 <link rel="stylesheet" href="../v2/css/hiring.css">
 <link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"></head>
 <body data-case="news" data-look="look_news" class="paper" style="background:var(--bone)">
@@ -25,9 +25,9 @@
     <span class="kicker"><b>01 / 03</b> 新闻审稿台 <span>课后独立开发</span><span>模拟审稿 · 未在 BMI 上线</span></span>
     <span class="disp">Newsroom AI</span>
     <h1 class="pm-only">先让编辑挑稿，<br>再让 AI 动笔。</h1><h1 class="fde-only">我把采编流程<br>做成了审稿台。</h1>
-    <p><span class="pm-only">我根据马来西亚商业媒体 BMI 提供的采编耗时记录，搭了自动起草原型。演示时，编辑希望先决定哪条值得写。课后，我独立开发了这套审稿台。</span><span class="fde-only">我根据马来西亚商业媒体 BMI 的采编数据，用 Make.com 串起找稿、查重和起草。听完编辑的反馈，我独立开发了能选稿、核对原文和审批的工作台。</span></p>
+    <p><span class="pm-only">我按马来西亚商业媒体 BMI 的采编工时搭原型，再按编辑反馈独立开发审稿台。</span><span class="fde-only">我用 Make.com 搭采编原型，再独立开发审稿台。点数字能查原文，改稿后旧版不能批。</span></p>
   </div>
-  <div class="c-back"><a class="u fde-only" href="../proof.html">模拟一次误批 ↗</a><button class="u" type="button" data-open disabled>试改一篇样稿 ↗</button><a class="u pm-only" href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a class="u" href="https://github.com/qjia0033-dev/editer">源码 ↗</a></div>
+  <div class="c-back"><a class="u fde-only" href="../index.html?role=fde#tour">试着批准旧稿 ↗</a><button class="u" type="button" data-open disabled>核对这 12 家店 ↗</button><a class="u pm-only" href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a class="u" href="https://github.com/qjia0033-dev/editer">源码 ↗</a></div>
 </section>
 
 <div class="c-lensbar" role="group" aria-label="阅读视角">
@@ -48,41 +48,41 @@
   </div>
 <article class="q" id="q4"><span id="flow"></span><span id="decide"></span><div class="q-n"><span class="kicker">01　/　从流程到产品</span></div>
   <h2>哪一步值得自动化？</h2>
-  <p class="lead">我带队和 BMI 编辑梳理了从找稿到发布的流程。我对照了客户提供的工时记录，发现编辑每天都要逐个查看新闻来源，找到合适的稿件后，改写一篇又比发布一篇耗时得多。于是我把试点放在找稿和起草上。</p>
+  <p class="lead">我带队和 BMI 编辑核对工时。逐个找稿费时，改写又比发布耗时。我先做这两步。</p>
   <h3>为什么只让 AI 写初稿？</h3>
-  <p>团队比较了优化人工流程、让 AI 辅助起草和全程自动化三种方案。编辑需要判断哪些报道有新进展，也要核实事实。我统筹撰写商业论证报告，设计了一个试点方案，让系统收集新闻、准备初稿，由编辑决定写什么、改什么、发什么。</p>
+  <p>我统筹撰写商业论证报告。比较三种方案后，我们让 AI 找稿、起草，编辑选题、核实和发布。</p>
   <h3>让初稿和原文一起送到编辑手里</h3>
-  <p>我用 Make.com 搭建并测试了课程原型。程序定时收集各家媒体的新闻，用 Pinecone 查找相似报道和栏目范文，再让 Kimi 参考范文的写法起草英文稿。编辑打开 Google Sheets，就能对照原文审核初稿。</p>
+  <p>我用 Make.com 收稿，Pinecone 找相似报道和范文，Kimi 起草英文稿。编辑在 Google Sheets 对照原文。</p>
   <h3>演示后，我把选稿放到起草之前</h3>
-  <p>同一件事常有多家媒体报道。编辑希望先比较各家的消息，再决定哪篇值得写。课后，我独立开发了审稿台，把来源和相似旧稿放在一起。编辑勾选来稿后，AI 才写初稿。编辑可以点数字查原句，改好标题后交给同事审批。</p>
+  <p>编辑想先比较各家的报道。我课后独立开发审稿台，让编辑勾选后再起草，点数字就能查原句。</p>
   <div class="links"><a href="../newsroom/demo/index.html#filter">试着挑一篇来稿 ↗</a><a href="../engineering/newsroom.html#recording">看我开发的审稿台 ↗</a></div>
   <details class="test-data" id="duplicates">
     <summary>为什么不自动删掉相似稿？看 40 对模拟新闻的查重结果</summary>
-    <p>我写了 10 组模拟新闻，每组用 4 条新消息和 1 篇旧稿比较。系统标出 17 对可能重复，其中 10 对确实重复，另 7 对是新消息。比如周一和周二的汇率标题相同，价格已经变了。</p>
-    <p>在全部 20 对真正重复的新闻中，10 对原文转载全部找到了，10 对换了说法的报道全部漏掉了。编辑仍需判断两篇稿件说的是不是同一件事。</p>
+    <p>40 对模拟新闻中，系统标出 17 对。10 对确实重复，7 对有新消息，比如标题没变、汇率变了。</p>
+    <p>20 对重复稿里，10 对原文转载全找到，10 对换了说法的全漏掉。所以相似稿交给编辑判断。</p>
     <div class="links"><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/retrieval-check.md#L26-L40">查看分组结果 ↗</a></div>
   </details>
 </article>
 <article class="q" id="q1"><span id="context"></span><div class="q-n"><span class="kicker">02　/　哪里会出错</span></div>
   <div class="pm-only">
     <h2>把已经开的店，写成了明年的计划。</h2>
-    <p class="lead">一条模拟来稿说，槟城一家家具商第三季度新开了 12 家店。AI 初稿却把「12 家」放到了明年。商家根本没说明年要开几家。</p>
-    <p>原文里确实有「12」。只核对数字，系统就会漏掉这个时间错误。编辑还得看原句，确认 12 家店是什么时候开的。</p>
+    <p class="lead">模拟来稿说第三季度新开 12 家店，AI 却把这 12 家写到了明年。</p>
+    <p>数字对了，时间错了。得读原句才能发现。</p>
   </div>
   <div class="fde-only">
     <h2>审稿人读的是 12 家，编辑刚改成了 120 家。</h2>
-    <p class="lead">我在两个窗口打开同一篇模拟新闻。审稿人准备批准时，编辑保存了新标题。旧窗口还显示 12 家。</p>
-    <p>如果只按文章编号批准，新标题就可能在没人读过的情况下通过审核。我要保证每次批准都只对审稿人读过的那一版生效。</p>
+    <p class="lead">我在两个窗口打开同一篇模拟稿。编辑改完标题，审稿窗口仍显示 12 家。</p>
+    <p>只看文章编号，审稿人就可能批准一版没读过的稿子。</p>
   </div>
 </article>
 <article class="q" id="q2"><span id="numbers-example"></span><span id="numbers"></span><div class="q-n"><span class="kicker">03　/　我的决定</span></div>
   <div class="pm-only">
     <h2>让编辑点开数字，直接读原句。</h2>
-    <p>我把标题里的数字连到商家的来稿。编辑可以同时看见原话和初稿，自己判断要改数字，还是改时间。</p>
+    <p>我把原句放在初稿旁边，编辑自己判断改哪里。</p>
   </div>
   <div class="fde-only">
     <h2>每次批准都带上读稿时的版本号。</h2>
-    <p>每次保存修改，系统都会更新版本号。审稿人点批准时，浏览器会把当前窗口里的版本号发给服务器。服务器收到请求时核对一次，保存决定前再核对一次。即使编辑在两次核对之间改稿，旧版批准也不会写到新稿上。</p>
+    <p>我让批准请求带上版本号。服务器收到请求和写入结果前各核对一次，防止中途改稿。</p>
   </div>
   <div class="links fde-only"><a href="../proof.html">试试在两个窗口审批同一篇稿件 ↗</a></div>
   <div class="lab pm-only">
@@ -97,33 +97,33 @@
 <article class="q" id="q3"><div class="q-n"><span class="kicker">04　/　实际验证</span></div>
   <div class="pm-only">
     <h2>改完标题，下一位编辑还能查到依据吗？</h2>
-    <p class="lead">我在本机打开这条模拟新闻，点开「12」，对照原句把「明年再开」改为「第三季度新开」。导出的核对记录里，改过的标题和商家原文都在。接手的人可以自己对照。</p>
-    <p class="scope-note">这次验证了从查原句、改标题到导出记录的完整操作。编辑查错能快多少、实际发稿能少出多少错，还没有测过。</p>
+    <p class="lead">本机试改后，导出的记录同时保留「第三季度新开 12 家店」和商家原文。</p>
+    <p class="scope-note">验证了核对和导出流程，未测查错速度和实际发稿错误率。</p>
     <div class="links"><a href="../newsroom/demo/index.html#figures">试改这条标题 ↗</a><a href="../newsroom/reviewed.json">看导出的核对记录 ↗</a></div>
   </div>
   <div class="fde-only">
     <h2>系统拦住了对旧版的批准，新版仍待审。</h2>
-    <p class="lead">我开了两个浏览器窗口。在编辑窗口把 12 家改成 120 家并保存，再回到仍显示 12 家的审稿窗口确认批准。系统发现版本号已变，拦住了对旧版的批准，提示「稿件已更新」。重新打开后，审稿人看到的是 120 家，新版仍待审。</p>
-    <p class="scope-note">本机测试中，旧窗口没有留下批准记录。这里验证的是批准是否对应读过的版本。120 家这个数字对不对，仍需编辑核实。</p>
+    <p class="lead">本机双窗口测试中，我把 12 改为 120，再批准旧稿。系统提示「稿件已更新」，新版仍待审。</p>
+    <p class="scope-note">旧窗口没留下批准记录。120 家是否属实，还得编辑核对。</p>
     <div class="links"><a href="../newsroom/index.html#versions">模拟双窗口审批 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/frontend/tests/revisions.cjs#L63-L83">浏览器测试代码 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/backend/tests/test_draft_revisions.py#L43-L60">保存结果检查 ↗</a></div>
   </div>
 </article>
 <article class="q" id="q5"><span id="recover"></span><div class="q-n"><span class="kicker">05　/　改写中断</span></div>
   <h2>AI 一直没回，编辑得从头再来吗？</h2>
-  <p class="pm-only lead">编辑已经挑过稿，系统也查过旧稿、找好了参考文章。我把这些进度保留下来。AI 连续三次没在规定时间内返回初稿，工作台就暂停，等编辑点重试。</p>
-  <p class="fde-only lead">我把读取来稿、查重、找参考文章和生成初稿分成四步，逐步保存结果。生成初稿连续三次超时后，系统暂停任务并记住停在哪一步。编辑点重试时，系统从生成初稿这一步继续。</p>
-  <p>我在本机模拟了连续超时。重试后，稿件最终进入人工审核。测试记录显示，系统只读了一次来稿，也只找了一次参考文章。</p>
+  <p class="pm-only lead">我保留了选稿和查重结果。AI 连续三次超时后，编辑能直接重试起草。</p>
+  <p class="fde-only lead">我逐步保存来稿、查重、范文和初稿。连续三次超时后暂停，重试从起草继续。</p>
+  <p>本机模拟超时后，重试成功进入人工审核。来稿和范文都只读了一次。</p>
   <div class="links"><a href="../newsroom/index.html#replay">看中断后如何继续 ↗</a><a class="fde-only" href="https://github.com/qjia0033-dev/editer/blob/main/backend/tests/test_workflow.py#L164-L174">查看超时测试代码 ↗</a></div>
 </article>
 <article class="q" id="q6"><span id="test"></span><span id="pilot"></span><div class="q-n"><span class="kicker">06　/　数字核对提醒</span></div>
   <h2>没写发布日期，也要提醒编辑吗？</h2>
-  <p class="lead">如果 AI 漏写了来稿中的数字，系统会提醒编辑核对。我用同一批 30 篇英文财经稿做了五轮改写测试。前两轮各有 1 篇触发提醒。</p>
-  <p>第三轮，我把发布日期也纳入核对。初稿只要省略发布日期，系统就会提醒编辑。这一轮有 28 篇触发提醒。之后我把日期与正文数字分开处理，初稿写了日期才核对日期。第四轮有 1 篇触发提醒，第五轮复测为 2 篇。</p>
-  <p>最后两轮各标出 4 个需要核对的数字。第四轮集中在 1 篇稿里，第五轮分布在 2 篇稿里，一篇 3 个，另一篇 1 个。</p>
-  <p class="scope-note">这里统计的是触发核对提醒的稿件数。我没有逐条判断提醒是否准确，不能据此推算错稿率、误报率或编辑节省的时间。</p>
+  <p class="lead">我用 30 篇英文财经稿做五轮测试。AI 漏写数字时提醒编辑，前两轮各提醒 1 篇。</p>
+  <p>第三轮连省略发布日期也提醒，触发了 28 篇。我改成写了日期才核对，后两轮分别提醒 1 篇、2 篇。</p>
+  <p>后两轮都标了 4 个数字。先集中在 1 篇里，复测时分散到 2 篇。</p>
+  <p class="scope-note">统计的是提醒篇数，未逐条判定误报，也没测编辑用时。</p>
   <details class="test-data" id="rounds">
     <summary>查看五轮测试数据和原始记录</summary>
-    <p>为什么第三轮要加查日期？第二轮有 5 篇初稿写对了发布日期，但程序只查来稿正文，找不到日期就要求重写。下表统计有多少篇稿件需要编辑核对数字。另一个图表统计有多少篇初稿无需重写就能交给编辑。是否发稿仍由编辑决定。</p>
+    <p>第二轮有 5 篇日期正确却被要求重写，所以我加了日期核对。下表统计提醒篇数，另图统计无需重写的篇数。</p>
     <table class="tbl">
       <thead><tr><th scope="col">每轮 30 篇</th><th scope="col">触发提醒的稿件</th><th scope="col">原始记录</th></tr></thead>
       <tbody>
@@ -138,31 +138,31 @@
   </details>
 </article>
 <article class="q" id="q7"><div class="q-n"><span class="kicker">07　/　操作与交付</span></div>
-<h2>从来稿到交稿，编辑看到了什么？</h2><p>网页试用提供预设初稿，可以核对原句、改标题并导出记录。下方的本机审稿录屏展示从查重到审核归档的过程。</p>
-      <figure class="fig"><img src="../v2/img/ev/news-review.webp" width="1586" height="992" alt="审稿台：右侧显示原文，方便编辑核对" loading="lazy"><figcaption><span>审稿台 · 点数字看原文</span><a href="../newsroom/demo/index.html#figures">试改一篇样稿 ↗</a></figcaption></figure>
+<h2>从来稿到交稿，编辑看到了什么？</h2><p>试改预设样稿，或看本机录屏里的查重、审核和归档。</p>
+      <figure class="fig"><a href="../newsroom/demo/index.html#figures"><img src="../v2/img/ev/news-figures.webp" width="1440" height="900" alt="初稿写明年再开 12 家，右侧来稿写第三季度新开 12 家" loading="lazy"></a><figcaption><span>审稿台 · 点数字看原文</span><a href="../newsroom/demo/index.html#figures">试改一篇样稿 ↗</a></figcaption></figure>
       <div class="figs">
-        <figure class="fig"><img src="../v2/img/ev/news-filter.webp" width="1440" height="900" alt="文章库筛选" loading="lazy"><figcaption><span>文章库 · 按来源挑稿</span><a href="../newsroom/demo/index.html#filter">打开 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/news-writing.webp" width="1440" height="960" alt="同一篇来稿，三种写法" loading="lazy"><figcaption><span>看同一篇新闻的三种写法</span><a href="../newsroom/demo/index.html#write/compare">打开 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/news-style.webp" width="1440" height="970" alt="风格库" loading="lazy"><figcaption><span>风格库 · 选一篇范文</span><a href="../newsroom/demo/index.html#voice">打开 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/news-selection.webp" width="1440" height="900" alt="选稿计时" loading="lazy"><figcaption><span>选稿计时 · 试用计划的小任务</span><a href="../newsroom/trial/index.html">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../newsroom/demo/index.html#filter"><img src="../v2/img/ev/news-filter.webp" width="1440" height="900" alt="文章库筛选" loading="lazy"></a><figcaption><span>文章库 · 按来源挑稿</span><a href="../newsroom/demo/index.html#filter">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../newsroom/demo/index.html#write/compare"><img src="../v2/img/ev/news-writing.webp" width="1440" height="960" alt="同一篇来稿，三种写法" loading="lazy"></a><figcaption><span>看同一篇新闻的三种写法</span><a href="../newsroom/demo/index.html#write/compare">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../newsroom/demo/index.html#voice"><img src="../v2/img/ev/news-style.webp" width="1440" height="970" alt="风格库" loading="lazy"></a><figcaption><span>风格库 · 选一篇范文</span><a href="../newsroom/demo/index.html#voice">打开 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../newsroom/trial/index.html"><img src="../v2/img/ev/news-selection.webp" width="1440" height="900" alt="选稿计时" loading="lazy"></a><figcaption><span>选稿计时 · 试用计划的小任务</span><a href="../newsroom/trial/index.html">打开 ↗</a></figcaption></figure>
       </div>
-    <div class="links"><a href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a href="../newsroom/walkthrough.mp4">看审稿台操作演示 ↗</a><a href="../proof.html">模拟一次误批 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/user-manual.md">查看编辑手册 ↗</a></div>
+    <div class="links"><a href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a href="../newsroom/walkthrough.mp4">看审稿台操作演示 ↗</a><a href="../index.html?role=fde#tour">试着批准旧稿 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/user-manual.md">查看编辑手册 ↗</a></div>
 </article>
-<div class="qj-stack q" id="stack"><strong>Newsroom AI　/　技术栈与分工</strong><dl><div><dt>课程原型</dt><dd>作为课程项目组长，我用 Make.com 接入 RSS 新闻源，用 Pinecone 检索相似报道和栏目范文，再由 Kimi 起草英文稿，写入 Google Sheets 供编辑复核。</dd></div><div><dt>独立开发</dt><dd>React 和 Vite 构建审稿界面，FastAPI 和 Pydantic 核对请求。原工作台用 JSON 保存稿件，SQLite 或 PostgreSQL 保存流程状态。系统在收到批准请求和保存审核结果前各核对一次版本号。</dd></div><div><dt>本地扩展</dt><dd>我用 LangGraph 串联查重、范文检索、写稿、数字核对、人工审核和归档。PostgreSQL 保存每步进度。用 Docker Compose 启动界面、接口、数据库和检索服务。</dd></div></dl><a href="../engineering/newsroom.html">看本机审稿录屏和实现 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">审稿台架构 ↗</a></div>
+<div class="qj-stack q" id="stack"><strong>Newsroom AI　/　技术栈与分工</strong><dl><div><dt>课程原型</dt><dd>Make.com 接入 RSS，Pinecone 检索报道和范文，Kimi 起草英文稿，Google Sheets 供编辑复核。</dd></div><div><dt>独立开发</dt><dd>React、Vite 做界面，FastAPI、Pydantic 校验请求。稿件存 JSON，流程状态存 SQLite 或 PostgreSQL。</dd></div><div><dt>本地扩展</dt><dd>LangGraph 串起查重、检索、起草、核对、审批和归档。PostgreSQL 保存进度，Docker Compose 启动服务。</dd></div></dl><a href="../engineering/newsroom.html">看本机审稿录屏和实现 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">审稿台架构 ↗</a></div>
   </div>
 </section>
 
 <section class="c-break" aria-label="江倩在校对">
   <canvas aria-hidden="true"></canvas>
-  <blockquote><span class="pm-only">「12 家已经开了，<br>明年开几家还没定。」<cite>点开数字，核对时间</cite></span><span class="fde-only">「稿件改过了，<br>就得请人重新看。」<cite>每次批准只对应一个版本</cite></span></blockquote>
+  <blockquote><span class="pm-only">「12 家已经开了，<br>明年开几家还没定。」<cite><a class="u" href="../newsroom/demo/index.html#figures">点开数字，核对时间 ↗</a></cite></span><span class="fde-only">「稿件改过了，<br>就得请人重新看。」<cite><a class="u" href="../index.html?role=fde#tour">试着批准旧稿 ↗</a></cite></span></blockquote>
 </section>
 
-<a class="c-next" href="jobatlas.html"><div><span class="kicker">下一个项目 · 02 / 03</span><span class="disp">JobAtlas →</span></div><img src="../v2/img/job-s.webp" alt="" loading="lazy"></a>
+<a class="c-next" href="jobatlas.html"><div><span class="kicker">下一个项目 · 02 / 03</span><span class="disp">JobAtlas →</span></div><img src="../v2/img/next-job.jpg" alt="JobAtlas 将客服访谈与面试题相连" loading="lazy"></a>
 <footer class="foot"><a href="../index.html#about">关于江倩 ↗</a><span>案例使用模拟来稿，评测数据来自测试记录</span><a class="u" href="../index.html">回到作品集</a></footer>
 
 <div class="zoom" aria-hidden="true"><div class="veil"></div><div class="shot"></div>
   <div class="viewer" role="dialog" aria-modal="true" aria-label="产品演示"><header><b class="v-name"></b><span class="v-note"></span><span class="sp"></span><a class="v-ext u" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a><button class="v-close u" type="button">关闭 ESC</button></header><div class="v-body"></div></div>
 </div>
 
-<script src="../v2/js/rigdata.js"></script><script src="../v2/js/rig.js"></script><script src="../v2/js/ui-live.js"></script><script src="../v2/js/zoom.js"></script><script src="../v2/js/case.js?v=first-tap"></script>
+<script src="../v2/js/rigdata.js"></script><script src="../v2/js/rig.js"></script><script src="../v2/js/ui-live.js?v=story03"></script><script src="../v2/js/zoom.js?v=story03"></script><script src="../v2/js/case.js?v=story03"></script>
 </body></html>

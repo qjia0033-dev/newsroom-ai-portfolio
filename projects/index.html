@@ -11,7 +11,7 @@
 <script src="v2/js/routes.js"></script>
 <link rel="stylesheet" href="v2/css/fonts.css">
 <link rel="stylesheet" href="v2/css/site.css">
-<link rel="stylesheet" href="v2/css/detail.css?v=20261222b">
+<link rel="stylesheet" href="v2/css/detail.css?v=story03">
 <link rel="stylesheet" href="v2/css/hiring.css">
 <link rel="stylesheet" href="v2/css/stack.css?v=20261222b"></head>
 <body>
@@ -42,15 +42,15 @@
       <div class="hero-sub">
         <span class="kicker"><span class="pm-only">AI 产品经理</span><span class="fde-only">产品 FDE</span> <i> / </i> 2027 届</span>
         <div class="pm-only">
-          <h2>编辑想先选稿，<br>AI 再动笔。</h2>
-          <p>我给编辑演示自动写稿时，他们想先比较几篇报道。我把选稿放在起草之前，还让编辑点一下数字就能核对原文。</p>
+          <h2>这 12 家店，<br>到底开了没有？</h2>
+          <p>我给编辑做了审稿台。点「12」，查原句。</p>
         </div>
         <div class="fde-only">
           <span class="role-line">Forward Deployed Engineer · 面向业务的产品工程师</span>
           <h2>编辑改了稿，<br>旧稿还能批吗？</h2>
-          <p>我向编辑演示了自动写稿原型，听完反馈后独立开发审稿台。稿件一改，审稿人就得重新看。</p>
+          <p>我按编辑反馈开发了审稿台。来试试批旧稿。</p>
         </div>
-        <div class="hero-actions"><a class="try-it" href="#tour"><span class="pm-only">试着核对一个数字</span><span class="fde-only">模拟一次误批</span> <span aria-hidden="true">↘</span></a><a class="cv-pm pm-only" href="pdf/江倩-AI产品经理-简历.pdf">产品简历 ↓</a><a class="cv-fde fde-only" href="pdf/江倩-FDE-简历.pdf">FDE 简历 ↓</a></div>
+        <div class="hero-actions"><a class="try-it" href="#tour"><span class="pm-only">核对这 12 家店</span><span class="fde-only">试着批准旧稿</span> <span aria-hidden="true">↘</span></a><a class="cv-pm pm-only" href="pdf/江倩-AI产品经理-简历.pdf">产品简历 ↓</a><a class="cv-fde fde-only" href="pdf/江倩-FDE-简历.pdf">FDE 简历 ↓</a></div>
       </div>
       <h1 class="hero-name" aria-label="Qian Jiang 江倩"><span class="disp">Qian</span><span class="disp">Jiang<em>.</em></span></h1>
       <div class="hero-meta">
@@ -72,14 +72,14 @@
     <div class="pressroom pm-only">
       <div class="lede">
         <h2>数字没错，<br>时间<span>写反了。</span></h2>
-        <p>原文和初稿里都有「12」。要知道店开了没有，得回到原句看时间。这里用预设初稿演示，改动不会发出去。</p>
+        <p>初稿和原文都有「12」。开店时间对吗？</p>
         <a href="newsroom/demo/index.html#figures" class="u">试改一篇样稿 ↗</a>
       </div>
       <div class="copydesk" id="press-pm">
         <div class="folio-row"><b>槟城商业通讯</b><span>模拟来稿 / 校样 01</span></div>
         <small id="copy-label">AI 初稿</small>
         <h3>家具商<span id="which-time">明年再开</span> <button type="button" id="twelve" aria-controls="original" aria-expanded="false">12</button> 家店</h3>
-        <p class="nudge">点一下带下划线的 12，查这句话的出处。</p>
+        <p class="nudge">点「12」查原句。</p>
         <div id="original" hidden>
           <small>来稿原文节选</small>
           <p><mark>第三季度，槟城一家家具商新开了 12 家门店。</mark>……管理层表示，公司明年计划继续扩张，具体开店数量尚未确定。</p>
@@ -92,7 +92,7 @@
     <div class="pressroom fde-only">
       <div class="lede">
         <h2>两个窗口，<br><span>两版稿件。</span></h2>
-        <p>先在编辑窗口把 12 改成 120，再到审稿窗口批准第一版。试试看，系统会让哪一版通过？这里不会真的发稿。</p>
+        <p>把 12 改成 120，再试着批准旧稿。</p>
         <a href="newsroom/index.html#versions" class="u">打开双窗口演示 ↗</a>
       </div>
       <div class="copydesk" id="press-fde">
@@ -105,19 +105,19 @@
     </div>
     <div class="evidence-note pm-only">
       <div><b>12</b><span>同一个数字<br>两种完全不同的报道</span></div>
-      <p>我在完整审稿台里改了这条样稿，再下载核对记录。记录里的标题已改为「第三季度新开 12 家店」，同时保留了商家的原话。下一位审稿人也能查到改稿依据。</p>
+      <p>导出的记录同时保留新标题和原文，下一位编辑也能核对。</p>
       <a class="u" download="新闻样稿-核对记录.json" href="newsroom/reviewed.json">下载这次核对记录 ↓</a>
     </div>
     <div class="evidence-note fde-only">
       <div><b>2</b><span>个窗口<br>同一篇稿件</span></div>
-      <p>我在本地用两个窗口测试。编辑保存新版后，审稿人点击批准旧稿，系统拒绝了这次操作。新版仍在待审列表，审稿人得重新打开它才能决定是否批准。</p>
+      <p>本机双窗口测试中，旧版批准被拦下，新稿仍待审。</p>
       <a class="u" href="newsroom/index.html#versions">看双窗口测试 ↗</a>
     </div>
-    <p class="boundary">在蒙纳士大学的课程项目里，我带队梳理了马来西亚商业媒体 BMI 的采编流程。分析工时后，我统筹撰写商业论证报告，设计 AI 辅助起草试点，并用 Make.com 搭建原型。编辑看过演示后提出想先选稿。课后，我独立开发了审稿台，用模拟稿测试了选稿、核对和审批。</p>
+    <p class="boundary">我带队和马来西亚商业媒体 BMI 核对工时，统筹商业论证，用 Make.com 搭原型。编辑想先选稿，我课后独立开发了审稿台。</p>
     <nav class="paths" aria-label="按项目浏览">
-      <a href="#news"><small>01 / 独立开发</small><b>Newsroom AI</b><span><span class="pm-only">从编辑需求到原型 ↘</span><span class="fde-only">从自动化到审稿台 ↘</span></span></a>
-      <a href="#job"><small>02 / 个人项目</small><b>JobAtlas</b><span><span class="pm-only">从选岗到面试 ↘</span><span class="fde-only">按岗位诊断简历 ↘</span></span></a>
-      <a href="#radar"><small>03 / 团队项目</small><b>Radar Pantai</b><span><span class="pm-only">从原型到产品发布 ↘</span><span class="fde-only">前端开发与验收 ↘</span></span></a>
+      <a href="#news"><small>01 / 独立开发</small><b>Newsroom AI</b><span><span class="pm-only">查标题里的时间 ↘</span><span class="fde-only">看改稿如何复核 ↘</span></span></a>
+      <a href="#job"><small>02 / 个人项目</small><b>JobAtlas</b><span><span class="pm-only">练一道客服访谈题 ↘</span><span class="fde-only">看面试题的依据 ↘</span></span></a>
+      <a href="#radar"><small>03 / 团队项目</small><b>Radar Pantai</b><span><span class="pm-only">去莫里布查物种 ↘</span><span class="fde-only">核对海滩评分 ↘</span></span></a>
     </nav>
   </section>
 
@@ -132,19 +132,19 @@
         <span class="kicker"><b>01</b> 课程项目组长 <span class="g">/</span> 课后独立开发</span>
         <h3 class="disp">Newsroom <br>AI</h3>
         <div class="pm-only">
-          <h4>哪些稿子值得写，<br>编辑想自己选。</h4>
-          <p class="body">同一条新闻，第二篇报道可能多了新消息。我让系统标出相似稿，编辑对照原文、选好稿件后，AI 才动笔。</p>
+          <h4>「明年再开」这四个字，<br>原文里有吗？</h4>
+          <p class="body">我把数字连回原句，编辑能对照着改标题。</p>
 
         </div>
         <div class="fde-only">
           <h4>编辑改了稿，<br>旧稿还能批吗？</h4>
-          <p class="body">演示自动写稿原型后，我按编辑反馈独立开发了选稿和审批功能。双窗口测试中，编辑一保存新版，另一窗口就不能再批准旧稿。</p>
+          <p class="body">我让系统在批准前再核一次版本号。</p>
 
         </div>
         <div class="ctas">
-          <a class="btn lime" href="case/newsroom.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <button class="tl" type="button" data-open="news">试改一篇样稿 ↗</button>
-          <a class="tl" href="engineering/newsroom.html#recording">看本机审稿录屏</a>
+          <a class="btn lime" href="case/newsroom.html#pm"><span class="pm-only">为何先选稿</span><span class="fde-only">看版本核对</span> →</a>
+          <button class="tl" type="button" data-open="news">改开店时间 ↗</button>
+          <a class="tl" href="engineering/newsroom.html#recording">审稿录屏</a>
         </div>
       </article>
 
@@ -152,19 +152,19 @@
         <span class="kicker"><b>02</b> AI 求职助手 <span class="g">/</span> 独立设计与开发</span>
         <h3 class="disp">Job<br>Atlas</h3>
         <div class="pm-only">
-          <h4>哪些岗位适合我？<br>简历该怎么改？</h4>
-          <p class="body">我把岗位推荐和简历评分分开。本机版会比对职位原文，追问简历没写清的经历。本人确认改写后，再用这份简历练面试。</p>
+          <h4>访谈了 8 位客服，<br>为什么先解决退款问题？</h4>
+          <p class="body">我把岗位要求和模拟简历连成一道面试题。</p>
 
         </div>
         <div class="fde-only">
-          <h4>同一份简历，<br>换个岗位怎么问？</h4>
-          <p class="body">我用 LangGraph.js 串起评分、追问和改写。缺少依据时，流程停下来等本人补充。确认后重新评分，再按岗位和简历出题。</p>
+          <h4>这道面试题，<br>依据是哪段经历？</h4>
+          <p class="body">本机版先找简历依据，缺少细节就追问。</p>
 
         </div>
         <div class="ctas">
-          <a class="btn lime" href="case/jobatlas.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <a class="tl" href="engineering/jobatlas.html#recording" aria-label="看从简历原句生成面试题的本机录屏">看出题录屏 ↗</a>
-          <button class="tl" type="button" data-open="job">试答 · 刷新清空 ↗</button>
+          <a class="btn lime" href="case/jobatlas.html#pm"><span class="pm-only">换岗看评分</span><span class="fde-only">看评分流程</span> →</a>
+          <a class="tl" href="engineering/jobatlas.html#recording" aria-label="看从简历原句生成面试题的本机录屏">出题录屏 ↗</a>
+          <button class="tl" type="button" data-open="job">试答客服题 ↗</button>
         </div>
       </article>
 
@@ -172,17 +172,17 @@
         <span class="kicker"><b>03</b> 马来西亚净滩地图 <span class="g">/</span> 团队项目</span>
         <h3 class="disp">Radar <br>Pantai</h3>
         <div class="pm-only">
-          <h4>我画了原型，<br>也写了第一版前端。</h4>
-          <p class="body">我用 Figma 设计选点和上报流程，开发首版手机端和电脑端页面，接通上报接口。后来带队验收，参与制作海报，写脚本并剪辑产品视频。</p>
+          <h4>选好莫里布海滩，<br>附近可能有哪些鱼？</h4>
+          <p class="body">我设计物种图层，团队把它接进垃圾分布图。</p>
         </div>
         <div class="fde-only">
-          <h4>从拍照上报，<br>到清理后复核。</h4>
-          <p class="body">我用 Figma 设计上报流程，完成首版前端和接口联调。带队测试时，我们发现旧报告仍影响海滩评分。团队修正后，我和组员用模拟数据复测。</p>
+          <h4>海滩上的垃圾清走了，<br>地图还算旧报告吗？</h4>
+          <p class="body">团队修正后，模拟复测确认旧报告不再计分。</p>
         </div>
 
         <div class="ctas">
-          <a class="btn lime" href="case/radar-pantai.html#pm"><span class="pm-only">看怎么解决</span><span class="fde-only">看实现与测试</span> →</a>
-          <button class="tl" type="button" data-open="radar">试看地图 ↗</button>
+          <a class="btn lime" href="case/radar-pantai.html#pm"><span class="pm-only">两图如何合一</span><span class="fde-only">看评分复测</span> →</a>
+          <button class="tl" type="button" data-open="radar">从地图选点 ↗</button>
           <a class="tl" href="radar-pantai/index.html#film">海报与视频 ↗</a>
         </div>
       </article>
@@ -199,9 +199,9 @@
   <section class="paper sec" id="experience" aria-label="工作经历">
     <div class="sec-head rv"><span class="kicker g">工作经历与教育</span><h2 class="disp">Work <span class="ital">history</span></h2></div>
     <div class="xp">
-<div class="xp-row rv"><div><h3>京东京造</h3><span class="kicker">数据分析实习生 · 2026.06–08</span></div><h4>老顾客回购减少，<br>给每个人同样的折扣划算吗？</h4><div><p>我用 SQL 跟踪经营指标，按品类重合度分析老顾客的复购变化，找出受竞品促销影响更大的客群。</p><p>结合消费频次、客单价和品类偏好，我用逻辑回归预测不同折扣下的购买概率，再按预期订单收入推荐折扣。</p><p>A/B 实验中，按收到优惠的人数计算，个性化推荐组的人均订单收入高于两个统一折扣组，30 日复购率高于其中的常规折扣组。</p></div></div>
-<div class="xp-row rv"><div><h3>汇捷通展览</h3><span class="kicker">数据分析 · 2022.08–2024.03</span></div><h4>从报名到进场，<br>哪个渠道带来了观众？</h4><div><p>我把广告线索、邀约、登记、购票和签到串起来，按实际到场人数重新比较渠道成本。</p><p>朋友圈带来的线索多，但带来一位到场观众的成本远高于抖音。我推动预算向抖音倾斜，并定向邀约高意向观众。</p><p>调整后，预登记到场率上升，单个到场观众的获取成本下降。</p></div></div>
-      <div class="xp-row rv"><div><h3>蒙纳士大学</h3><span class="kicker">马来西亚校区 · 2024.10–2027.04</span></div><h4>商业信息系统硕士</h4><div><p>课程涵盖数据库与 SQL、商业智能、系统分析与设计。课程项目中，我与团队向马来西亚商业媒体 BMI 演示了原型。</p><small>英语 · IELTS 7.0</small></div></div>
+<div class="xp-row rv"><div><h3>京东京造</h3><span class="kicker">数据分析实习生 · 2026.06–08</span></div><h4>老顾客回购减少，<br>给每个人同样的折扣划算吗？</h4><div><p>我用 SQL 找出受竞品促销影响较大的老客。</p><p>用逻辑回归估算购买概率，按预期订单收入推荐折扣。</p><p>A/B 实验中，推荐组人均订单收入高于两组统一折扣，30 日复购率高于常规折扣组。</p></div></div>
+<div class="xp-row rv"><div><h3>汇捷通展览</h3><span class="kicker">数据分析 · 2022.08–2024.03</span></div><h4>从报名到进场，<br>哪个渠道带来了观众？</h4><div><p>我把广告线索追到签到，按实际到场人数算成本。</p><p>抖音获客成本更低。我推动预算转向抖音，定向邀约高意向观众。</p><p>预登记到场率上升，单人到场成本下降。</p></div></div>
+      <div class="xp-row rv"><div><h3>蒙纳士大学</h3><span class="kicker">马来西亚校区 · 2024.10–2027.04</span></div><h4>商业信息系统硕士</h4><div><p>数据库与 SQL、商业智能、系统分析与设计。</p><small>英语 · IELTS 7.0</small></div></div>
       <div class="xp-row rv"><div><h3>上海外国语大学贤达经济人文学院</h3><span class="kicker">2020.09–2022.06</span></div><h4>管理学学士</h4><p>本科</p></div>
     </div>
   </section>
@@ -210,8 +210,8 @@
     <div class="about-pin">
       <div class="about-copy rv">
         <h2 class="disp">Hello,<br>I'm Qian.</h2>
-        <p class="pm-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业，求职方向是 AI 产品经理。我跟编辑梳理过写稿流程，也用 Figma 画过净滩地图，再把原型做成手机和电脑上能用的网页。发布时，我把操作过程剪成了两分钟的产品视频。</p>
-        <p class="fde-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业，求职方向是产品 FDE（Forward Deployed Engineer）。我能跟业务人员梳理需求，用自动化原型验证想法，再独立开发软件。在净滩项目中，我还负责首版前端、接口联调和后续验收。</p>
+        <p class="pm-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我和编辑梳理过采编流程，也为净滩平台画过 Figma 原型、写过前端、剪过产品视频。</p>
+        <p class="fde-only">我是江倩，蒙纳士大学商业信息系统硕士，2027 年 4 月毕业。我能和客户梳理需求，搭出自动化原型，再独立开发软件。</p>
         <div class="about-links"><a href="pdf/江倩-AI产品经理-简历.pdf"><span>AI 产品经理简历</span><span>PDF ↓</span></a>
           <a href="pdf/江倩-FDE-简历.pdf"><span>FDE 简历</span><span>PDF ↓</span></a>
           <a href="https://github.com/qjia0033-dev"><span>GitHub · qjia0033-dev</span><span>↗</span></a>
@@ -231,9 +231,9 @@
 
 <script src="v2/js/rigdata.js"></script>
 <script src="v2/js/rig.js"></script>
-<script src="v2/js/ui-live.js"></script>
-<script src="v2/js/zoom.js"></script>
+<script src="v2/js/ui-live.js?v=story03"></script>
+<script src="v2/js/zoom.js?v=story03"></script>
 <script src="v2/js/try.js"></script>
-<script src="v2/js/site.js?v=20261222b"></script>
+<script src="v2/js/site.js?v=story03"></script>
 </body>
 </html>

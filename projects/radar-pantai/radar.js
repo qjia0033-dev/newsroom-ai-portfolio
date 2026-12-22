@@ -1,9 +1,6 @@
 const movie=document.getElementById('radarFilm')
 const chapters=[...document.querySelectorAll('button[data-start]')]
-if(new URLSearchParams(location.search).get('from')==='try'){
-  document.querySelector('#mapCase').href='../try/#pm-radar'
-  for(const id of ['portfolioBack','home']) document.getElementById(id).href='../try/'
-}
+const confirmChapter=document.getElementById('confirm-step')
 function update(){
   const current=chapters.filter(button=>Number(button.dataset.start)<=movie.currentTime).pop()
   for(const button of chapters){
@@ -11,24 +8,25 @@ function update(){
     else button.removeAttribute('aria-current')
   }
 }
-function cue(time,play){
-  movie.currentTime=time
+function cue(button,play){
+  movie.currentTime=Number(button.dataset.start)
   if(play)movie.play().catch(()=>movie.focus())
-  document.querySelector('#film').scrollIntoView({block:'start'})
+  movie.scrollIntoView({block:'center'})
 }
 function check(){
-  if(location.hash==='#confirm'){
+  if(location.hash!=='#confirm')return
+  if(movie.readyState<1){
+    movie.addEventListener('loadedmetadata',()=>{
+      if(location.hash==='#confirm')cue(confirmChapter,false)
+    },{once:true})
     movie.preload='metadata'
-    if(movie.readyState<1)movie.addEventListener('loadedmetadata',()=>{if(location.hash==='#confirm')cue(75,false)},{once:true})
-    else cue(75,false)
-    document.getElementById('film').scrollIntoView({block:'start'})
-  }
+  }else cue(confirmChapter,false)
 }
-for(const button of chapters)button.addEventListener('click',()=>cue(Number(button.dataset.start),true))
+for(const button of chapters)button.addEventListener('click',()=>cue(button,true))
 for(const a of document.querySelectorAll('a[href="#confirm"]'))a.addEventListener('click',event=>{
   event.preventDefault()
   if(location.hash!=='#confirm') history.pushState(null,'','#confirm')
-  cue(75,true)
+  cue(confirmChapter,true)
 })
 movie.addEventListener('timeupdate',update)
 window.addEventListener('hashchange',check)

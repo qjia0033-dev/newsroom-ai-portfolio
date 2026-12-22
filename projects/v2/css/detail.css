@@ -238,3 +238,14 @@ html[data-menu] .bar{color:var(--bone);background:var(--ink)}
 @media(min-width:901px) and (max-width:1150px){
  body[data-case] .bar .nav{font-size:10px;gap:12px}
 }
+
+/* The circle points to the same item in the phone preview and on the case page. */
+.lab .ph,.proto .ph{box-sizing:content-box}
+#morib{display:block;scroll-margin-top:82px}
+.lab .ph img,.proto .ph img{object-fit:contain}
+.lab .ph .map-step{position:absolute;width:21%;min-width:40px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:transparent;border:2px solid var(--lime);box-shadow:0 0 0 1px #141b18;cursor:pointer}
+.map-step:focus-visible{outline:3px solid #111;outline-offset:3px}
+.fig>a{display:block}
+.fig>a:focus-visible,.fig>a:hover{outline:2px solid currentColor;outline-offset:2px}
+.c-next .disp{font-size:min(10vw,175px)}
+@media(max-width:900px){.c-next .disp{font-size:12vw}}

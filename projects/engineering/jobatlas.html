@@ -4,28 +4,28 @@
 <link rel="stylesheet" href="../v2/css/fonts.css"><link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"><link rel="stylesheet" href="engine.css"></head><body>
 <header><a href="../index.html?role=fde#engineering"><b>QJ</b> 江倩　/　工程实践</a><a href="../case/jobatlas.html#fde">← JobAtlas 案例</a></header>
 <main><div class="lead"><div><div class="eyebrow">02　/　JobAtlas　·　从简历原句生成追问</div><h1>先核对职位要求，<br>再问到具体经历。</h1></div>
-<div><p>岗位库负责找机会，对话助手负责核对简历和追问。我把出题做成可单独测试的环节，能从每道题回到简历原句。</p><a href="../case/jobatlas.html#fde-q2">切换岗位看对话示例 ↗</a><a href="#stack">查看技术栈 ↓</a><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/jobatlas.md">架构与数据流 ↗</a></div></div>
+<div><p>我把岗位要求和简历经历连起来，让每道面试题都能查到出题依据。</p><a href="../case/jobatlas.html#fde-q2">切换岗位看对话示例 ↗</a><a href="#stack">查看技术栈 ↓</a><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/jobatlas.md">架构与数据流 ↗</a></div></div>
 <figure id="recording"><video controls playsinline preload="metadata" aria-label="本机出题录屏，演示核对经历、生成追问与导出" src="jobatlas.mp4" poster="jobatlas-task.png"></video><figcaption><b>本机出题录屏　/　核对简历原句、生成追问与导出</b><a href="jobatlas.mp4">打开原视频 ↗</a></figcaption></figure>
-<ol><li><b>01</b>选岗位要求</li><li><b>02</b>查找对应经历</li><li><b>03</b>生成问题与追问</li><li><b>04</b>确认简历原句</li><li><b>05</b>导出练习题</li></ol>
+<ol><li><b>01</b>填入岗位要求</li><li><b>02</b>选择模拟简历</li><li><b>03</b>生成问题与追问</li><li><b>04</b>确认简历原句</li><li><b>05</b>导出练习题</li></ol>
 <div class="spread"><div>
 <section class="entry"><small>01　／　岗位匹配与对话</small><h2>信息不够，先问本人。</h2>
-<p>本机版先按求职方向、技能、专业和城市推荐岗位。用户选岗后，助手用 Qwen2.5 对照招聘原文和简历，分别评估技能（40%）、经历（40%）和教育背景（20%）。缺少岗位原文时先请用户补充，暂不评分。</p>
-<p>我用 LangGraph.js 编排诊断和追问，信息不足时暂停。用户确认新事实后重算，再逐条确认改写。我用模拟模型和内存检查点测试了暂停、恢复和修改确认等流程，18 项通过。</p>
+<p>本机版按方向、技能、专业和城市推荐岗位。选岗后，Qwen2.5 对照招聘原文评分，技能占 40%、经历占 40%、教育占 20%。缺原文则暂停评分。</p>
+<p>我让助手先追问，再重算分数，改写前逐条征得确认。用模拟模型和内存检查点测试暂停、恢复等流程，18 项通过。</p>
 </section>
 <section class="entry"><small>02　／　面试练习</small><h2>题目跟着哪份简历走？</h2>
-<p>助手用选定的职位描述和投递简历生成面试题，再按申请、简历版本和题目保存回答。浏览器实测，第一题答完、第二题写到一半，把申请标为「已投递」再刷新，第二题还能继续写。</p>
-<p><a href="../case/jobatlas.html#fde-q3">看录屏 · 刷新后继续写第二题 ↗</a>　录屏里的完整版把草稿保存在当前浏览器。</p>
-<p><a href="../jobs/demo/JobAtlas.html#preparation">试答一道题 · 刷新清空 ↗</a>　网页试用只提供模拟资料。</p>
+<p>我按申请保存简历、题目和草稿。浏览器实测，第二题写到一半，标记「已投递」再刷新，仍能续写。</p>
+<p><a href="../case/jobatlas.html#fde-q3">看录屏 · 刷新后继续写第二题 ↗</a>　完整版草稿存在当前浏览器。</p>
+<p><a href="../jobs/demo/JobAtlas.html#preparation">打开面试练习 ↗</a>　点「开始练习」。试用版用模拟资料，刷新后清空。</p>
 </section>
 <section class="entry"><small>03　／　面试出题</small><h2>每道追问都能查到简历原句吗？</h2>
-<p>我单独开发了一个出题工具。它从选中的模拟简历里查找对应经历，给每道题附上原句。比如，简历写了「按周统计成交金额」，不能据此断定求职者做过销售预测。</p>
-<p>审核人可以更换原句，系统只接受本次查到的引用编号。导出文件保留修改前后的题目和依据。工具只用模拟资料，不会向招聘网站投递。</p>
+<p>我开发的出题工具为每题附上简历原句。「按周统计成交金额」不能证明做过销售预测。</p>
+<p>审核人可改选本次检索到的原句。导出保留修改前后的题目和依据。只用模拟资料，不会投递。</p>
 </section>
 </div><aside class="notes" id="ranking"><small>独立离线测试　/　BGE-M3 模型排序</small><h2>排在第一的经历，一定符合要求吗？</h2>
-<p>我用 7 份模拟简历测试，每份有 5 段经历。BGE-M3 只在指定简历里排序。针对 42 条有简历依据的岗位要求，模型都把正确经历排在第一。</p>
-<p>另有 14 条要求缺少简历依据。不设分数门槛时，模型仍给每条要求推荐了经历，所以出题前要核对引用。</p>
-<p>这次只测模型排序。录屏里的出题工具结合关键词和向量检索，用 Qwen 出题。网页试用按关键词找经历，<a href="../case/jobatlas.html#fde-q6">另看两版关键词规则的测试结果 ↗</a></p>
+<p>我用 7 份模拟简历测试，每份 5 段经历。42 条有依据的要求，模型都把对应经历排在首位。</p>
+<p>另有 14 条缺少依据。不设分数门槛时，模型仍为每条推荐了经历。</p>
+<p>这里只测排序。录屏结合关键词和向量检索，用 Qwen 出题。网页试用只按关键词找经历。<a href="../case/jobatlas.html#fde-q6">另看两版关键词规则的测试结果 ↗</a></p>
 <a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/retrieval/EMBEDDINGS.md">看模型排序测试 ↗</a>　<a href="../case/jobatlas.html#pm-q5">看手动搜索测试 ↗</a>　<a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/retrieval/REPORT.md#jobatlas">看混合检索测试 ↗</a>　<a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/evaluation.md">看出题测试 ↗</a></aside></div>
-<div class="qj-stack" id="stack"><strong>JobAtlas　/　技术栈与分工</strong><dl><div><dt>简历助手</dt><dd>Node.js 和 LangGraph.js 编排简历诊断和岗位准备。用户补充事实后重新分析，改写建议逐条确认。PostgreSQL 的 PostgresSaver 保存流程进度。</dd></div><div><dt>浏览器端</dt><dd>JavaScript 和 PDF.js 读取简历，BM25 检索经历，D3.js 画出问题与原句的关系。用 localStorage 按申请保留投递副本和答案，Playwright 验证刷新后可以续写。</dd></div><div><dt>本地扩展</dt><dd>我用 FastAPI 接收岗位要求，在一份模拟简历里查找经历。Python 版 LangGraph 串联出题、核对引用和导出。审核人可更换引用，导出文件保留修改前后的内容。这个扩展和原工作区分开运行。</dd></div></dl><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/tree/main/fieldkit">工作流源码 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">简历工作流 ↗</a></div>
-<div class="monitor"><figure><a href="jobatlas-monitor.png"><img src="jobatlas-monitor.png" loading="lazy" alt="本机任务监控截图，点开原图"></a><figcaption>本机任务记录　/　可点开查看原图</figcaption></figure><div><small>运行记录</small><h2>这次生成经过了哪些步骤？</h2><p>点开任务，可以查到使用的模型、提示词版本、引用和每步耗时。这里也记录了模拟异常和重复演示，不能据此估算真实用户数或上线后的故障率。</p><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/operations.md">部署与恢复手册 ↗</a></div></div></main>
+<div class="qj-stack" id="stack"><strong>JobAtlas　/　技术栈与分工</strong><dl><div><dt>简历助手</dt><dd>我用 Node.js 和 LangGraph.js 串联简历诊断与追问，PostgresSaver 把进度保存到 PostgreSQL。</dd></div><div><dt>浏览器端</dt><dd>JavaScript 和 PDF.js 读取简历，BM25 找经历，D3.js 展示题目与原句的联系。localStorage 存投递副本和答案，Playwright 验证续写。</dd></div><div><dt>本地扩展</dt><dd>独立运行的出题工具用 FastAPI 接收岗位要求，Python 版 LangGraph 串联检索、出题、核对引用和导出。</dd></div></dl><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/tree/main/fieldkit">工作流源码 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">简历工作流 ↗</a></div>
+<div class="monitor"><figure><a href="jobatlas-monitor.png"><img src="jobatlas-monitor.png" loading="lazy" width="1600" height="1587" style="aspect-ratio:auto" alt="放大查看本机出题任务列表"></a><figcaption>本机出题任务列表　/　点图放大</figcaption></figure><div><small>运行记录</small><h2>这道 SQL 面试题是怎么生成的？</h2><p>录屏可查出题模型、提示词版本和每步耗时。</p><p>含重复演示和模拟异常，不能据此推算用户数或线上故障率。</p><a href="jobatlas.mp4#t=98">01:38 · 看这次运行记录 ↗</a>　<a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/operations.md">部署与恢复手册 ↗</a></div></div></main>
 <footer><a href="../index.html?role=fde#engineering">全部项目</a><a href="newsroom.html">Newsroom AI →</a></footer></body></html>

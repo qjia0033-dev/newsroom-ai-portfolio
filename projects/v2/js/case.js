@@ -39,11 +39,6 @@
   $$('.q').forEach(q => qio.observe(q));
 
   /* ---- characters ---- */
-  const DEMO = {
-    news: { title: 'Newsroom AI · 样稿', note: '预设初稿 · 试改不会发稿', url: '../newsroom/demo/index.html#figures' },
-    job: { title: 'JobAtlas · 试用', note: '模拟资料 · 刷新后清空', url: '../jobs/demo/JobAtlas.html#preparation' },
-    radar: { title: 'Radar Pantai · 截图示例', note: '按提示点选，右侧可打开团队网站', ext: 'https://team04-marine-observation-frontend.onrender.com/map', proto: true }
-  };
   const ptr = { x: innerWidth / 2, y: innerHeight / 3, t: -9 };
   addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now() / 1000; }, { passive: true });
   const rigs = [];
@@ -69,8 +64,8 @@
   mount('.c-hero', CASE, { live: LIVE[CASE], hero: true, mobileCrop: .58 }).then(r => {
     if (!r || !r.ch.d.screen) throw new Error('演示画面未就绪');
     const hot = $('.c-hero .hot');
-    const open = () => { const d = DEMO[CASE]; QJZoom.open({ name: CASE, title: d.title, note: d.note, url: d.url, ext: d.ext || d.url, w: r.live.w, h: r.live.h, source: r.live.canvas, proto: d.proto ? () => QJZoom.radarProto('../') : null, quad: () => { const b = r.wrap.getBoundingClientRect(); return r.ch.screenQuad().map(p => { const c = r.st.toCss(CASE, p); return [c[0] + b.left, c[1] + b.top]; }); } }); };
-    hot.addEventListener('click', open); hot.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();open()} });
+    const open = event => { const d = QJLive.demo(CASE, '../', event ? r.live.step : 0); QJZoom.open({ name: CASE, title: d.title, note: d.note, url: d.url, ext: d.ext || d.url, w: r.live.w, h: r.live.h, source: r.live.canvas, proto: d.proto, quad: () => { const b = r.wrap.getBoundingClientRect(); return r.ch.screenQuad().map(p => { const c = r.st.toCss(CASE, p); return [c[0] + b.left, c[1] + b.top]; }); } }); };
+    hot.addEventListener('click', open); hot.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();open(e)} });
     r.hot = hot;
     // The first frame supplies the screen geometry for the zoom transition.
     r.onFirstFrame = () => {
@@ -105,9 +100,9 @@
       const pActive = now / 1000 - ptr.t < 1.6;
       const ctl = { action: reduce ? 0 : act, pointerActive: pActive, pointer: st.toPlate(name, ptr.x - b.left, ptr.y - b.top), gazeGain: reduce ? .5 : 1 };
       if (name === 'radar') ctl.wind = .8;
-      if (r.live && !pActive) { const tg = r.live.target(st.time); if (tg) { const pp = ch.uiPoint(tg[0], tg[1]); ctl.target = ch.d.screenStatic ? pp : ch.devicePoint(pp); } }
+      if (r.live && !pActive) { const tg = r.live.target(reduce ? 0 : st.time); if (tg) { const pp = ch.uiPoint(tg[0], tg[1]); ctl.target = ch.d.screenStatic ? pp : ch.devicePoint(pp); } }
       ch.update(dt, ctl);
-      if (r.live && (r.lt = (r.lt || 0) + dt) > 1 / 30) { r.lt = 0; r.live.draw(st.time); st.setUI(name, r.live.canvas); }
+      if (r.live && (r.lt = (r.lt || 0) + dt) > 1 / 30) { r.lt = 0; r.live.draw(reduce ? 0 : st.time); st.setUI(name, r.live.canvas); }
       st.render(name);
       if (r.onFirstFrame) {
         r.onFirstFrame();
@@ -143,8 +138,16 @@
   const rl = $('#lab-layers');
   if (rl) {
     const imgs = rl.querySelectorAll('.ph img'), btns = rl.querySelectorAll('[data-step]'), cap = rl.querySelector('.cap');
-    const CAP = ['海滩地图，已打开「海洋生物」开关：垃圾等级和沿岸生物在同一张图上。', '选中莫里布海滩：中间是垃圾等级，周围是附近可能出现的物种。', '点一种生物，读到它的介绍，还可以问 AI。'];
+    const CAP = ['点黄色的莫里布海滩。','黄色表示垃圾量中等。点左下角的小丑鱼。','这是小丑鱼的资料。点左上角回地图。'];
     const go = i => { imgs.forEach((im, k) => im.style.opacity = k === i ? 1 : 0); btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); cap.textContent = CAP[i]; };
-    btns.forEach((b, i) => b.addEventListener('click', () => go(i))); go(0);
+    const marker=rl.querySelector('.map-step');
+    function select(i){
+      go(i);
+      const {at,tip}=QJLive.beach[i];
+      marker.style.left=at[0]*100+'%';marker.style.top=at[1]*100+'%';
+      marker.setAttribute('aria-label',tip);marker.onclick=()=>select((i+1)%btns.length);
+      imgs.forEach((img,k)=>img.setAttribute('aria-hidden',String(k!==i)));
+    }
+    btns.forEach((b, i) => b.addEventListener('click', () => select(i))); select(['morib','q3'].includes(m?.[2] || h) ? 1 : 0);
   }
 })();

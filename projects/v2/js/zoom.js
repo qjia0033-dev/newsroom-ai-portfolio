@@ -78,17 +78,21 @@
   addEventListener('resize', () => { if (state && !state.closing) { const r = layoutViewer(); shot.style.transform = m3d(state.w, state.h, rectQuad(r, state.w, state.h, !!state.proto)); } });
 
   /* Radar Pantai phone prototype, built from the real app screens */
-  function radarProto(base) {
+  function radarProto(base, start) {
     const wrap = document.createElement('div'); wrap.className = 'proto';
-    wrap.innerHTML = `<div class="ph"><img alt="Radar Pantai 海滩地图"><button type="button" aria-label=""></button></div><p></p>`;
+    wrap.innerHTML = '<div class="ph"><img><button type="button"></button></div><p aria-live="polite"></p>';
     const img = wrap.querySelector('img'), btn = wrap.querySelector('button'), cap = wrap.querySelector('p');
-    const S = [
-      { src: 'scenes/RadarPantai.png', at: [.575, .71], tip: '1 / 3 · 「海洋生物」已打开。点莫里布海滩（Pantai Morib）。' },
-      { src: 'radar-pantai/morib.png', at: [.33, .545], tip: '2 / 3 · 中间是垃圾等级，周围是可能出现的物种。点小丑鱼。' },
-      { src: 'radar-pantai/fish.png', at: [.13, .05], tip: '3 / 3 · 物种介绍和可以问 AI 的问题。点左上角返回地图。' }];
-    let i = 0;
-    const show = () => { const s = S[i]; img.src = base + s.src; btn.style.left = s.at[0] * 100 + '%'; btn.style.top = s.at[1] * 100 + '%'; btn.setAttribute('aria-label', s.tip); cap.textContent = s.tip + '　（团队网站截图 · 地图数据 © OpenStreetMap）'; };
-    btn.addEventListener('click', () => { i = (i + 1) % S.length; img.style.opacity = '0'; setTimeout(() => { show(); img.style.opacity = '1'; }, 160); });
+    const steps = QJLive.beach;
+    let i=start;
+    function show(){
+      const s=steps[i];
+      img.src=base+'v2/img/ui/'+s.file+'.webp'; img.alt=s.alt;
+      btn.style.left=s.at[0]*100+'%'; btn.style.top=s.at[1]*100+'%';
+      const tip=(i+1)+' / '+steps.length+' · '+s.tip;
+      btn.setAttribute('aria-label',tip);
+      cap.textContent=tip+'　（团队截图 · 地图数据 © OpenStreetMap）';
+    }
+    btn.addEventListener('click',()=>{i=(i+1)%steps.length;show()});
     show(); return wrap;
   }
 

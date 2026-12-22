@@ -112,23 +112,18 @@
   const heroPin = $('.hero-pin');
   const panels = $$('.panel'), idxLinks = $$('.index a'), hot = $('.hot'), frame = $('.screen-frame'), tapme = $('.tapme'), cursor = $('.cursor');
   const NAMES = ['news', 'job', 'radar'];
-  const DEMO = {
-    news: { title: 'Newsroom AI · 样稿', note: '预设初稿 · 试改不会发稿', url: 'newsroom/demo/index.html#figures' },
-    job: { title: 'JobAtlas · 试用', note: '模拟资料 · 刷新后清空', url: 'jobs/demo/JobAtlas.html#preparation' },
-    radar: { title: 'Radar Pantai · 截图示例', note: '按提示点选，右侧可打开团队网站', ext: 'https://team04-marine-observation-frontend.onrender.com/map', proto: true }
-  };
   let current = 'hero', hovering = false;
-  function openDemo(name) {
+  function openDemo(name, fromScreen = false) {
     if (QJZoom.busy || !live[name]) return;
-    const ch = stage.chars[name], L = live[name], d = DEMO[name];
+    const ch = stage.chars[name], L = live[name], d = QJLive.demo(name, '', fromScreen ? L.step : 0);
     QJZoom.open({
       name, title: d.title, note: d.note, url: d.url, ext: d.ext || d.url, w: L.w, h: L.h, source: L.canvas,
-      proto: d.proto ? () => QJZoom.radarProto('') : null,
+      proto: d.proto,
       quad: () => ch.screenQuad().map(p => stage.toCss(name, p))
     });
   }
-  hot.addEventListener('click', () => openDemo(current));
-  hot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDemo(current); } });
+  hot.addEventListener('click', () => openDemo(current, true));
+  hot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDemo(current, true); } });
   hot.addEventListener('pointerenter', () => { hovering = true; cursor.classList.add('on'); frame.classList.add('on'); });
   hot.addEventListener('pointerleave', () => { hovering = false; cursor.classList.remove('on'); frame.classList.remove('on'); });
   addEventListener('pointermove', e => { cursor.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
@@ -177,7 +172,7 @@
   $$('.hero-pin, .about-pin').forEach(p => p.addEventListener('click', e => { if (e.target.closest('a,button')) return; const ch = stage.chars[current]; ch && ch.poke(); }));
 
   /* ---------- main loop ---------- */
-  let last = performance.now(), running = false, uiClock = 0; window.__stage = stage;
+  let last = performance.now(), running = false, uiClock = 0, previewTime = 0; window.__stage = stage;
   const TRANS = { job: 1, radar: 2 };
   function start() { if (running) return; running = true; measure(); requestAnimationFrame(loop); }
   addEventListener('resize', () => { measure(); }, { passive: true });
@@ -202,7 +197,10 @@
     // visible at all? (solid sections can cover the whole viewport)
     const covered = $$('.solid,.paper').some(s => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= vh; });
     panels.forEach((p,k)=>{if(p.classList.contains('on')!==(k===panelOn)){p.classList.toggle('on',k===panelOn);p.inert=k!==panelOn;}});
-    const name = mix > .5 ? b : a; current = name;
+    const name = mix > .5 ? b : a;
+    if(name!==current)previewTime=0;
+    else if(!covered && !reduce && !QJZoom.busy)previewTime+=dt;
+    current = name;
     stage.displayBox=null;
     if(mobile.matches && panelOn>=0){
       const top=bar.offsetHeight;
@@ -217,13 +215,13 @@
       if (n === 'hero') { ctl.impulse = clamp(ptr.vx / 600, -3, 3) * (pActive ? 1 : 0); ctl.wind = clamp(speed / 2500, 0, 1.2); }
       if (n === 'radar') ctl.wind = .4 + act * .9;
       const L = live[n];
-      if (L && !pActive) { const tg = L.target(stage.time); if (tg) { const pp = ch.uiPoint(tg[0], tg[1]); ctl.target = ch.d.screenStatic ? pp : ch.devicePoint(pp); } }
+      if (L && !pActive) { const tg = L.target(previewTime); if (tg) { const pp = ch.uiPoint(tg[0], tg[1]); ctl.target = ch.d.screenStatic ? pp : ch.devicePoint(pp); } }
       if (covered) continue;
       ch.update(dt, ctl);
     }
     if (!covered) {
       // update live screens ~30 fps
-      uiClock += dt; if (uiClock > 1 / 30) { uiClock = 0; for (const n of [a, b]) if (n && live[n]) { live[n].draw(stage.time); stage.setUI(n, live[n].canvas); } }
+      uiClock += dt; if (uiClock > 1 / 30) { uiClock = 0; for (const n of [a, b]) if (n && live[n]) { live[n].draw(previewTime); stage.setUI(n, live[n].canvas); } }
       for (const n of [a, b]) if (n && stage.chars[n]) stage.chars[n].uiGain = hovering && n === name ? 1.08 : 1;
       if (stage.chars[a] && stage.chars[a].ready && (!b || (stage.chars[b] && stage.chars[b].ready))) stage.render(a, b, mix, mode);
     }
@@ -245,6 +243,11 @@
     const showHot = panelOn >= 0 && mix === 0 && ch && ch.d.screen && live[name] && !QJZoom.busy;
     hot.hidden = !showHot; if (!showHot) { frame.classList.remove('on'); cursor.classList.remove('on'); hovering = false; tapme.classList.remove('on'); }
     if (showHot) {
+      const hint = QJLive.hint(name,live[name].step);
+      if(tapme.textContent!==hint){
+        tapme.textContent=hint; cursor.querySelector('span').textContent=hint;
+        hot.setAttribute('aria-label',hint);
+      }
       const offsetY=pin.getBoundingClientRect().top;
       const q = ch.screenQuad().map(p => {const [x,y]=stage.toCss(name,p); return [x,y-offsetY]});
       hot.style.clipPath = `polygon(${q.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`;

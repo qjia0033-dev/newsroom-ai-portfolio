@@ -228,21 +228,21 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 <p class="kicker jq-edition">03　/　03　　马来西亚 · 海滩清洁与海洋保护</p>
 <h1>Radar Pantai</h1>
 <p class="intro">从选海滩到拍照上报</p>
-<p>志愿者先看地图，选一片需要清理的海滩。到现场后，拍下垃圾，核对地点、类别和数量，再提交报告。我负责 Figma 原型、首版手机端和电脑端的前端开发，以及上报接口联调。</p>
+<p>志愿者选海滩、拍照、核对后上报。我做了 Figma 原型、首版前端和上报接口联调。</p>
 <div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/map">打开地图 ↗</a><a href="../case/radar-pantai.html#pm-q3" id="mapCase">看地图改版 →</a><a href="#film">看海报与视频 ↓</a></div>
-<p class="role"><b>团队项目</b>　后两轮我负责交互设计和测试，带队验收。组员负责后端、照片识别和后续前端开发，团队上线了产品。</p>
+<p class="role"><b>团队项目</b>　后两轮我做交互设计、带队验收。组员负责后端、照片识别和后续前端，团队完成上线。</p>
 </div>
 <figure>
 <div class="phones"><img width="804" height="1748" src="morib.png" alt="莫里布海滩附近的生物与栖息地"><img width="804" height="1748" src="fish.png" alt="小丑鱼详情页，提供常见问题和自定义提问框"></div>
-<figcaption>莫里布海滩（Pantai Morib）　/　点小丑鱼，了解它生活在哪里</figcaption>
+<figcaption>莫里布海滩（Pantai Morib）　/　海滩地图与小丑鱼的栖息地介绍</figcaption>
 </figure>
 </section>
 <section id="team">
 <div><p class="kicker">三轮迭代　/　我的工作</p>
 <h2>从可点击的原型到上线验收</h2>
-<p><b>第一轮 · 设计和开发</b>　我用 Figma 画流程、搭组件、做可点击原型，再用 React 和 TypeScript 实现双端页面。联调时，我接通上报接口，让志愿者确认前还能修改地点、类别和数量。</p>
-<p><b>第二轮 · 测试</b>　我带队核对 67 条验收标准，发现清理前的报告仍影响海滩评分。团队修正规则后，我们用模拟数据确认旧报告可查，但不再计分。</p>
-<p><b>第三轮 · 地图改版</b>　志愿者原来要在两张图上重复找海滩。我设计了「海洋生物」开关、海滩详情和物种指南，和两位组员逐一核对资料。现在一张图就能看垃圾分布和附近物种。</p>
+<p><b>第一轮 · 设计和开发</b>　我用 Figma 做可点击原型，用 React 和 TypeScript 做手机和电脑端页面。提交前可改地点、类别和数量。</p>
+<p><b>第二轮 · 测试</b>　我带队核对 67 条验收标准，发现旧报告仍影响海滩评分。团队修复后用模拟数据复测，清理前的报告可查、不再计分。</p>
+<p><b>第三轮 · 地图改版</b>　我设计「海洋生物」开关、海滩详情和物种指南，和两名组员核对资料。志愿者能在同一张图看垃圾分布和附近物种。</p>
 <div class="evidence"><a class="under" href="case.html?via=team#acceptance">看评分复测 →</a><a class="under" href="case.html?via=team">对比地图改版 →</a></div>
 </div>
 <figure>
@@ -255,21 +255,21 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 <div>
 <p class="kicker">拍照上报</p>
 <h2>识别结果由志愿者确认</h2>
-<p>我把现场照片放在识别结果上方。志愿者可以对照照片，修改垃圾类别和数量。</p>
+<p>我把照片放在识别结果上方，方便志愿者对照修改。</p>
 <details><summary>识别出错时怎么办？</summary><dl>
-<dt>识别成功</dt><dd>照片留在上方，下面逐项显示类别和数量。志愿者改完再确认。</dd>
-<dt>识别服务暂时不可用</dt><dd>保留照片、海滩和草稿。可以重试，也可以直接手填。</dd>
-<dt>照片无法读取</dt><dd>海滩和草稿还在，只需重新选照片。</dd>
+<dt>识别成功</dt><dd>逐项核对类别和数量，改完再确认。</dd>
+<dt>识别服务暂时不可用</dt><dd>照片、海滩和草稿保留，可重试或手填。</dd>
+<dt>照片无法读取</dt><dd>只需重选照片，海滩和草稿保留。</dd>
 </dl></details>
 <a class="under" href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/docs/FIGMA_FRAME_INDEX.json#L1917-L2128">查看 Figma 页面清单 ↗</a>
 </div>
-<figure><a href="#confirm" class="shot"><img width="1920" height="1080" src="./ai.jpg" alt="识别出玻璃和塑料后，志愿者可以分别更改数量等级。跳至视频确认步骤"></a><figcaption>01:15　/　我在这里放大了可以修改的选项。<a href="#confirm">看这一步 →</a></figcaption></figure>
+<figure><a href="#confirm" class="shot"><img width="1920" height="1080" src="./ai.jpg" alt="识别出玻璃和塑料后，志愿者可以分别更改数量等级。跳至视频确认步骤"></a><figcaption>01:16　/　核对玻璃和塑料的数量。<a href="#confirm">看这一步 →</a></figcaption></figure>
 </section>
 <section id="film">
 <div class="film-heading">
   <div><p class="kicker">发布材料　/　英文产品视频 02:12 · 无声版</p>
     <h2>第一次参加净滩，要怎么做？</h2>
-    <p>我写了英文脚本并剪辑成片，用产品实录演示如何选海滩、参加活动、核对垃圾识别结果。</p>
+    <p>我写了英文脚本，并剪辑了这支产品视频。</p>
   </div>
   <a class="poster-link" href="exhibition.jpg" target="_blank" rel="noopener">
     <img src="exhibition.jpg" width="2409" height="2407" alt="">
@@ -282,8 +282,8 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 <div class="chapters" id="outline">
 <button data-start="0"><span>00:00</span>为什么要净滩</button>
 <button data-start="31"><span>00:31</span>地图与海洋生物</button>
-<button data-start="53"><span>00:53</span>参加净滩活动</button>
-<button data-start="75"><span>01:15</span>核对 AI 的判断</button>
+<button data-start="55"><span>00:55</span>参加净滩活动</button>
+<button id="confirm-step" data-start="76"><span>01:16</span>核对 AI 的判断</button>
 <button data-start="85"><span>01:25</span>查看清理记录</button>
 <button data-start="105"><span>01:45</span>组织者和赞助商</button>
 <a class="direct" href="film.mp4">单独打开视频 ↗</a>
@@ -291,7 +291,7 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 </section>
 </main>
 <div style="display:block;text-align:center;padding:32px 16px"><a style="display:inline-block;background:#171916;color:#f5f5ed;padding:12px 18px;font:600 16px/1.6 sans-serif" href="../case/radar-pantai.html#fde-stack">Radar Pantai　/　技术栈与验收 ↗</a></div><footer><a id="home" href="../index.html">← 全部产品</a><a href="https://www.openstreetmap.org/copyright">地图数据 © OpenStreetMap contributors</a><a href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/docs/TEAM_INFORMATION.md#L18">团队分工 ↗</a></footer></div>
-<script src="radar.js"></script>
+<script src="radar.js?v=20261222d"></script>
 <script>
     (()=>{
       const selector='.hero .copy h1,#team h2,#decision h2'

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="stylesheet" href="../v2/css/fonts.css">
 <link rel="stylesheet" href="../v2/css/site.css">
-<link rel="stylesheet" href="../v2/css/detail.css?v=20261222b">
+<link rel="stylesheet" href="../v2/css/detail.css?v=story03">
 <link rel="stylesheet" href="../v2/css/hiring.css">
 <link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"></head>
 <body data-case="job" data-look="look_job" class="paper" style="background:var(--bone)">
@@ -24,9 +24,9 @@
   <div class="c-title">
     <span class="kicker"><b>02 / 03</b> 求职对话助手 <span>独立设计与开发</span><span>面试环节可试答</span></span>
     <span class="disp">JobAtlas</span>
-    <h1 class="pm-only">想投这个岗位，<br>简历该突出哪段经历？</h1><h1 class="fde-only">岗位要求变了，<br>助手怎么调整提问？</h1><p><span class="pm-only">我做了一个求职对话助手。它从岗位库里找机会，对照职位要求指出简历缺了什么，再追问真实经历。用户确认改写后，就能用这份简历练面试。</span><span class="fde-only">我把选岗、评分、追问和简历改写串成对话。职位原文决定要核对哪些要求，求职者确认的经历决定简历怎么写、面试怎么问。</span></p>
+    <h1 class="pm-only">客服访谈这段经历，<br>面试官会怎么问？</h1><h1 class="fde-only">岗位要求变了，<br>助手怎么调整提问？</h1><p><span class="pm-only">试答这道 AI 产品经理面试题。访谈了 8 位客服后，你为什么优先解决查找退款依据的问题？</span><span class="fde-only">本机版先对照岗位要求查简历。细节不足就追问，本人确认后再改写、出题。</span></p>
   </div>
-  <div class="c-back"><a class="u" href="#q2">切换岗位看示例 ↓</a><button class="u" type="button" data-open disabled>试答 · 刷新清空 ↗</button><a class="u" href="https://github.com/qjia0033-dev/JobAtlas">练习端源码 ↗</a></div>
+  <div class="c-back"><a class="u" href="#q2">换到仓储岗 ↓</a><button class="u" type="button" data-open disabled>练客服访谈题 ↗</button><a class="u" href="https://github.com/qjia0033-dev/JobAtlas">练习端源码 ↗</a></div>
 </section>
 
 <div class="c-lensbar" role="group" aria-label="阅读视角">
@@ -38,16 +38,16 @@
 <nav class="c-toc" aria-label="案例目录"><a href="#q1"><span>01</span>选岗和评分</a><a href="#q2"><span>02</span>对话改简历</a><a href="#q3"><span>03</span>面试练习</a><a href="#q4"><span>04</span>经历怎么选</a><a href="#q5"><span>05</span>手动搜索原句</a><a href="#q6"><span>06</span>简历检索测试</a><a href="#q7"><span>07</span>产品界面</a><a href="#stack"><span>08</span>技术栈与分工</a></nav>
 <div class="c-main"><div class="c-meta story-facts"><div><b>为谁设计</b>同时应聘多个岗位的求职者</div><div><b>我负责</b>产品设计、开发和测试<br><a class="u" href="#stack">看技术栈与分工 ↓</a></div><div><b>本机版</b>岗位推荐、评分与简历改写</div><div><b>网页试用</b>仅开放模拟面试练习，刷新清空</div></div>
 <article class="q" id="q1"><div class="q-n"><span class="kicker">01　/　上传简历，匹配岗位</span></div>
-<h2>上传简历后，为什么先估算，再评分？</h2>
-<p class="lead">求职者面对一长串职位，先要知道哪些值得点开。我让助手先从岗位库查找还在招聘的职位，按求职方向、技能、专业和城市估算匹配度，告诉用户推荐理由。</p>
-<p>在本机版点「精确评分」后，助手读取职位原文，逐条对照简历。技能占 40%，经历占 40%，教育背景占 20%。除了分数，还要告诉用户，哪些要求有经历支持，哪些只符合一部分，哪些在简历里找不到依据。</p>
-<p class="fde-only">岗位列表和职位原文分开处理。读不到职位要求时，助手请用户补充原文。没有原文就不出精确分。用户改了简历，原来的分数随即失效。</p>
-<p class="scope-note">匹配分只表示当前简历和这份职位描述的吻合程度，无法预测录用概率。下方用模拟资料展示对话过程。公开试答只开放面试练习。</p>
+<h2>换个岗位，简历要怎么重新评分？</h2>
+<p class="lead">产品经理要排需求优先级，仓储运营要会对账。我让助手按求职方向、技能、专业和城市推荐在招岗位。</p>
+<p>本机版「精确评分」逐项对照职位原文和简历，标出符合、部分符合和缺少依据的要求。技能占 40%，经历占 40%，教育占 20%。</p>
+<p class="fde-only">读不到职位原文就请用户补充，暂不评分。简历一改，旧分数随即失效。</p>
+<p class="scope-note">分数只表示匹配程度，不能预测录用。网页仅供模拟面试。</p>
 </article>
 <article class="q" id="q2"><div class="q-n"><span class="kicker">02　/　对照岗位，补充经历</span></div>
 <h2>“做过仓库实习”能说明你会对账吗？</h2>
-<p class="lead">一句“协助日常工作”看不出本人做了什么。我让助手从用户选中的经历找证据。缺少细节时，先问清楚做法和结果，再给出修改建议，由本人逐条确认。</p>
-<p class="fde-only">我用 LangGraph.js 控制什么时候停下来等用户回答。确认补充材料后，助手按新内容重新诊断。恢复对话前先核对任务和简历版本，防止把旧回答写进另一份简历。</p>
+<p class="lead">“协助日常工作”太笼统。我让助手先追问具体做法和结果，再请本人逐条确认改写建议。</p>
+<p class="fde-only">我用 LangGraph.js 暂停流程，等本人确认再分析。恢复时先核对任务和简历版本。</p>
 <div class="match-example">
   <small>交互示例　/　同一份模拟简历，切换岗位看区别</small>
   <p>我在仓库实习时，既核过出库单，也整理过退货记录。该把哪件事写在前面？</p>
@@ -95,18 +95,18 @@ for(const example of document.querySelectorAll('.match-example')){
  });
 }
 </script>
-<p>用户可以用故事卡整理事情的背景、任务、自己的行动和结果。确定简历版本后，助手再结合岗位要求和这份简历，分别出岗位题、经历题和追问。</p>
+<p>用故事卡整理经历后，助手结合岗位和定稿简历出题，再追问细节。</p>
 <div class="links"><a href="../engineering/jobatlas.html#recording">看出题与原句核对录屏 ↗</a><a href="../jobs/demo/JobAtlas.html#preparation">试答模拟面试题 ↗</a></div>
 </article>
 <article class="q" id="q3"><div class="q-n"><span class="kicker">03　/　用这版简历练面试</span></div>
-<h2>投递后，还能对着那一版简历练习吗？</h2><p>我把简历副本、题目和回答保存在同一次申请里。后来即使为其他岗位改了简历，练习也能接着上次的内容继续。</p><p class="fde-only">投递时会产生一份简历副本。原先按文件查找回答，副本会被当成新简历。我改为按申请、简历版本和题目关联，已完成的答案与草稿分别保存。</p><p class="lead">我在本机完整版里用模拟简历练习「岸上物流」仓储运营专员的面试题。答完第一题，我在第二题写下「我先查交接记录。」然后退出练习，把申请标为「已投递」，再刷新页面。</p><figure class="test-film"><video controls playsinline preload="metadata" aria-label="仓储运营岗位第二题，刷新后继续写草稿" src="../jobs/docs/恢复草稿.mp4"></video><figcaption>本机完整版录屏　/　标记投递并刷新后，继续写第二题</figcaption></figure><p>第一题仍显示已完成。点「继续草稿」，第二题的原句还在，我接着写下「再核对库存。」</p><p class="scope-note">录屏验证了本机完整版在同一浏览器里能恢复草稿。网页试用只提供模拟资料，刷新后会清空填写的内容。</p><div class="links"><a href="../jobs/docs/恢复草稿.mp4">看草稿恢复录屏 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/scripts/personal-test.js#L116-L139">查看原始测试步骤 ↗</a></div>
+<h2>投递后，还能对着那一版简历练习吗？</h2><p>我按申请保存简历副本、题目和回答。改其他简历不影响这次练习。</p><p class="fde-only">投递副本曾被当成新简历。我改为按申请、简历版本和题目分别保存答案与草稿。</p><p class="lead">本机模拟面试中，我在仓储岗第二题写下「我先查交接记录。」随后标记投递并刷新。</p><figure class="test-film"><video controls playsinline preload="metadata" aria-label="仓储运营岗位第二题，刷新后继续写草稿" src="../jobs/docs/恢复草稿.mp4"></video><figcaption>本机完整版录屏　/　标记投递并刷新后，继续写第二题</figcaption></figure><p>刷新后第一题仍已完成。点「继续草稿」，我接着写下「再核对库存。」</p><p class="scope-note">本机版在同一浏览器可续写。网页试答刷新后清空。</p><div class="links"><a href="../jobs/docs/恢复草稿.mp4">看草稿恢复录屏 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/scripts/personal-test.js#L116-L139">查看原始测试步骤 ↗</a></div>
 </article>
 <article class="q" id="q4"><div class="q-n"><span class="kicker">04　/　推荐为什么错</span></div>
-<h2>关键词匹配更严格后，哪些经历会漏掉？</h2><p class="lead">这里测的是网页版能否从简历里找对一句经历，和前面给整个岗位打分是两件事。岗位写「排查账目中多记的款项」，旧版却推荐了「订单统计」，只因为两句话里都有一个「的」字。</p>
-<p>我改成至少连续两个字相同才推荐。用 42 条能在模拟简历里找到依据的岗位要求对照测试，第一条就推荐对的从 32 条降到 28 条。虽然选错的从 7 条减到 5 条，但没有推荐的从 3 条增到 9 条。</p><p>求职者可能因此漏掉能在面试里讲的经历。我给每道题附上引用的简历原句，求职者可以手动搜索，也能直接从简历里选另一句替换。</p>
+<h2>关键词匹配更严格后，哪些经历会漏掉？</h2><p class="lead">旧版只因两句话都有「的」，就把「排查账目中多记的款项」配给了「订单统计」。</p>
+<p>我改为至少连续两个字相同才推荐。测试 42 条有对应经历的模拟要求，首条选对从 32 条降至 28 条，错选从 7 条降至 5 条，留空从 3 条增至 9 条。</p><p>为减少漏选，我给每道题附上简历原句，用户也能手动搜索和替换。</p>
 </article>
 <article class="q" id="q5"><div class="q-n"><span class="kicker">05　/　手动搜索原句</span></div>
-<h2>9 条岗位要求没有推荐，手动搜到 7 条对应原句。</h2><p class="lead">我给每条未获推荐的岗位要求预先选了一个关键词，再到模拟简历里逐条搜索。比如岗位说「多记的款项」，搜「重复录入」就能找到那段对账经历。</p><p>有两条没找到。搜「支付」，简历写的是「自助结账」。搜「漏餐」，简历写的是「漏送的商品」。这时还得自己浏览原文。</p><p class="scope-note">补测沿用了同一批模拟简历，选词时已经知道目标经历。这 7 条只能说明用这组词能找回原文，真实用户能否想到这些词还没测。</p><details class="test-data"><summary>展开 9 条搜索记录</summary><table class="eval-table"><thead><tr><th>岗位要求</th><th>搜索词</th><th>找到原句</th></tr></thead><tbody><tr><td>排查账目中多记的款项</td><td>重复录入</td><td>是</td></tr><tr><td>将顾客的文字意见按问题类型汇总</td><td>反馈</td><td>是</td></tr><tr><td>改善浅色背景上小字难以看清的问题</td><td>对比度</td><td>是</td></tr><tr><td>跟踪用户付款时卡在哪一步</td><td>支付</td><td>否</td></tr><tr><td>跟催未按期送达的快件</td><td>物流</td><td>是</td></tr><tr><td>将逆向入库时发现的残次品隔离</td><td>退货</td><td>是</td></tr><tr><td>交付视频教程和答疑文档</td><td>操作演示</td><td>是</td></tr><tr><td>检查换库前后每条信息是否一致</td><td>迁移</td><td>是</td></tr><tr><td>解决外卖少送东西的客诉</td><td>漏餐</td><td>否</td></tr></tbody></table></details><div class="lab" id="lab-match"><span id="lab"></span>
+<h2>9 条岗位要求没有推荐，手动搜到 7 条对应原句。</h2><p class="lead">我为每条要求预选一个搜索词。比如搜「重复录入」，就找到了排查多记款项的经历。</p><p>搜「支付」和「漏餐」没找到。简历写的是「自助结账」和「漏送的商品」。</p><p class="scope-note">补测时我已知道对应经历，真实用户能否想到这些词还没测。</p><details class="test-data"><summary>展开 9 条搜索记录</summary><table class="eval-table"><thead><tr><th>岗位要求</th><th>搜索词</th><th>找到原句</th></tr></thead><tbody><tr><td>排查账目中多记的款项</td><td>重复录入</td><td>是</td></tr><tr><td>将顾客的文字意见按问题类型汇总</td><td>反馈</td><td>是</td></tr><tr><td>改善浅色背景上小字难以看清的问题</td><td>对比度</td><td>是</td></tr><tr><td>跟踪用户付款时卡在哪一步</td><td>支付</td><td>否</td></tr><tr><td>跟催未按期送达的快件</td><td>物流</td><td>是</td></tr><tr><td>将逆向入库时发现的残次品隔离</td><td>退货</td><td>是</td></tr><tr><td>交付视频教程和答疑文档</td><td>操作演示</td><td>是</td></tr><tr><td>检查换库前后每条信息是否一致</td><td>迁移</td><td>是</td></tr><tr><td>解决外卖少送东西的客诉</td><td>漏餐</td><td>否</td></tr></tbody></table></details><div class="lab" id="lab-match"><span id="lab"></span>
         <span class="kicker">试一试 · 这段经历符合岗位要求吗</span>
         <h3>搜「重复录入」，看看简历里哪句话能证明你查过错账。</h3>
         <div class="reqs"></div>
@@ -117,7 +117,7 @@ for(const example of document.querySelectorAll('.match-example')){
 
 </article>
 <article class="q" id="q6"><div class="q-n"><span class="kicker">06　/　关键词匹配测试</span></div>
-<h2>两版关键词规则，各找对了多少条经历？</h2><p>我给 7 份模拟简历标出岗位要求对应的经历，再检查网页版按关键词推荐的第一条经历。42 条要求能找到依据，另有 14 条找不到，我单独检查系统会不会硬凑一条。</p><details class="test-data" id="evaluation"><summary>查看 56 条标注记录和两版对照结果</summary><table class="eval-table"><thead><tr><th>42 条有对应经历的要求</th><th>旧版</th><th>新版</th></tr></thead>      <tbody><tr><td>第一条就找对</td><td>32</td><td>28</td></tr><tr><td>第一条选错</td><td>7</td><td>5</td></tr><tr><td>没有推荐</td><td>3</td><td>9</td></tr></tbody></table><p>另外 14 条要求没有对应经历，旧版仍推荐了 8 条，新版仍推荐了 7 条。「留空」表示没有自动推荐。展开每条记录，可以检查简历原句和两版选中的词。</p><div class="study" id="benchmark">
+<h2>两版关键词规则，各找对了多少条经历？</h2><p>我标注了 7 份模拟简历，检查 42 条有依据的要求能否匹配，另测 14 条无依据的要求会不会误推。</p><details class="test-data" id="evaluation"><summary>查看 56 条标注记录和两版对照结果</summary><table class="eval-table"><thead><tr><th>42 条有对应经历的要求</th><th>旧版</th><th>新版</th></tr></thead>      <tbody><tr><td>第一条就找对</td><td>32</td><td>28</td></tr><tr><td>第一条选错</td><td>7</td><td>5</td></tr><tr><td>没有推荐</td><td>3</td><td>9</td></tr></tbody></table><p>14 条无依据的要求中，旧版误推 8 条，新版 7 条。「留空」指没有推荐。</p><div class="study" id="benchmark">
        <div class="study-top"><h3>两版推荐逐条对照</h3><small>7 份模拟简历 · 56 条标注</small></div>
        <div class="study-controls">
          <select aria-label="按岗位筛选" id="bench-role"><option value="">全部岗位</option></select>
@@ -133,26 +133,26 @@ for(const example of document.querySelectorAll('.match-example')){
       <div class="links"><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/eval/README.md">看关键词测试记录 ↗</a><a href="../engineering/jobatlas.html#ranking">看单独测试的模型排序结果 ↗</a></div>
 </article>
 <article class="q" id="q7"><div class="q-n"><span class="kicker">07　/　产品界面</span></div>
-<h2>从一条岗位要求，找到它对应的面试题。</h2><p>录屏里用的是本机完整版，草稿保存在当前浏览器。网页试用可以用模拟简历答题，刷新就会清空答案。</p><div class="links"><a href="#q3">看录屏 · 刷新后接着写 ↑</a><a href="../jobs/demo/JobAtlas.html#preparation">试答一道题 · 刷新清空 ↗</a><a href="../jobs/docs/walkthrough.mp4">看求职工具演示 ↗</a></div>
-      <figure class="fig"><img src="../v2/img/ev/job-workspace.webp" width="1600" height="962" alt="JobAtlas 工作区" loading="lazy"><figcaption><span>岗位要求和面试题</span><a href="../jobs/demo/JobAtlas.html#preparation">试答 · 刷新清空 ↗</a></figcaption></figure>
+<h2>从一条岗位要求，找到它对应的面试题。</h2><p>点「开始练习」，试答 AI 产品经理的客服访谈题。模拟资料刷新后清空。</p><div class="links"><a href="#q3">看录屏 · 刷新后接着写 ↑</a><a href="../jobs/demo/JobAtlas.html#preparation">试答一道题 · 刷新清空 ↗</a><a href="../jobs/docs/walkthrough.mp4">看求职工具演示 ↗</a></div>
+      <figure class="fig"><a href="../jobs/demo/JobAtlas.html#preparation"><img src="../v2/img/ev/job-workspace.webp" width="1600" height="962" alt="JobAtlas 工作区" loading="lazy"></a><figcaption><span>AI 产品经理题图 · 点「开始练习」试答</span><a href="../jobs/demo/JobAtlas.html#preparation">试答 · 刷新清空 ↗</a></figcaption></figure>
       <div class="figs">
-        <figure class="fig"><img src="../v2/img/ev/job-recall.webp" width="1440" height="980" alt="记忆图谱" loading="lazy"><figcaption><span>先看记忆点，再看自己的回答</span><a href="../jobs/index.html#memory">看练习记录 ↗</a></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/job-evidence.webp" width="1440" height="980" alt="简历证据" loading="lazy"><figcaption><span>岗位要求对照简历原文</span></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/job-submissions.webp" width="1600" height="936" alt="投递看板" loading="lazy"><figcaption><span>投递看板 · 每次投递一份简历</span></figcaption></figure>
-        <figure class="fig"><img src="../v2/img/ev/job-matching.webp" width="660" height="490" alt="核对经历" loading="lazy"><figcaption><span>核对经历 · 换词查找</span></figcaption></figure>
+        <figure class="fig"><a href="../jobs/index.html#memory"><img src="../v2/img/ev/job-recall.webp" width="1440" height="980" alt="记忆图谱" loading="lazy"></a><figcaption><span>先看记忆点，再看自己的回答</span><a href="../jobs/index.html#memory">看练习记录 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../v2/img/ev/job-evidence.webp" target="_blank" rel="noopener"><img src="../v2/img/ev/job-evidence.webp" width="1440" height="980" alt="简历证据" loading="lazy"></a><figcaption><span>岗位要求对照简历原文</span><a href="../v2/img/ev/job-evidence.webp" target="_blank" rel="noopener">放大截图 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../v2/img/ev/job-submissions.webp" target="_blank" rel="noopener"><img src="../v2/img/ev/job-submissions.webp" width="1600" height="936" alt="投递看板" loading="lazy"></a><figcaption><span>投递看板 · 每次投递一份简历</span><a href="../v2/img/ev/job-submissions.webp" target="_blank" rel="noopener">放大截图 ↗</a></figcaption></figure>
+        <figure class="fig"><a href="../v2/img/ev/job-matching.webp" target="_blank" rel="noopener"><img src="../v2/img/ev/job-matching.webp" width="660" height="490" alt="核对经历" loading="lazy"></a><figcaption><span>核对经历 · 换词查找</span><a href="../v2/img/ev/job-matching.webp" target="_blank" rel="noopener">放大截图 ↗</a></figcaption></figure>
       </div>
 
 </article>
-<div class="qj-stack q" id="stack"><strong>JobAtlas　/　技术栈与分工</strong><dl><div><dt>简历助手</dt><dd>Node.js 处理对话和岗位检索。本机用 Qwen2.5 评分，LangGraph.js 负责诊断、追问和改写。用户确认新经历后重新分析，改写建议逐条确认。PostgreSQL 的 PostgresSaver 保存流程进度。</dd></div><div><dt>浏览器端</dt><dd>JavaScript 和 PDF.js 读取简历，BM25 检索经历，D3.js 画出问题与原句的关系。用 localStorage 按申请保留投递副本和答案，Playwright 验证刷新后可以续写。</dd></div><div><dt>本地扩展</dt><dd>我用 FastAPI 接收岗位要求，在一份模拟简历里查找经历。Python 版 LangGraph 串联出题、核对引用和导出。审核人可更换引用，导出文件保留修改前后的内容。这个扩展和原工作区分开运行。</dd></div></dl><a href="../engineering/jobatlas.html">看出题与导出录屏 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">简历工作流 ↗</a></div>
+<div class="qj-stack q" id="stack"><strong>JobAtlas　/　技术栈与分工</strong><dl><div><dt>简历助手</dt><dd>Node.js 查岗位，本机用 Qwen2.5 评分、LangGraph.js 编排追问和改写，PostgresSaver 保存进度到 PostgreSQL。</dd></div><div><dt>浏览器端</dt><dd>JavaScript 与 PDF.js 读简历，BM25 检索，D3.js 画题图。localStorage 按申请保存记录，Playwright 验证续写。</dd></div><div><dt>本地扩展</dt><dd>本地扩展独立运行。我用 FastAPI 接收岗位要求，Python 版 LangGraph 串联模拟出题、核对引用和导出修改记录。</dd></div></dl><a href="../engineering/jobatlas.html">看出题与导出录屏 ↗</a><a href="https://github.com/qjia0033-dev/JobAtlas/blob/main/docs/workflows.md">简历工作流 ↗</a></div>
   </div>
 </section>
 
 <section class="c-break" aria-label="江倩整理档案">
   <canvas aria-hidden="true"></canvas>
-  <blockquote>「我先查交接记录。<br>再核对库存。」<cite>仓储运营模拟练习 · 投递前后接着写的两句话</cite></blockquote>
+  <blockquote>「我先查交接记录。<br>再核对库存。」<cite><a class="u" href="#q3">回看仓储岗练习怎样接着写 ↑</a></cite></blockquote>
 </section>
 
-<a class="c-next" href="radar-pantai.html"><div><span class="kicker">下一个项目 · 03 / 03</span><span class="disp">Radar Pantai →</span></div><img src="../v2/img/radar-s.webp" alt="" loading="lazy"></a>
+<a class="c-next" href="radar-pantai.html"><div><span class="kicker">下一个项目 · 03 / 03</span><span class="disp">Radar Pantai →</span></div><img src="../v2/img/next-radar.jpg" alt="莫里布海滩的垃圾等级和物种图层" loading="lazy"></a>
 <footer class="foot"><a href="../index.html#about">关于江倩 ↗</a><span>演示数据为虚构示例</span><a class="u" href="../index.html">回到作品集</a></footer>
 
 <div class="zoom" aria-hidden="true"><div class="veil"></div><div class="shot"></div>
@@ -160,5 +160,5 @@ for(const example of document.querySelectorAll('.match-example')){
 </div>
 <script type="application/json" id="lab-data">{"facts":[{"id":"sql","title":"订单统计","text":"编写 SQL，按周计算不同渠道的成交金额。"},{"id":"dashboard","title":"经营看板","text":"用 Power BI 制作区域销售趋势图，并配置自动刷新。"},{"id":"quality","title":"数据质检","text":"逐条比对流水号，找出同一笔交易被重复录入的情况。"},{"id":"funnel","title":"注册漏斗","text":"拆分手机注册各步骤，查出新用户主要在验证码环节流失。"},{"id":"survey","title":"客户反馈","text":"把售后问卷的开放题归类，统计各类投诉占比。"}],"cases":[{"text":"掌握 SQL 并能统计各渠道成交金额","first":"sql","previous":"sql","factId":"sql"},{"text":"使用 Power BI 搭建经营看板","first":"dashboard","previous":"dashboard","factId":"dashboard"},{"text":"分析注册漏斗中的用户流失","first":"funnel","previous":"funnel","factId":"funnel"},{"text":"排查账目中多记的款项","first":null,"previous":"sql","factId":"quality"},{"text":"将顾客的文字意见按问题类型汇总","first":null,"previous":"sql","factId":"survey"},{"text":"找出新访客在哪一步放弃创建账号","first":"quality","previous":"funnel","factId":"funnel"},{"text":"预测下一季度的区域销售金额","first":"dashboard","previous":"dashboard","factId":null},{"text":"熟悉 Kubernetes 集群运维","first":null,"previous":null,"factId":null}],"start":3}</script>
 
-<script src="../v2/js/rigdata.js"></script><script src="../v2/js/rig.js"></script><script src="../v2/js/ui-live.js"></script><script src="../v2/js/zoom.js"></script><script src="../v2/js/case.js?v=first-tap"></script>
+<script src="../v2/js/rigdata.js"></script><script src="../v2/js/rig.js"></script><script src="../v2/js/ui-live.js?v=story03"></script><script src="../v2/js/zoom.js?v=story03"></script><script src="../v2/js/case.js?v=story03"></script>
 </body></html>
