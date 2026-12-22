@@ -70,3 +70,18 @@ footer{font-size:13px;padding:16px 0 30px}footer a:nth-child(2){order:3;width:10
 @media(max-width:760px){#team{display:block}#team figure{margin-top:20px}.sprints button{font-size:clamp(11px,3.2vw,14px)}}
 
 #decision details{margin:12px 0 16px}#decision summary{font-size:15px;font-weight:600;cursor:pointer}#team .under{display:inline-block;margin-top:18px}
+
+#team .evidence{display:flex;flex-wrap:wrap;column-gap:22px}
+.film-heading{align-items:center;gap:24px}
+.film-heading h2+p{max-width:40em;font-size:15px;margin-top:10px}
+.poster-link{display:flex;align-items:center;gap:16px;flex:none;font-size:14px;line-height:1.6}
+.poster-link img{width:112px;border:1px solid #ddd}
+.poster-link b{display:inline-block;color:var(--sea);margin-top:6px}
+@media(max-width:960px){
+  .poster-link{gap:12px;font-size:13px}
+  .poster-link img{width:88px}
+}
+@media(max-width:760px){
+  .film-heading{gap:16px}
+  .poster-link{width:100%;border-top:1px solid #ddd;padding-top:14px}
+}

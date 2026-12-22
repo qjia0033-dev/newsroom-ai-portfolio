@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="zh-CN" data-lens="pm">
 <head>
+<link rel="icon" type="image/svg+xml" href="../qj.svg">
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Newsroom AI · 江倩 · 项目案例</title>
 <meta name="theme-color" content="#0a0a0a">
@@ -22,28 +24,46 @@
   <div class="c-title">
     <span class="kicker"><b>01 / 03</b> 新闻审稿台 <span>课后独立开发</span><span>模拟审稿 · 未在 BMI 上线</span></span>
     <span class="disp">Newsroom AI</span>
-    <h1 class="pm-only">12 家店已开业，<br>AI 却写成明年再开。</h1><h1 class="fde-only">编辑交了新版，<br>旧稿还能获批吗？</h1><p><span class="pm-only">商家说第三季度新开了 12 家店。AI 初稿里的数字没变，时间却写错了。我让编辑点一下「12」就能看到商家的原话，对照着改标题。</span><span class="fde-only">我在两个窗口里模拟编辑和审稿人同时工作。编辑一保存新版，系统就能拦住另一个窗口对旧稿的批准，新稿仍要重新审。</span></p>
+    <h1 class="pm-only">先让编辑挑稿，<br>再让 AI 动笔。</h1><h1 class="fde-only">我把采编流程<br>做成了审稿台。</h1>
+    <p><span class="pm-only">我根据马来西亚商业媒体 BMI 提供的采编耗时记录，搭了自动起草原型。演示时，编辑希望先决定哪条值得写。课后，我独立开发了这套审稿台。</span><span class="fde-only">我根据马来西亚商业媒体 BMI 的采编数据，用 Make.com 串起找稿、查重和起草。听完编辑的反馈，我独立开发了能选稿、核对原文和审批的工作台。</span></p>
   </div>
   <div class="c-back"><a class="u fde-only" href="../proof.html">模拟一次误批 ↗</a><button class="u" type="button" data-open disabled>试改一篇样稿 ↗</button><a class="u pm-only" href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a class="u" href="https://github.com/qjia0033-dev/editer">源码 ↗</a></div>
 </section>
 
 <div class="c-lensbar" role="group" aria-label="阅读视角">
-  <button type="button" data-lens-set="pm" aria-pressed="true"><b>AI 产品经理</b><span>看编辑怎么核对开店时间</span></button>
-  <button type="button" data-lens-set="fde" aria-pressed="false"><b>产品 FDE · 实现与验证</b><span>看两个窗口如何防止误批</span></button>
+  <button type="button" data-lens-set="pm" aria-pressed="true"><b>AI 产品经理</b><span>看编辑的反馈怎样改变流程</span></button>
+  <button type="button" data-lens-set="fde" aria-pressed="false"><b>产品 FDE · 实现与验证</b><span>看我怎样开发和测试审稿台</span></button>
 </div>
 
 <section class="c-body">
 <nav class="c-toc" aria-label="案例目录">
-  <a href="#q1"><span>01</span>哪里会出错</a><a href="#q2"><span>02</span>我的决定</a><a href="#q3"><span>03</span>实际验证</a><a href="#q4"><span>04</span>先挑稿再改写</a><a href="#q5"><span>05</span>改写中断</a><a href="#q6"><span>06</span>数字核对提醒</a><a href="#q7"><span>07</span>操作与交付</a><a href="#stack"><span>08</span>技术栈与分工</a>
+  <a href="#q4"><span>01</span>从流程到产品</a><a href="#q1"><span>02</span>哪里会出错</a><a href="#q2"><span>03</span>我的决定</a><a href="#q3"><span>04</span>实际验证</a><a href="#q5"><span>05</span>改写中断</a><a href="#q6"><span>06</span>数字核对提醒</a><a href="#q7"><span>07</span>操作与交付</a><a href="#stack"><span>08</span>技术栈与分工</a>
 </nav>
 <div class="c-main">
   <div class="c-meta story-facts">
-    <div><b>为谁做</b>商业新闻编辑和审稿人</div>
-    <div><b>课程团队项目</b>我搭建自动改写原型，团队向马来西亚商业媒体 BMI 演示</div>
-    <div><b>课后个人项目</b>我独立设计、开发并测试了审稿台<br><a class="u" href="#stack">看技术栈与分工 ↓</a></div>
-    <div><b>验证范围</b>本机测试，模拟发布。未在 BMI 上线</div>
+    <div><b>面向谁</b>马来西亚商业媒体 BMI 的编辑和审稿人</div>
+    <div><b>课程项目组长</b>我统筹商业论证报告，设计试点，搭建并演示原型</div>
+    <div><b>课后独立开发</b>我把选稿、改写和审批放进同一套软件<br><a class="u" href="#stack">看技术栈与分工 ↓</a></div>
+    <div><b>验证范围</b>本机测试选稿、核对和审批，未在 BMI 上线</div>
   </div>
-<article class="q" id="q1"><span id="context"></span><div class="q-n"><span class="kicker">01　/　哪里会出错</span></div>
+<article class="q" id="q4"><span id="flow"></span><span id="decide"></span><div class="q-n"><span class="kicker">01　/　从流程到产品</span></div>
+  <h2>哪一步值得自动化？</h2>
+  <p class="lead">我带队和 BMI 编辑梳理了从找稿到发布的流程。我对照了客户提供的工时记录，发现编辑每天都要逐个查看新闻来源，找到合适的稿件后，改写一篇又比发布一篇耗时得多。于是我把试点放在找稿和起草上。</p>
+  <h3>为什么只让 AI 写初稿？</h3>
+  <p>团队比较了优化人工流程、让 AI 辅助起草和全程自动化三种方案。编辑需要判断哪些报道有新进展，也要核实事实。我统筹撰写商业论证报告，设计了一个试点方案，让系统收集新闻、准备初稿，由编辑决定写什么、改什么、发什么。</p>
+  <h3>让初稿和原文一起送到编辑手里</h3>
+  <p>我用 Make.com 搭建并测试了课程原型。程序定时收集各家媒体的新闻，用 Pinecone 查找相似报道和栏目范文，再让 Kimi 参考范文的写法起草英文稿。编辑打开 Google Sheets，就能对照原文审核初稿。</p>
+  <h3>演示后，我把选稿放到起草之前</h3>
+  <p>同一件事常有多家媒体报道。编辑希望先比较各家的消息，再决定哪篇值得写。课后，我独立开发了审稿台，把来源和相似旧稿放在一起。编辑勾选来稿后，AI 才写初稿。编辑可以点数字查原句，改好标题后交给同事审批。</p>
+  <div class="links"><a href="../newsroom/demo/index.html#filter">试着挑一篇来稿 ↗</a><a href="../engineering/newsroom.html#recording">看我开发的审稿台 ↗</a></div>
+  <details class="test-data" id="duplicates">
+    <summary>为什么不自动删掉相似稿？看 40 对模拟新闻的查重结果</summary>
+    <p>我写了 10 组模拟新闻，每组用 4 条新消息和 1 篇旧稿比较。系统标出 17 对可能重复，其中 10 对确实重复，另 7 对是新消息。比如周一和周二的汇率标题相同，价格已经变了。</p>
+    <p>在全部 20 对真正重复的新闻中，10 对原文转载全部找到了，10 对换了说法的报道全部漏掉了。编辑仍需判断两篇稿件说的是不是同一件事。</p>
+    <div class="links"><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/retrieval-check.md#L26-L40">查看分组结果 ↗</a></div>
+  </details>
+</article>
+<article class="q" id="q1"><span id="context"></span><div class="q-n"><span class="kicker">02　/　哪里会出错</span></div>
   <div class="pm-only">
     <h2>把已经开的店，写成了明年的计划。</h2>
     <p class="lead">一条模拟来稿说，槟城一家家具商第三季度新开了 12 家店。AI 初稿却把「12 家」放到了明年。商家根本没说明年要开几家。</p>
@@ -55,7 +75,7 @@
     <p>如果只按文章编号批准，新标题就可能在没人读过的情况下通过审核。我要保证每次批准都只对审稿人读过的那一版生效。</p>
   </div>
 </article>
-<article class="q" id="q2"><span id="numbers-example"></span><span id="numbers"></span><div class="q-n"><span class="kicker">02　/　我的决定</span></div>
+<article class="q" id="q2"><span id="numbers-example"></span><span id="numbers"></span><div class="q-n"><span class="kicker">03　/　我的决定</span></div>
   <div class="pm-only">
     <h2>让编辑点开数字，直接读原句。</h2>
     <p>我把标题里的数字连到商家的来稿。编辑可以同时看见原话和初稿，自己判断要改数字，还是改时间。</p>
@@ -74,7 +94,7 @@
     </details>
   </div>
 </article>
-<article class="q" id="q3"><div class="q-n"><span class="kicker">03　/　实际验证</span></div>
+<article class="q" id="q3"><div class="q-n"><span class="kicker">04　/　实际验证</span></div>
   <div class="pm-only">
     <h2>改完标题，下一位编辑还能查到依据吗？</h2>
     <p class="lead">我在本机打开这条模拟新闻，点开「12」，对照原句把「明年再开」改为「第三季度新开」。导出的核对记录里，改过的标题和商家原文都在。接手的人可以自己对照。</p>
@@ -87,17 +107,6 @@
     <p class="scope-note">本机测试中，旧窗口没有留下批准记录。这里验证的是批准是否对应读过的版本。120 家这个数字对不对，仍需编辑核实。</p>
     <div class="links"><a href="../newsroom/index.html#versions">模拟双窗口审批 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/frontend/tests/revisions.cjs#L63-L83">浏览器测试代码 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/backend/tests/test_draft_revisions.py#L43-L60">保存结果检查 ↗</a></div>
   </div>
-</article>
-<article class="q" id="q4"><span id="flow"></span><span id="decide"></span><div class="q-n"><span class="kicker">04　/　先挑稿再改写</span></div>
-  <h2>为什么要让编辑先挑稿？</h2>
-  <p class="lead">在蒙纳士大学的课程项目里，我搭的原型收到新闻就自动改写。团队向马来西亚商业媒体 BMI 演示时，编辑说，多家媒体常常报道同一件事，他们想先挑值得写的稿子。</p>
-  <p>课后，我独立开发了这套审稿台。编辑先看来源和相似旧稿，AI 只为勾选的来稿写初稿。相似的新闻也保留，因为同一个标题下可能有新消息。</p>
-  <details class="test-data" id="duplicates">
-    <summary>为什么不自动删掉相似稿？看 40 对模拟新闻的查重结果</summary>
-    <p>我写了 10 组虚构新闻，每组用 4 条新消息和 1 篇旧稿比较。系统标出 17 对可能重复，其中 10 对确实重复，另 7 对是新消息。比如周一和周二的汇率标题相同，价格已经变了。</p>
-    <p>在全部 20 对真正重复的新闻中，10 对原文转载全部找到了，10 对换了说法的报道全部漏掉了。编辑仍需判断两篇稿件说的是不是同一件事。</p>
-    <div class="links"><a href="../newsroom/demo/index.html#filter">试着挑稿 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/retrieval-check.md#L26-L40">查看分组结果 ↗</a></div>
-  </details>
 </article>
 <article class="q" id="q5"><span id="recover"></span><div class="q-n"><span class="kicker">05　/　改写中断</span></div>
   <h2>AI 一直没回，编辑得从头再来吗？</h2>
@@ -139,7 +148,7 @@
       </div>
     <div class="links"><a href="../engineering/newsroom.html#recording">看本机审稿录屏 ↗</a><a href="../newsroom/walkthrough.mp4">看审稿台操作演示 ↗</a><a href="../proof.html">模拟一次误批 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/user-manual.md">查看编辑手册 ↗</a></div>
 </article>
-<div class="qj-stack q" id="stack"><strong>Newsroom AI　/　技术栈与分工</strong><dl><div><dt>课程原型</dt><dd>我用 Make.com 串联新闻采集、Pinecone 查重和范文检索、Kimi 改写与 Google Sheets 交稿。团队向马来西亚商业媒体 BMI 演示时，编辑提出想先挑稿，再让 AI 写。</dd></div><div><dt>独立开发</dt><dd>React 和 Vite 构建审稿界面，FastAPI 和 Pydantic 核对请求。原工作台用 JSON 保存稿件，SQLite 或 PostgreSQL 保存流程状态。系统在收到批准请求和保存审核结果前各核对一次版本号。</dd></div><div><dt>本地扩展</dt><dd>我用 LangGraph 串联查重、范文检索、写稿、数字核对、人工审核和归档。PostgreSQL 保存每步进度。用 Docker Compose 启动界面、接口、数据库和检索服务。</dd></div></dl><a href="../engineering/newsroom.html">看本机审稿录屏和实现 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">审稿台架构 ↗</a></div>
+<div class="qj-stack q" id="stack"><strong>Newsroom AI　/　技术栈与分工</strong><dl><div><dt>课程原型</dt><dd>作为课程项目组长，我用 Make.com 接入 RSS 新闻源，用 Pinecone 检索相似报道和栏目范文，再由 Kimi 起草英文稿，写入 Google Sheets 供编辑复核。</dd></div><div><dt>独立开发</dt><dd>React 和 Vite 构建审稿界面，FastAPI 和 Pydantic 核对请求。原工作台用 JSON 保存稿件，SQLite 或 PostgreSQL 保存流程状态。系统在收到批准请求和保存审核结果前各核对一次版本号。</dd></div><div><dt>本地扩展</dt><dd>我用 LangGraph 串联查重、范文检索、写稿、数字核对、人工审核和归档。PostgreSQL 保存每步进度。用 Docker Compose 启动界面、接口、数据库和检索服务。</dd></div></dl><a href="../engineering/newsroom.html">看本机审稿录屏和实现 ↗</a><a href="https://github.com/qjia0033-dev/editer/blob/main/docs/bmi/architecture.md">审稿台架构 ↗</a></div>
   </div>
 </section>
 

@@ -1,11 +1,13 @@
 <!doctype html>
 <html data-jq-screen="radar" lang="zh-CN">
 <head>
+<link rel="icon" type="image/svg+xml" href="../qj.svg">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Radar Pantai 净滩平台。江倩负责项目看板、交互设计、测试和产品视频。查看海滩地图、拍照记录垃圾和人工确认的交互设计。">
-<title>Radar Pantai · 江倩的移动端产品设计</title>
-<link rel="stylesheet" href="./radar.css">
+<meta name="description" content="Radar Pantai 马来西亚净滩平台。查看江倩的 Figma 原型、首版前端开发、团队验收、展览海报和英文产品视频。">
+<title>Radar Pantai · 江倩的设计与前端开发</title>
+<link rel="stylesheet" href="./radar.css?v=20261222c">
 <style>
 #folio-nav{box-sizing:border-box;position:sticky;top:0;z-index:20;flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:42px;background:#fff;color:#171717;border-bottom:1px solid #dedede;padding:0 max(5%,(100% - 1260px)/2);font:500 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;letter-spacing:0;white-space:nowrap}
 #folio-nav div{display:flex;align-items:center;gap:clamp(14px,2.2vw,35px)}
@@ -219,16 +221,16 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
     })()
     </script>
 <div class="wrap">
-<header><a href="../index.html" id="portfolioBack">←　江倩　/　全部产品</a><nav aria-label="项目导航"><a href="#team">团队分工</a><a href="#decision">拍照记录</a><a href="#film">产品视频</a><a href="https://github.com/huangguan-giegie/radar_pantai">团队源码 ↗</a></nav></header>
+<header><a href="../index.html" id="portfolioBack">←　江倩　/　全部产品</a><nav aria-label="项目导航"><a href="#team">团队分工</a><a href="#decision">拍照记录</a><a href="#film">海报与视频</a><a href="https://github.com/huangguan-giegie/radar_pantai">团队源码 ↗</a></nav></header>
 <main>
 <section class="hero">
 <div class="copy">
 <p class="kicker jq-edition">03　/　03　　马来西亚 · 海滩清洁与海洋保护</p>
 <h1>Radar Pantai</h1>
-<p class="intro">选一片海滩去捡垃圾</p>
-<p>以前，志愿者查完垃圾量，还得换一张地图找附近的海洋生物。根据试用反馈，我设计了「海洋生物」开关，团队把两类信息放在同一张地图上。上线后未统计切图次数和选点用时。</p>
-<div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/map">打开地图 ↗</a><a href="../case/radar-pantai.html#pm-q3" id="mapCase">看地图改版 →</a><a href="#film">看产品视频　02:12 ↓</a></div>
-<p class="role"><b>团队项目</b>　我负责界面设计和产品视频，分配任务并带队验收。</p>
+<p class="intro">从选海滩到拍照上报</p>
+<p>志愿者先看地图，选一片需要清理的海滩。到现场后，拍下垃圾，核对地点、类别和数量，再提交报告。我负责 Figma 原型、首版手机端和电脑端的前端开发，以及上报接口联调。</p>
+<div class="buttons"><a class="primary" href="https://team04-marine-observation-frontend.onrender.com/map">打开地图 ↗</a><a href="../case/radar-pantai.html#pm-q3" id="mapCase">看地图改版 →</a><a href="#film">看海报与视频 ↓</a></div>
+<p class="role"><b>团队项目</b>　后两轮我负责交互设计和测试，带队验收。组员负责后端、照片识别和后续前端开发，团队上线了产品。</p>
 </div>
 <figure>
 <div class="phones"><img width="804" height="1748" src="morib.png" alt="莫里布海滩附近的生物与栖息地"><img width="804" height="1748" src="fish.png" alt="小丑鱼详情页，提供常见问题和自定义提问框"></div>
@@ -236,12 +238,12 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 </figure>
 </section>
 <section id="team">
-<div><p class="kicker">第三轮　/　地图检查</p>
-<h2>我和两位组员怎么分工</h2>
-<p>我设计了物种按钮，把检查任务分给自己和两位组员。我们逐个点开按钮，核对名称、图片、介绍和资料来源。</p>
-<a class="under" href="case.html?via=team">看改版前后对比 →</a>
-<p>在此之前，我带队核对了第二轮的 67 条验收标准，发现清理前的报告仍影响海滩评分。团队调整规则后，用模拟数据复测通过。</p>
-<a class="under" href="case.html?via=team#acceptance">看海滩评分复测 →</a>
+<div><p class="kicker">三轮迭代　/　我的工作</p>
+<h2>从可点击的原型到上线验收</h2>
+<p><b>第一轮 · 设计和开发</b>　我用 Figma 画流程、搭组件、做可点击原型，再用 React 和 TypeScript 实现双端页面。联调时，我接通上报接口，让志愿者确认前还能修改地点、类别和数量。</p>
+<p><b>第二轮 · 测试</b>　我带队核对 67 条验收标准，发现清理前的报告仍影响海滩评分。团队修正规则后，我们用模拟数据确认旧报告可查，但不再计分。</p>
+<p><b>第三轮 · 地图改版</b>　志愿者原来要在两张图上重复找海滩。我设计了「海洋生物」开关、海滩详情和物种指南，和两位组员逐一核对资料。现在一张图就能看垃圾分布和附近物种。</p>
+<div class="evidence"><a class="under" href="case.html?via=team#acceptance">看评分复测 →</a><a class="under" href="case.html?via=team">对比地图改版 →</a></div>
 </div>
 <figure>
 <div class="sprints" role="group" aria-label="查看不同迭代的设计稿"><button type="button" data-sprint="1" aria-pressed="true">01　找海滩</button><button type="button" data-sprint="2" aria-pressed="false">02　参加净滩</button><button type="button" data-sprint="3" aria-pressed="false">03　海洋生物</button></div>
@@ -259,12 +261,21 @@ html[data-jq-screen=practice]:not([data-theme=dark]){
 <dt>识别服务暂时不可用</dt><dd>保留照片、海滩和草稿。可以重试，也可以直接手填。</dd>
 <dt>照片无法读取</dt><dd>海滩和草稿还在，只需重新选照片。</dd>
 </dl></details>
-<a class="under" href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/docs/FIGMA_FRAME_INDEX.json#L1917-L2128">查看团队的设计交付记录 ↗</a>
+<a class="under" href="https://github.com/huangguan-giegie/radar_pantai/blob/main/actual-project/frontend/docs/FIGMA_FRAME_INDEX.json#L1917-L2128">查看 Figma 页面清单 ↗</a>
 </div>
 <figure><a href="#confirm" class="shot"><img width="1920" height="1080" src="./ai.jpg" alt="识别出玻璃和塑料后，志愿者可以分别更改数量等级。跳至视频确认步骤"></a><figcaption>01:15　/　我在这里放大了可以修改的选项。<a href="#confirm">看这一步 →</a></figcaption></figure>
 </section>
 <section id="film">
-<div class="film-heading"><div><p class="kicker">英文产品视频　/　02:12　·　无声版</p><h2>志愿者如何参加清洁活动</h2></div><p>脚本与剪辑　/　江倩</p></div>
+<div class="film-heading">
+  <div><p class="kicker">发布材料　/　英文产品视频 02:12 · 无声版</p>
+    <h2>第一次参加净滩，要怎么做？</h2>
+    <p>我写了英文脚本并剪辑成片，用产品实录演示如何选海滩、参加活动、核对垃圾识别结果。</p>
+  </div>
+  <a class="poster-link" href="exhibition.jpg" target="_blank" rel="noopener">
+    <img src="exhibition.jpg" width="2409" height="2407" alt="">
+    <span>Monash TM04 团队展览海报<br>节选 · 我参与制作<br><b>查看海报大图 ↗</b></span>
+  </a>
+</div>
 <div class="viewer">
 <video id="radarFilm" controls playsinline muted preload="none" width="1920" height="1080" poster="./poster.jpg" aria-label="Radar Pantai 英文产品视频，无声版，画面内含英文字幕" aria-describedby="outline">
 <source src="film.mp4" type="video/mp4"></video>

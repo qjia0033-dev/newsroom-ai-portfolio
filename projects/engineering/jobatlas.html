@@ -1,17 +1,19 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JobAtlas · 技术与交付 · 江倩</title>
+<!doctype html><html lang="zh-CN"><head>
+<link rel="icon" type="image/svg+xml" href="../qj.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JobAtlas · 技术与交付 · 江倩</title>
 <link rel="stylesheet" href="../v2/css/fonts.css"><link rel="stylesheet" href="../v2/css/stack.css?v=20261222b"><link rel="stylesheet" href="engine.css"></head><body>
 <header><a href="../index.html?role=fde#engineering"><b>QJ</b> 江倩　/　工程实践</a><a href="../case/jobatlas.html#fde">← JobAtlas 案例</a></header>
-<main><div class="lead"><div><div class="eyebrow">02　/　JobAtlas　·　从简历原句生成追问</div><h1>投的是哪版简历？<br>上次练到哪一题？</h1></div>
-<div><p>我把每个岗位投出的简历和面试练习存在一起。本机完整版会在当前浏览器保留答案，网页试用刷新后清空。</p><a href="../case/jobatlas.html#fde-q3">看录屏 · 刷新后继续写第二题 ↗</a><a href="#stack">查看技术栈 ↓</a><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/jobatlas.md">架构与数据流 ↗</a></div></div>
-<figure id="recording"><video controls playsinline preload="metadata" aria-label="本机出题录屏，演示核对经历、生成追问与导出" src="jobatlas.mp4" poster="jobatlas-task.png"></video><figcaption><b>本机出题录屏　/　核对简历原句、生成追问与导出</b><a href="jobatlas.mp4">单独看录屏 ↗</a></figcaption></figure>
+<main><div class="lead"><div><div class="eyebrow">02　/　JobAtlas　·　从简历原句生成追问</div><h1>先核对职位要求，<br>再问到具体经历。</h1></div>
+<div><p>岗位库负责找机会，对话助手负责核对简历和追问。我把出题做成可单独测试的环节，能从每道题回到简历原句。</p><a href="../case/jobatlas.html#fde-q2">切换岗位看对话示例 ↗</a><a href="#stack">查看技术栈 ↓</a><a href="https://github.com/qjia0033-dev/newsroom-ai-portfolio/blob/main/fieldkit/docs/jobatlas.md">架构与数据流 ↗</a></div></div>
+<figure id="recording"><video controls playsinline preload="metadata" aria-label="本机出题录屏，演示核对经历、生成追问与导出" src="jobatlas.mp4" poster="jobatlas-task.png"></video><figcaption><b>本机出题录屏　/　核对简历原句、生成追问与导出</b><a href="jobatlas.mp4">打开原视频 ↗</a></figcaption></figure>
 <ol><li><b>01</b>选岗位要求</li><li><b>02</b>查找对应经历</li><li><b>03</b>生成问题与追问</li><li><b>04</b>确认简历原句</li><li><b>05</b>导出练习题</li></ol>
 <div class="spread"><div>
-<section class="entry"><small>01　／　简历诊断</small><h2>信息不够，先问本人。</h2>
-<p>我用 LangGraph 编排简历诊断和岗位准备两条流程。诊断时发现事实不全，系统会暂停并追问。本人确认后，系统重新分析，改写建议由本人逐条确认。</p>
-<p>岗位准备时，系统同时分析个人贡献、表达和岗位匹配。我用模拟模型和内存检查点做了 18 项本机测试，全部通过。</p>
+<section class="entry"><small>01　／　岗位匹配与对话</small><h2>信息不够，先问本人。</h2>
+<p>本机版先按求职方向、技能、专业和城市推荐岗位。用户选岗后，助手用 Qwen2.5 对照招聘原文和简历，分别评估技能（40%）、经历（40%）和教育背景（20%）。缺少岗位原文时先请用户补充，暂不评分。</p>
+<p>我用 LangGraph.js 编排诊断和追问，信息不足时暂停。用户确认新事实后重算，再逐条确认改写。我用模拟模型和内存检查点测试了暂停、恢复和修改确认等流程，18 项通过。</p>
 </section>
-<section class="entry"><small>02　／　草稿恢复</small><h2>投递后，第二题还能接着写吗？</h2>
-<p>本机完整版按申请、简历版本和题目保存回答。浏览器实测，第一题答完、第二题写到一半，把申请标为「已投递」再刷新，第二题还能继续写。</p>
+<section class="entry"><small>02　／　面试练习</small><h2>题目跟着哪份简历走？</h2>
+<p>助手用选定的职位描述和投递简历生成面试题，再按申请、简历版本和题目保存回答。浏览器实测，第一题答完、第二题写到一半，把申请标为「已投递」再刷新，第二题还能继续写。</p>
 <p><a href="../case/jobatlas.html#fde-q3">看录屏 · 刷新后继续写第二题 ↗</a>　录屏里的完整版把草稿保存在当前浏览器。</p>
 <p><a href="../jobs/demo/JobAtlas.html#preparation">试答一道题 · 刷新清空 ↗</a>　网页试用只提供模拟资料。</p>
 </section>
