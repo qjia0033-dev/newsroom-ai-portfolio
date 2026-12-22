@@ -42,6 +42,9 @@
   const ptr = { x: innerWidth / 2, y: innerHeight / 3, t: -9 };
   addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now() / 1000; }, { passive: true });
   const rigs = [];
+  // The art uses the same 1672 × 941 source and safe crop as the project slider.
+  const [startX, endX] = window.RIGDATA[CASE].mcrop;
+  $('.c-hero').style.setProperty('--frame-height', (94100 / (endX - startX)) + 'vw');
   async function mount(sel, name, opts = {}) {
     const wrap = $(sel); if (!wrap) return; const cv = wrap.querySelector('canvas');
     let st; try { st = new QJRig.Stage(cv, { base: '../v2/', maxDpr: isTouch ? 1.5 : 2, mobileCrop: opts.mobileCrop || 0 }); }
@@ -64,7 +67,7 @@
   mount('.c-hero', CASE, { live: LIVE[CASE], hero: true, mobileCrop: .58 }).then(r => {
     if (!r || !r.ch.d.screen) throw new Error('演示画面未就绪');
     const hot = $('.c-hero .hot');
-    const open = event => { const d = QJLive.demo(CASE, '../', event ? r.live.step : 0); QJZoom.open({ name: CASE, title: d.title, note: d.note, url: d.url, ext: d.ext || d.url, w: r.live.w, h: r.live.h, source: r.live.canvas, proto: d.proto, quad: () => { const b = r.wrap.getBoundingClientRect(); return r.ch.screenQuad().map(p => { const c = r.st.toCss(CASE, p); return [c[0] + b.left, c[1] + b.top]; }); } }); };
+    const open = event => { const d = QJLive.demo(CASE, '../', event ? r.live.step : 0); QJZoom.open({ name: CASE, title: d.title, note: d.note, url: d.url, ext: d.ext || d.url, w: r.live.w, h: r.live.h, source: r.live.canvas, proto: d.proto, quad: () => { const b = r.st.c.getBoundingClientRect(); return r.ch.screenQuad().map(p => { const c = r.st.toCss(CASE, p); return [c[0] + b.left, c[1] + b.top]; }); } }); };
     hot.addEventListener('click', open); hot.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();open(e)} });
     r.hot = hot;
     // The first frame supplies the screen geometry for the zoom transition.
@@ -89,13 +92,9 @@
     const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
     for (const r of rigs) {
       if (!r.visible) continue; const { st, ch, name } = r; st.resize(); st.time += dt;
-      const b = r.wrap.getBoundingClientRect();
-      st.displayBox=null;
-      if(r.opts.hero && innerWidth<=900){
-        const top=$('.bar').offsetHeight;
-        const end=$('.c-title').getBoundingClientRect().top-b.top;
-        st.displayBox={top,height:Math.max(1,end-top-15)};
-      }
+      const b = r.st.c.getBoundingClientRect();
+      st.displayBox = r.opts.hero && getComputedStyle(r.wrap).display === 'grid'
+        ? { top: 0, height: b.height } : null;
       const act = r.opts.hero ? clamp(scrollY / (innerHeight * .6), 0, 1) * .8 + .2 : 0;
       const pActive = now / 1000 - ptr.t < 1.6;
       const ctl = { action: reduce ? 0 : act, pointerActive: pActive, pointer: st.toPlate(name, ptr.x - b.left, ptr.y - b.top), gazeGain: reduce ? .5 : 1 };

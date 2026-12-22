@@ -10,6 +10,11 @@
 
   /* ---------- reading lens: AI PM / FDE ---------- */
   const mast = $('.bar');
+  // All three panels share the tallest one's height, so the scene keeps its size while they change.
+  function levelPanels(){
+    const w=$('.work-pin'); w.style.removeProperty('--panel-h');
+    w.style.setProperty('--panel-h',Math.max(...$$('.panel').map(p=>p.offsetHeight))+'px');
+  }
   const lightBand = $('#experience'), tour = $('#tour'), pin = $('.work-pin');
   function matchMast(){
     const edge=lightBand.getBoundingClientRect();
@@ -30,6 +35,7 @@
      try { localStorage.setItem('qj-lens', l); } catch (e) { }
     $$('[data-lens-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lensSet === l)));
     $$('.panel .btn.lime').forEach(a => a.href = a.getAttribute('href').replace(/#(pm|fde)$/, '#' + l));
+    levelPanels();
   }
   let lens = 'pm'; try { lens = localStorage.getItem('qj-lens') || 'pm'; } catch (e) { }
   const requested=new URLSearchParams(location.search).get('role');
@@ -54,6 +60,11 @@
   document.addEventListener('click',e=>{if (!key.contains(e.target)) setMenu(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!contents.hidden){setMenu(false);key.focus()}});
   const mobile=matchMedia('(max-width:900px)');
+  /* Where the scene lives. side: phone in landscape, text left and scene right.
+     sheet: portrait phones and narrow desktop windows, scene above and text below.
+     Otherwise the full-bleed desktop stage. Same queries as detail.css. */
+  const side=matchMedia('(max-width:1100px) and (max-height:500px) and (min-aspect-ratio:3/2)');
+  const sheet=matchMedia('(max-width:900px), (max-aspect-ratio:13/10)');
   mobile.addEventListener('change',()=>setMenu(false));
   const bar=$('.bar');
   /* ---------- reveal on scroll ---------- */
@@ -73,6 +84,7 @@
   }
 
   function measure() {
+    levelPanels();
     const top = el => el.getBoundingClientRect().top + scrollY;
     secs.hero = { top: 0, h: $('.hero').offsetHeight };
     const w = $('.work'); secs.work = { top: top(w), h: w.offsetHeight };
@@ -112,7 +124,7 @@
   const heroPin = $('.hero-pin');
   const panels = $$('.panel'), idxLinks = $$('.index a'), hot = $('.hot'), frame = $('.screen-frame'), tapme = $('.tapme'), cursor = $('.cursor');
   const NAMES = ['news', 'job', 'radar'];
-  let current = 'hero', hovering = false;
+  let current = 'hero', hovering = false, pressed = 0;
   function openDemo(name, fromScreen = false) {
     if (QJZoom.busy || !live[name]) return;
     const ch = stage.chars[name], L = live[name], d = QJLive.demo(name, '', fromScreen ? L.step : 0);
@@ -123,6 +135,8 @@
     });
   }
   hot.addEventListener('click', () => openDemo(current, true));
+  hot.addEventListener('pointerdown', () => { pressed = .5; });
+  tapme.addEventListener('click', () => openDemo(current, true)); // the label sits beside the screen and opens the same demo
   hot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDemo(current, true); } });
   hot.addEventListener('pointerenter', () => { hovering = true; cursor.classList.add('on'); frame.classList.add('on'); });
   hot.addEventListener('pointerleave', () => { hovering = false; cursor.classList.remove('on'); frame.classList.remove('on'); });
@@ -176,6 +190,7 @@
   const TRANS = { job: 1, radar: 2 };
   function start() { if (running) return; running = true; measure(); requestAnimationFrame(loop); }
   addEventListener('resize', () => { measure(); }, { passive: true });
+  if (document.fonts) document.fonts.ready.then(measure);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); } });
   function loop(now) {
     requestAnimationFrame(loop);
@@ -201,17 +216,21 @@
     if(name!==current)previewTime=0;
     else if(!covered && !reduce && !QJZoom.busy)previewTime+=dt;
     current = name;
-    stage.displayBox=null;
-    if(mobile.matches && panelOn>=0){
+    stage.displayBox=null; stage.inset=side.matches?bar.offsetHeight:0;
+    if(panelOn>=0 && side.matches){
+      const top=bar.offsetHeight, left=panels[panelOn].offsetWidth;
+      stage.displayBox={top,height:pin.offsetHeight-top,left,width:pin.offsetWidth-left};
+    } else if(panelOn>=0 && sheet.matches){
       const top=bar.offsetHeight;
       stage.displayBox={top,height:pin.offsetHeight-panels[panelOn].offsetHeight-top};
     }
+    pressed=Math.max(0,pressed-dt);
     // pointer
     const pActive = now / 1000 - ptr.t < 1.6 && !isTouch || (isTouch && now / 1000 - ptr.t < 2.5);
     const speed = reduce?0:Math.hypot(ptr.vx, ptr.vy); ptr.vx *= .9; ptr.vy *= .9;
     for (const n of [a, b]) {
       if (!n) continue; const ch = stage.chars[n]; if (!ch || !ch.ready) continue;
-      const ctl = { action: reduce ? 0 : (n === name ? act : 0), pointerActive: pActive, pointer: stage.toPlate(n, ptr.x, ptr.y), gazeGain: reduce ? .5 : 1 };
+      const ctl = { action: reduce ? 0 : (n === name ? act : 0), pointerActive: pActive, pointer: stage.toPlate(n, ptr.x, ptr.y), gazeGain: reduce ? .5 : 1, calm: reduce, offer: n === name && !reduce && !QJZoom.busy && (hovering || pressed > 0) ? 1 : 0 };
       if (n === 'hero') { ctl.impulse = clamp(ptr.vx / 600, -3, 3) * (pActive ? 1 : 0); ctl.wind = clamp(speed / 2500, 0, 1.2); }
       if (n === 'radar') ctl.wind = .4 + act * .9;
       const L = live[n];
@@ -253,7 +272,15 @@
       hot.style.clipPath = `polygon(${q.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`;
       const m = QJRig.homography([[0, 0], [100, 0], [100, 100], [0, 100]], q);
       frame.style.transform = `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,${m[8]})`;
-      if (isTouch) { const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2; tapme.style.left = cx + 'px'; tapme.style.top = cy + 'px'; tapme.classList.toggle('on', act > .2 && act < .9); }
+      if (isTouch) { // the label hangs under the screen's lower edge, on bezel or keyboard, never on the picture
+        const [bl, br] = [q[3], q[2]], L = Math.hypot(br[0] - bl[0], br[1] - bl[1]) || 1;
+        const nx = -(br[1] - bl[1]) / L, ny = (br[0] - bl[0]) / L, w = tapme.offsetWidth, h = tapme.offsetHeight;
+        const off = (Math.abs(nx) * w + Math.abs(ny) * h) / 2 + 3, box = stage.displayBox;
+        const x0 = box && box.left || 0, y1 = box ? box.top + box.height : pin.offsetHeight;
+        tapme.style.left = clamp((bl[0] + br[0]) / 2 + nx * off, x0 + w / 2 + 8, pin.offsetWidth - w / 2 - 8).toFixed(1) + 'px';
+        tapme.style.top = Math.min((bl[1] + br[1]) / 2 + ny * off, y1 - h / 2 - 4).toFixed(1) + 'px';
+        tapme.classList.toggle('on', act > .2 && act < .9);
+      }
     }
   }
 })();
