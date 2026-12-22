@@ -47,11 +47,11 @@ uniform float uT;
 uniform vec2 uSway;            // global weight-shift (px)
 uniform vec2 uDevP; uniform vec4 uDev; // pivot; angle, scale, tx, ty
 uniform vec2 uNeck; uniform vec3 uHead; // angle, tx, ty
-uniform vec3 uFace; uniform vec2 uFaceShift;
+uniform vec3 uFace; uniform float uMount; // 0 free, 1 monitor, 2 laptop, 3 phone
 uniform vec4 uHair; // amp, windX, windY, speed
 uniform vec2 uBreath; // amount, anchorY
 uniform vec2 uE0c,uE1c; uniform vec4 uE0,uE1; // a, bt, bb, ang
-uniform vec2 uBlink; uniform float uLidS; uniform vec2 uGaze0,uGaze1; uniform float uEyes;
+uniform vec2 uBlink; uniform vec2 uGaze0,uGaze1; uniform float uEyes;
 uniform vec4 uP1,uP2; // pivot.xy, mode(1 pend 2 paper), value
 uniform float uSea;
 uniform mat3 uH; uniform float uHasUI,uScrLum,uUIGain;
@@ -59,25 +59,56 @@ uniform float uFade, uGrain, uVig;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 vec4 M1(vec2 q){return texture2D(uM1,q/vec2(${W}.,${H}.));}
 vec4 M2(vec2 q){return texture2D(uM2,q/vec2(${W}.,${H}.));}
-vec3 eye(vec2 q,vec2 c,vec4 e,float k,vec2 gz){
-  float a=radians(e.w); vec2 ax=vec2(cos(a),sin(a)), up=vec2(-sin(a),cos(a));
-  vec2 d=q-c; float u=dot(d,ax), v=dot(d,up);
-  float sh=sqrt(max(0.,1.-(u*u)/(e.x*e.x)));
-  float ht=e.y*sh, hb=e.z*sh, S=uLidS*e.y*sh+.001;
-  float L=mix(-ht,hb+.6,k);
-  // closed-lid lash line, slightly longer than the opening (outer flick), thicker as it closes
-  float sh2=sqrt(max(0.,1.-(u*u)/(e.x*e.x*1.18)));
-  float curve=L+(k*k)*e.z*.18*sh2;
-  float dark=smoothstep(.15,.6,k)*sh2*smoothstep(1.2+1.4*k,0.,abs(v-curve));
-  float rr=length(vec2(u/e.x, v/(.5*(e.y+e.z))));
-  float wi=smoothstep(1.,.35,rr);
-  d-=gz*wi;
-  v=dot(d,up); u=dot(d,ax);
-  if(k>.001 && v>-ht-S && v<L){
-    float v2=-ht-S+(v+ht+S)*(S/(L+ht+S));
-    d=u*ax+v2*up;
+// Bounds in screen-local coordinates. The phone, the hand holding it,
+// and the laptop hinge/base keep one transform. Feather outside their outlines.
+float support(vec2 uv,vec4 bounds,vec2 falloff){
+  vec2 gap=max(bounds.xy-uv,uv-bounds.zw);
+  return 1.-smoothstep(0.,1.,length(max(gap,0.)/falloff));
+}
+float rigidity(vec2 q){
+  vec3 p=uH*vec3(q,1.);
+  vec2 uv=p.xy/p.z;
+  if(uMount>2.5){
+    float phone=support(uv,vec4(-.09,-.04,1.10,1.05),vec2(.53,.25));
+    float fingers=support(uv,vec4(-.46,.20,1.33,.87),vec2(.45,.21));
+    return max(phone,fingers);
   }
-  return vec3(c+d,dark);
+  if(uMount>1.5){
+    float lid=support(uv,vec4(-.055,-.088,1.046,1.06),vec2(.16,.24));
+    float base=support(uv,vec4(-.51,1.02,1.13,1.73),vec2(.20,.31));
+    return max(lid,base);
+  }
+  return support(uv,vec4(-.051,-.064,1.055,1.10),vec2(.038,.074));
+}
+// Eye coordinates follow the line between the canthi. The iris moves
+// inside the opening; lids meet over it without stretching the eye texture.
+vec3 eyeColor(vec3 col,vec2 q,vec2 c,vec4 e,float k,vec2 gaze){
+  vec2 ax=vec2(cos(radians(e.w)),sin(radians(e.w)));
+  vec2 up=vec2(-ax.y,ax.x);
+  vec2 d=q-c;
+  float x=dot(d,ax)/e.x, y=dot(d,up);
+  if(abs(x)>1.28 || y < -1.6*e.y || y>1.65*e.z) return col;
+  float aperture=sqrt(max(0.,1.-x*x));
+  float radius=length(vec2(x,y/(y<0.?e.y:e.z)));
+  float weight=1.-smoothstep(.47,1.,radius);
+  vec2 size=vec2(${W}.,${H}.);
+  vec3 iris=texture2D(uImg,(q-gaze*weight)/size).rgb;
+  if(k<.001)return iris;
+  float arch=max(0.,1.-x*x);
+  float seam=.57*e.z*arch;
+  float top=mix(-1.07*e.y*aperture,seam,k);
+  float bottom=mix(1.06*e.z*aperture,seam,k);
+  float lid=1.-smoothstep(1.006,1.265,radius);
+  float join=smoothstep(.0,.36,k);
+  float close=1.-smoothstep(.0,1.8,min(y-top,bottom-y));
+  vec2 sampleP=c+.33*x*e.x*ax;
+  vec3 high=texture2D(uImg,(sampleP-1.31*e.y*up)/size).rgb;
+  vec3 low=texture2D(uImg,(sampleP+1.36*e.z*up)/size).rgb;
+  vec3 skin=mix(high,low,smoothstep(-e.y,1.1*e.z,y));
+  float thick=max(1.4,e.x*.075)*(1.-smoothstep(.64,1.055,abs(x)));
+  float line=1.-smoothstep(.25*thick,thick+.65,abs(y-top));
+  vec3 result=mix(iris,skin,lid*close*join);
+  return mix(result,vec3(.099,.045,.035),line*join*(1.-smoothstep(.90,1.05,abs(x))));
 }
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
@@ -88,23 +119,37 @@ void main(){
   float ch=max(max(m.r,m.b),m.a);
   q-=uSway*ch;
   m=M1(q);
-  // device / arm (inverse affine around pivot)
-  if(m.a>.002){ vec2 r=uDevP+rot(-uDev.x)*((q-uDevP-uDev.zw)/uDev.y); q=mix(q,r,m.a); }
+  // For a moving screen, recover the source point before evaluating any
+  // weights. GLSL mat2 lays out columns, so rot(a) is the inverse of R(a).
+  vec2 rigid=p0;
+  float lockWeight=0.;
+  if(uMount>.5){
+    if(uMount>1.5) rigid=uDevP+rot(uDev.x)*((p0-uSway-uDevP-uDev.zw)/uDev.y);
+    lockWeight=rigidity(rigid);
+  }
+  // The pen and other independent props keep their own pivot.
+  if(uMount<1.5 && m.a>.002){
+    vec2 r=uDevP+rot(-uDev.x)*((q-uDevP-uDev.zw)/uDev.y);
+    q=mix(q,r,m.a);
+  }
   m=M1(q);
   // head around neck
-  if(m.r>.002){ vec2 r=uNeck+rot(-uHead.x)*(q-uNeck-uHead.yz); q=mix(q,r,m.r);
-    float wf=smoothstep(1.15,.55,length(q-uFace.xy)/uFace.z); q-=uFaceShift*wf; }
+  if(m.r>.002){ vec2 r=uNeck+rot(-uHead.x)*(q-uNeck-uHead.yz); q=mix(q,r,m.r); }
   m=M1(q);
-  // hair & cloth
-  if(m.g>.002){ float t=uT*uHair.w;
-    vec2 dsp=vec2(sin(t*1.7+q.y*.017+q.x*.004)+.55*sin(t*3.3+q.x*.031+1.3), .7*cos(t*1.25+q.x*.019)+.4*sin(t*2.6+q.y*.027));
-    q-=m.g*(uHair.x*dsp + uHair.yz*(.65+.35*sin(t*.9+q.y*.01))); }
-  // breath
-  if(m.b>.002){ float s=1.+uBreath.x*.011; q.y=mix(q.y,uBreath.y+(q.y-uBreath.y)/s,m.b); q.x=mix(q.x,q.x-(q.x-uFace.x)*uBreath.x*.003,m.b); }
-  // eyes (in plate space after head)
-  float lash=0.;
-  if(uEyes>.5){ vec3 r=eye(q,uE0c,uE0,uBlink.x,uGaze0); q=r.xy; lash=max(lash,r.z); }
-  if(uEyes>1.5){ vec3 r=eye(q,uE1c,uE1,uBlink.y,uGaze1); q=r.xy; lash=max(lash,r.z); }
+  // Move the tips with a coherent breeze. Face and skull follow the neck
+  // as one unit and never receive a second scale from chest breathing.
+  float hair=m.g*smoothstep(1.,1.44,length(q-uFace.xy)/uFace.z);
+  if(hair>.002){
+    float t=uT*uHair.w;
+    vec2 breeze=vec2(sin(t*1.7+q.y*.006),.50*cos(t*1.25+q.x*.007));
+    q-=hair*(uHair.x*breeze+uHair.yz*sin(t*.9+q.y*.005));
+  }
+  float chest=m.b*(1.-m.r);
+  if(chest>.002){
+    float s=1.+uBreath.x*.009;
+    q.y=mix(q.y,uBreath.y+(q.y-uBreath.y)/s,chest);
+    q.x=mix(q.x,q.x-(q.x-uFace.x)*uBreath.x*.003,chest);
+  }
   vec4 n=M2(q);
   // props
   if(n.r>.002){ if(uP1.z<1.5){ q=mix(q,uP1.xy+rot(-uP1.w)*(q-uP1.xy),n.r);} else { float dd=length(q-uP1.xy);
@@ -113,8 +158,11 @@ void main(){
       q+=n.b*uP2.w*vec2(sin(uT*2.9+q.y*.028)*.5,sin(uT*2.2+q.x*.016+dd*.012))*clamp(dd/220.,0.,1.); } }
   float sea=0.;
   if(n.g>.002){ sea=n.g; q.x+=n.g*uSea*(1.6*sin(q.y*.11-uT*1.7)+.8*sin(q.x*.045+uT*.8)); q.y+=n.g*uSea*1.1*cos(q.x*.037+uT*1.3); }
+  q=mix(q,rigid,lockWeight);
   vec3 col=texture2D(uImg,q/vec2(${W}.,${H}.)).rgb;
-  col=mix(col,vec3(.11,.065,.06),lash*.85);
+  if(uEyes>.5) col=eyeColor(col,q,uE0c,uE0,uBlink.x,uGaze0);
+  if(uEyes>1.5) col=eyeColor(col,q,uE1c,uE1,uBlink.y,uGaze1);
+  sea*=1.-lockWeight;
   if(sea>0.){ float l=dot(col,vec3(.3,.59,.11)); col+=sea*uSea*.18*smoothstep(.45,.9,l)*(.5+.5*sin(q.x*.21+uT*3.1+q.y*.4)); }
   // product UI on the screen
   if(uHasUI>.5){ float ms=M2(q).a; if(ms>.002){
@@ -140,16 +188,16 @@ void main(){vec2 uv=vUv;float t=uMix;vec3 a=texture2D(uA,uv).rgb,b;vec3 col;
  if(uMode<.5){ // proof: diagonal red pencil stroke wipes the frame
   float e=(uv.x*.86+(1.-uv.y)*.5)/1.36; float edge=mix(-.12,1.12,t)+.012*(noise(uv*vec2(40.,6.))-.5);
   b=texture2D(uB,uv).rgb; col=e<edge?b:a;
-  float line=smoothstep(.006,0.,abs(e-edge))*step(.001,t)*step(t,.999); col=mix(col,vec3(.82,.09,.1),line);
+  float line=(1.-smoothstep(0.,.006,abs(e-edge)))*step(.001,t)*step(t,.999); col=mix(col,vec3(.82,.09,.1),line);
  } else if(uMode<1.5){ // sheet: a paper sheet slides across with a soft shadow, page drags image
   float x=mix(1.15,-.25,t); float d=uv.x-x;
-  vec2 ua=uv+vec2(t*.08,0.); a=texture2D(uA,ua).rgb; b=texture2D(uB,uv+vec2(min(0.,d)*.0,0.)).rgb;
-  col=d<0.?a:b; float sheet=smoothstep(0.,.012,d)*smoothstep(.09,.07,d);
-  col=mix(col,vec3(.93,.92,.88),sheet*(step(.001,t)*step(t,.999))); col*=1.-.45*smoothstep(.09,.0,abs(d-.1))*step(.09,d)*step(t,.999);
+  vec2 ua=uv+vec2(t*.08,0.); a=texture2D(uA,ua).rgb; b=texture2D(uB,uv).rgb;
+  col=d<0.?a:b; float sheet=smoothstep(0.,.012,d)*(1.-smoothstep(.07,.09,d));
+  col=mix(col,vec3(.93,.92,.88),sheet*(step(.001,t)*step(t,.999))); col*=1.-.45*(1.-smoothstep(.0,.09,abs(d-.1)))*step(.09,d)*step(t,.999);
  } else if(uMode<2.5){ // tide: water rises with a wavy foam line
   float lvl=mix(-.15,1.2,t); float y=1.-uv.y; float w=.03*sin(uv.x*14.+uT*2.)+.02*sin(uv.x*31.-uT*3.);
-  vec2 ua=uv+vec2(.012*sin(uv.y*40.+uT*3.)*t,0.); a=texture2D(uA,ua).rgb; b=texture2D(uB,uv+vec2(0.,.01*sin(uv.x*20.+uT)*(1.-t))).rgb;
-  col=y<lvl+w?b:a; float foam=smoothstep(.012,0.,abs(y-lvl-w))*step(.001,t)*step(t,.999); col=mix(col,vec3(.9,.95,.95),foam*.8);
+  b=texture2D(uB,uv).rgb;
+  col=y<lvl+w?b:a; float foam=(1.-smoothstep(0.,.012,abs(y-lvl-w)))*step(.001,t)*step(t,.999); col=mix(col,vec3(.9,.95,.95),foam*.8);
  } else { // iris from black
   b=texture2D(uB,uv).rgb; vec2 c=(uv-.5)*vec2(asp,1.); float r=length(c); col=r<t*1.2*max(asp,1.)?b:a*0.;
  }
@@ -204,7 +252,7 @@ void main(){vec2 uv=vUv;float t=uMix;vec3 a=texture2D(uA,uv).rgb,b;vec3 col;
     devicePoint(p) { // plate px → plate px after current device transform
       const D = this.d.device; if (!D) return p; const a = this.dev.a.v, s = this.dev.s.v;
       const dx = (p[0] - D.pivot[0]) * s, dy = (p[1] - D.pivot[1]) * s, c = Math.cos(a), sn = Math.sin(a);
-      return [D.pivot[0] + c * dx - sn * dy + this.dev.x.v, D.pivot[1] + sn * dx + c * dy + this.dev.y.v];
+      return [D.pivot[0] + c * dx - sn * dy + this.dev.x.v + this.sway.x.v, D.pivot[1] + sn * dx + c * dy + this.dev.y.v + this.sway.y.v];
     }
     screenQuad() { return this.d.screen ? this.d.screen.map(p => this.d.screenStatic ? p : this.devicePoint(p)) : null; }
     poke() { this.blinkT = 0; this.double = true; this.p1.v += 2.2; this.p2.v -= 3.0; this.head.y.vel -= 60; this.wind.vel += 6; }
@@ -289,8 +337,8 @@ void main(){vec2 uv=vUv;float t=uMix;vec3 a=texture2D(uA,uv).rgb,b;vec3 col;
     hero: { hair: 1.6, hairSpeed: .9, grain: .035, vig: .55 },
     news: { hair: 1.8, hairSpeed: 1, grain: .035, vig: .5 },
     job: { hair: 1.8, hairSpeed: 1.1, grain: .03, vig: .45, p1: 7, p2: 1.2 },
-    radar: { hair: 3.4, hairSpeed: 1.5, grain: .035, vig: .5, sea: 1, windX: 3, windY: -1.2 },
-    about: { hair: 1.4, hairSpeed: .8, grain: .035, vig: .45, lidS: .9, blinkMax: .6 },
+    radar: { hair: 1.7, hairSpeed: 1.1, grain: .035, vig: .5, sea: 1, windX: 1.25, windY: -.54 },
+    about: { hair: 1.4, hairSpeed: .8, grain: .035, vig: .45 },
     look_news: { hair: 1.2, hairSpeed: .9, grain: .03, vig: .45 },
     look_job: { hair: 1.2, hairSpeed: .9, grain: .03, vig: .45 },
     look_radar: { hair: 2.2, hairSpeed: 1.2, grain: .03, vig: .45, windX: 1.5 }
@@ -362,23 +410,26 @@ void main(){vec2 uv=vUv;float t=uMix;vec3 a=texture2D(uA,uv).rgb,b;vec3 col;
       gl.uniform2f(U.uSway, ch.sway.x.v, ch.sway.y.v);
       const D = d.device || { pivot: [0, 0] }; gl.uniform2f(U.uDevP, D.pivot[0], D.pivot[1]); gl.uniform4f(U.uDev, ch.dev.a.v, ch.dev.s.v, ch.dev.x.v, ch.dev.y.v);
       gl.uniform2f(U.uNeck, d.neck[0], d.neck[1]); gl.uniform3f(U.uHead, ch.head.a.v, ch.head.x.v, ch.head.y.v + (ch.breath || 0) * -1.6);
-      gl.uniform3f(U.uFace, d.face.c[0], d.face.c[1], d.face.r); gl.uniform2f(U.uFaceShift, ch.eye.x.v * 5, ch.eye.y.v * 3.5);
+      gl.uniform3f(U.uFace, d.face.c[0], d.face.c[1], d.face.r); gl.uniform1f(U.uMount, d.screen ? (d.screenStatic ? 1 : name === "radar" ? 3 : 2) : 0);
       const wind = ch.wind.v;
       gl.uniform4f(U.uHair, (st.hair || 1.5) * (1 + wind * .5), (st.windX || 0) * (1 + wind), (st.windY || 0) * (1 + wind), st.hairSpeed || 1);
       gl.uniform2f(U.uBreath, ch.breath || 0, d.breathAnchor || H);
       const E = d.eyes; gl.uniform1f(U.uEyes, E.length);
-      const g = (e, i) => { const amp = e.a * .16; return [-ch.eye.x.v * amp, -ch.eye.y.v * amp * .8]; };
+      const g = e => { const amp = Math.min(4, e.a * .078); return [ch.eye.x.v * amp, ch.eye.y.v * amp * .72]; };
       gl.uniform2f(U.uE0c, E[0].c[0], E[0].c[1]); gl.uniform4f(U.uE0, E[0].a, E[0].bt, E[0].bb, E[0].ang); gl.uniform2f(U.uGaze0, ...g(E[0]));
       if (E[1]) { gl.uniform2f(U.uE1c, E[1].c[0], E[1].c[1]); gl.uniform4f(U.uE1, E[1].a, E[1].bt, E[1].bb, E[1].ang); gl.uniform2f(U.uGaze1, ...g(E[1])); }
-      gl.uniform2f(U.uBlink, ch.blink*(st.blinkMax||1), ch.blink*(st.blinkMax||1)); gl.uniform1f(U.uLidS, st.lidS||.9);
+      gl.uniform2f(U.uBlink, ch.blink, ch.blink);
       const pp = (P, s, val) => P ? [P.pivot[0], P.pivot[1], P.mode === 'pend' ? 1 : 2, val] : [0, 0, 0, 0];
       gl.uniform4f(U.uP1, ...pp(d.p1, 1, d.p1 && d.p1.mode === 'pend' ? ch.p1.a : (st.p1 || 2) * (1 + wind * .6)));
       gl.uniform4f(U.uP2, ...pp(d.p2, 1, d.p2 && d.p2.mode === 'pend' ? ch.p2.a : (st.p2 || 1.5) * (1 + wind * .6)));
       gl.uniform1f(U.uSea, (st.sea || 0) * (1 + wind * .4));
-      if (ch.H && ch.hasUI) {
-        // screen moves with the device: compose plate→ui homography with the inverse device transform
-        const q = ch.screenQuad(); const Hm = homography(q, [[0, 0], [1, 0], [1, 1], [0, 1]]);
+      if (ch.H) {
+        // The fragment is already in source coordinates, including inverse
+        // device motion. Use the original glass quad for UI sampling.
+        const Hm = ch.H;
         gl.uniformMatrix3fv(U.uH, false, new Float32Array([Hm[0], Hm[3], Hm[6], Hm[1], Hm[4], Hm[7], Hm[2], Hm[5], Hm[8]]));
+      }
+      if (ch.hasUI && ch.H) {
         gl.uniform1f(U.uHasUI, 1); gl.uniform1f(U.uScrLum, d.screenLum || .75); gl.uniform1f(U.uUIGain, ch.uiGain || 1);
       } else gl.uniform1f(U.uHasUI, 0);
       gl.uniform1f(U.uFade, fade); gl.uniform1f(U.uGrain, st.grain || .03); gl.uniform1f(U.uVig, st.vig || .5);
